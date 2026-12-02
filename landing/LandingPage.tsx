@@ -13,9 +13,9 @@ import "./LandingPage.css";
 // tags. These are the strings that shell should use. This file cannot replace
 // the tags in index.html; see the pull request.
 export const landingPageSeo = {
-    title: "Paint Estimate App for Contractors | EstimateSync",
+    title: "Paint Estimate App for Painters | EstimateSync",
     description:
-        "EstimateSync is a paint estimate app for painting contractors. Price rooms with your own times and send the estimate from your phone.",
+        "EstimateSync is a paint estimate app for painters. Bid by the room, by the area, or your own way, from your phone.",
 };
 
 export type LandingWaitlistFormProps = {
@@ -262,17 +262,15 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <div className="hero-left">
                         <div className="hero-badge">Built for painters. Ready from the start.</div>
                         <h1>
-                            The paint estimate app. <span>Not setting up software.</span>
+                            The paint estimate app. <span>Bid it your way.</span>
                         </h1>
                         <p className="hero-sub">
-                            EstimateSync comes ready for real painting jobs, with the flexibility to
-                            adjust pricing, production rates, materials, and estimates to fit the way
-                            you work.
+                            Fast and simple on your phone. Bid by the room, by the area, or your own way.
                         </p>
                         <div className="hero-actions">
                             <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
                             <span className="hero-cta-hint">
-                                No complicated setup. No rigid templates. Just estimating that works.
+                                Add each room while you walk the job.
                             </span>
                         </div>
                         <div className="store-badges store-badges--hidden">
@@ -289,9 +287,9 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <div className="shape-blob shape-amber" aria-hidden="true"></div>
                         <div className="shape-blob shape-navy" aria-hidden="true"></div>
                         <PhoneScreenshot
-                            src="/screenshots/estimate.png"
+                            src="/screenshots/room-editor.png"
                             sizes={phoneScreenshotSizes}
-                            alt="EstimateSync paint estimate app dashboard with pipeline, drafts, sent, and sold estimates"
+                            alt="Room screen in the paint estimate app with dimensions, repairs, and painting items"
                             className="landing-device-frame"
                         />
                     </div>
