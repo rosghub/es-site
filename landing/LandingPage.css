@@ -739,7 +739,7 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
     gap: 32px 56px;
-    align-items: center;
+    align-items: start;
 }
 
 .founder-note {
@@ -1311,5 +1311,105 @@ body {
 
     .footer-links {
         justify-content: center;
+    }
+}
+
+.landing-page .landing-beta-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: min(1200px, calc(100% - 96px));
+    margin: 8px auto;
+    padding: 24px 28px;
+    background: var(--amber-light);
+    border: 1px solid rgba(245, 166, 35, 0.35);
+    border-radius: 20px;
+}
+
+.landing-page .landing-beta-cta-title {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+.landing-page .landing-beta-cta p:not(.landing-beta-cta-title) {
+    margin: 0;
+    max-width: 640px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-sub);
+}
+
+.landing-page .landing-beta-cta .hero-btn-primary {
+    flex: 0 0 auto;
+}
+
+.landing-page .landing-copy-section {
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+
+.landing-page .landing-faq {
+    max-width: 760px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.landing-page .landing-faq h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.landing-page .landing-faq p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-sub);
+}
+
+.landing-page .founder-card h3 {
+    margin: 22px 0 8px;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--navy);
+}
+
+.landing-page .founder-card h3:first-child {
+    margin-top: 0;
+}
+
+.landing-page .founder-card p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-sub);
+}
+
+.landing-page .founder-card .split-checks {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.landing-page .founder-card .founder-byline {
+    margin-top: 22px;
+}
+
+@media (max-width: 800px) {
+    .landing-page .landing-beta-cta {
+        flex-direction: column;
+        align-items: flex-start;
+        width: min(1200px, calc(100% - 48px));
+        padding: 22px;
+    }
+
+    .landing-page .landing-beta-cta .hero-btn-primary {
+        width: 100%;
     }
 }

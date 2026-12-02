@@ -4,10 +4,19 @@
 // the working waitlist form, and sets the page title, description, and
 // social preview tags. In the es-site repo, landing/page.md shows it as a
 // preview with a placeholder form.
-import type { ComponentType } from "react";
+import { Fragment, type ComponentType } from "react";
 import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
 import "./LandingPage.css";
+
+// The web app shell still writes the document title, description, and social
+// tags. These are the strings that shell should use. This file cannot replace
+// the tags in index.html; see the pull request.
+export const landingPageSeo = {
+    title: "Paint Estimate App for Contractors | EstimateSync",
+    description:
+        "EstimateSync is a paint estimate app for painting contractors. Price rooms with your own times and send the estimate from your phone.",
+};
 
 export type LandingWaitlistFormProps = {
     placeholder: string;
@@ -47,9 +56,9 @@ const featureHighlights = [
     },
     {
         icon: "🔄",
-        title: "CRM & Workspace Integration",
+        title: "Keep your CRM",
         description:
-            "Bring leads in from your CRM and get notified when an estimate becomes a sold job.",
+            "Leads and sold-job updates can move through webhooks and APIs. EstimateSync is not a CRM.",
     },
     {
         icon: "📄",
@@ -73,7 +82,7 @@ const featureShowcaseSections = [
         label: "Estimate Builder",
         title: "Build your estimate room by room",
         description:
-            "Build accurate estimates without the spreadsheet work. Add each surface and type of work, then see pricing update as you go.",
+            "EstimateSync comes ready for real painting jobs. Start with built-in production rates, then adjust the time for each room to match what you know the job takes.",
         bullets: [
             "Add rooms, surfaces, and individual work items",
             "Set surface types, coats, and prep work",
@@ -83,7 +92,7 @@ const featureShowcaseSections = [
         learnMoreUrl: "/paint-estimate-app/estimating",
         learnMoreLabel: "Explore estimating features",
         imageSrc: "/screenshots/rooms.png",
-        imageAlt: "Paint calculator interface preview",
+        imageAlt: "Rooms screen in the paint estimate app, with time, materials, and a total for each room",
     },
     {
         id: "team",
@@ -102,7 +111,7 @@ const featureShowcaseSections = [
         learnMoreUrl: "/paint-estimate-app/payments",
         learnMoreLabel: "Explore payments and invoices",
         imageSrc: "/invoice-laptop2.png",
-        imageAlt: "Invoice preview on a laptop showing a customizable estimate",
+        imageAlt: "Laptop showing a branded painting invoice with a room total and line items",
         alternateBackground: true,
     },
     {
@@ -115,14 +124,14 @@ const featureShowcaseSections = [
             "Send payment requests, collect deposits, and keep a complete ledger for every job.",
         bullets: [
             "Send payment reminders",
-            "Record all payments through-out the job",
+            "Record all payments throughout the job",
             "Send receipts",
             "Get notified when payments arrive",
         ],
         learnMoreUrl: "/paint-estimate-app/payments",
         learnMoreLabel: "Explore payments and ledger tracking",
         imageSrc: "/screenshots/payments.png",
-        imageAlt: "Payment collection and ledger interface preview",
+        imageAlt: "Payment progress screen with an open balance, a payment request, and payment history",
         alternate: true,
         alternateBackground: false,
     },
@@ -159,6 +168,56 @@ const walkthroughSteps = [
     },
 ];
 
+const productionRatesAnswer =
+    "No. They're a starting point. If you price by days per room, set those times directly and adjust each room up or down.";
+
+const landingStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            name: landingPageSeo.title,
+            description: landingPageSeo.description,
+            url: `${hostingBaseUrl}${landingPath}`,
+        },
+        {
+            "@type": "SoftwareApplication",
+            name: "EstimateSync",
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "iOS, Android",
+            url: `${hostingBaseUrl}${landingPath}`,
+            description: landingPageSeo.description,
+        },
+        {
+            "@type": "FAQPage",
+            mainEntity: [
+                {
+                    "@type": "Question",
+                    name: "Do I have to use production rates?",
+                    acceptedAnswer: {
+                        "@type": "Answer",
+                        text: productionRatesAnswer,
+                    },
+                },
+            ],
+        },
+    ],
+};
+
+function BetaInviteCta({ title, copy }: { title: string; copy: string }) {
+    return (
+        <aside className="landing-beta-cta" aria-label="Get a beta invite">
+            <div>
+                <p className="landing-beta-cta-title">{title}</p>
+                <p>{copy}</p>
+            </div>
+            <a href="#waitlist" className="hero-btn-primary">
+                Get a beta invite →
+            </a>
+        </aside>
+    );
+}
+
 const fieldArticles = [
     {
         title: "How to estimate a painting job, room by room",
@@ -177,6 +236,12 @@ const fieldArticles = [
 export default function LandingPage({ WaitlistForm }: LandingPageProps) {
     return (
         <div className="landing-page">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: JSON.stringify(landingStructuredData).replace(/</g, "\\u003c"),
+                }}
+            />
             <nav className="landing-nav" role="navigation" aria-label="Main navigation">
                 <a href={landingPath} aria-label="EstimateSync Home" className="nav-logo">
                     <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
@@ -187,7 +252,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <li><a href="#team" className="nav-link">Teams</a></li>
                 </ul>
                 <div className="nav-actions">
-                    <a href="#waitlist" className="btn-nav-primary">Request Invite →</a>
+                    <a href="#waitlist" className="btn-nav-primary">Get a beta invite →</a>
                     <a href="/console" className="btn-nav-ghost">Open Console</a>
                 </div>
             </nav>
@@ -197,7 +262,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <div className="hero-left">
                         <div className="hero-badge">Built for painters. Ready from the start.</div>
                         <h1>
-                            Start estimating. <span>Not setting up software.</span>
+                            The paint estimate app. <span>Not setting up software.</span>
                         </h1>
                         <p className="hero-sub">
                             EstimateSync comes ready for real painting jobs, with the flexibility to
@@ -205,7 +270,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             you work.
                         </p>
                         <div className="hero-actions">
-                            <a href="#waitlist" className="hero-btn-primary">Request Invite →</a>
+                            <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
                             <span className="hero-cta-hint">
                                 No complicated setup. No rigid templates. Just estimating that works.
                             </span>
@@ -226,7 +291,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <PhoneScreenshot
                             src="/screenshots/estimate.png"
                             sizes={phoneScreenshotSizes}
-                            alt="EstimateSync app dashboard preview"
+                            alt="EstimateSync paint estimate app dashboard with pipeline, drafts, sent, and sold estimates"
                             className="landing-device-frame"
                         />
                     </div>
@@ -241,7 +306,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             Made for Painting Contractors
                         </div>
                         <h2 id="estimating-software-title" className="section-title">
-                            Painting estimating software built for professional painters
+                            A paint estimate app built for professional painters
                         </h2>
                     </div>
                     <div className="section-prose">
@@ -261,7 +326,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <p>
                             Create estimates and send branded proposals from your phone. Once the
                             job is sold, collect deposits, track payments, and manage the job in the
-                            same painting estimate app. EstimateSync is available for iOS and Android.
+                            same paint estimate app. EstimateSync is available for iOS and Android.
                         </p>
                     </div>
                 </div>
@@ -296,9 +361,14 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                 </div>
             </section>
 
+            <BetaInviteCta
+                title="Try it on your next walkthrough"
+                copy="EstimateSync is in an invite-only beta. Enter your email and we’ll send you a beta invite. It’s free to start."
+            />
+
             {featureShowcaseSections.map((section) => (
+                <Fragment key={section.id}>
                 <section
-                    key={section.id}
                     id={section.id}
                     className={`split-section ${section.alternateBackground ? "split-section-alt" : ""}`}
                 >
@@ -348,6 +418,77 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         </div>
                     </div>
                 </section>
+                {section.id === "calculator" ? (
+                    <>
+                        <section className="section landing-copy-section" aria-labelledby="your-numbers-title">
+                            <div className="section-inner">
+                                <h2 id="your-numbers-title" className="section-title">
+                                    Your numbers, not the software&apos;s.
+                                </h2>
+                                <div className="section-prose">
+                                    <p>
+                                        Production rates are a starting point, not the final word. A lot of
+                                        painters think in days per room: a day or two for a bedroom, four days
+                                        for a family room. EstimateSync lets you set the time for each room and
+                                        adjust it up or down to match what you know the job will take.
+                                    </p>
+                                    <p>
+                                        No paint estimating software can price a job on its own. You know when
+                                        the setup is heavy, the prep is slow, the furniture has to move, or the
+                                        client is picky. You also know when it&apos;s worth trimming margin to keep
+                                        a crew busy through the winter. EstimateSync does the math and you make
+                                        the calls.
+                                    </p>
+                                </div>
+                                <div className="landing-faq">
+                                    <h3>Do I have to use production rates?</h3>
+                                    <p>{productionRatesAnswer}</p>
+                                </div>
+                            </div>
+                        </section>
+                        <BetaInviteCta
+                            title="Set the time for each room yourself"
+                            copy="Get a beta invite and price a job with your own times, not a template."
+                        />
+                    </>
+                ) : null}
+                {section.id === "team" ? (
+                    <>
+                        <section className="section landing-copy-section" aria-labelledby="keep-more-title">
+                            <div className="section-inner">
+                                <h2 id="keep-more-title" className="section-title">
+                                    Keep more of what you earn.
+                                </h2>
+                                <div className="section-prose">
+                                    <p>
+                                        Running a small painting business, I&apos;ve watched a lot of money go to
+                                        PayPal, Venmo, and Cash App in processing fees, usually 3 to 4 percent.
+                                        Some estimating software adds another 1 to 2 percent on top of that. In
+                                        an industry where a 10 percent net margin is typical, the payment
+                                        processors and the software can eat half your profit.
+                                    </p>
+                                    <p>
+                                        EstimateSync&apos;s goal is to keep payments as cheap as possible, or free.
+                                        You put your own Venmo, PayPal, and other payment links right on the
+                                        invoice. When the customer gets the bill, your payment links go with it.
+                                        Nobody has to share usernames, and there&apos;s no &ldquo;where do I find
+                                        you?&rdquo; back-and-forth.
+                                    </p>
+                                    <p>
+                                        You can add links for every way you get paid right now. Credit card
+                                        processing through Square or a similar service is planned but isn&apos;t
+                                        live yet.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+                        <BetaInviteCta
+                            title="Put your own payment links on the invoice"
+                            copy="Get a beta invite. Customers pay you through the services you already use."
+                        />
+                    </>
+                ) : null}
+                </Fragment>
             ))}
 
             <section className="steps-section" aria-labelledby="how-it-works-title">
@@ -380,6 +521,11 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                 </div>
             </section>
 
+            <BetaInviteCta
+                title="Finish the estimate before you leave the house"
+                copy="Get a beta invite for iOS or Android."
+            />
+
             <section className="founder-section" aria-labelledby="founder-title">
                 <div className="section">
                     <div className="section-inner founder-inner">
@@ -391,23 +537,55 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             <h2 id="founder-title" className="section-title">
                                 Built by a painter who got tired of underbidding
                             </h2>
-                            <p className="founder-note">
-                                EstimateSync is one painting contractor and one local developer.
-                                You&apos;ll talk to the people who build it.
+                            <div className="section-prose">
+                                <p>
+                                    Most of us started on scrap paper. &ldquo;Bedroom 1, two windows, two
+                                    doors, closet included, patch the ceiling.&rdquo; Then a time estimate
+                                    at the end of each line. After underbidding a few jobs, you start
+                                    breaking it down: setup, prep, each coat, trim, the closet.
+                                </p>
+                                <p>
+                                    I went from a notebook and a pen to a massive spreadsheet built to stop
+                                    underbidding. Then a local developer and I turned that spreadsheet into
+                                    EstimateSync.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="founder-card">
+                            <h3>Just your estimates, set up the way you already think.</h3>
+                            <ul className="split-checks">
+                                <li>
+                                    <span className="check-icon" aria-hidden="true">✓</span>
+                                    <span>
+                                        <strong>Your own catalog:</strong> build items like &ldquo;Ceilings,&rdquo;
+                                        &ldquo;Ceiling and walls,&rdquo; or &ldquo;Ceiling, walls, and trim.&rdquo;
+                                    </span>
+                                </li>
+                                <li>
+                                    <span className="check-icon" aria-hidden="true">✓</span>
+                                    <span>
+                                        <strong>Your pricing method:</strong> price by the square foot, set a
+                                        flat rate per room, or use time and materials.
+                                    </span>
+                                </li>
+                                <li>
+                                    <span className="check-icon" aria-hidden="true">✓</span>
+                                    <span>
+                                        <strong>Your time per task:</strong> break any room into setup, prep,
+                                        coats, and trim, then adjust each one up or down.
+                                    </span>
+                                </li>
+                            </ul>
+                            <h3>Works with the tools you already use.</h3>
+                            <p>
+                                Connects to Google Drive, Google Calendar, and Gmail, with webhooks and
+                                APIs for everything else. A QuickBooks integration is coming.
+                            </p>
+                            <p className="founder-byline">
+                                <span className="founder-name">EstimateSync co-founder</span>
+                                <span className="founder-role">A painter with 15 years of estimating.</span>
                             </p>
                         </div>
-                        <figure className="founder-card">
-                            <blockquote className="founder-quote">
-                                &ldquo;I started with a notebook and a pen, graduated to a massive
-                                spreadsheet I built to stop underbidding, and then a local developer
-                                and I turned that spreadsheet into an app. I&apos;ve written thousands
-                                of estimates on the original version.&rdquo;
-                            </blockquote>
-                            <figcaption className="founder-byline">
-                                <span className="founder-name">EstimateSync co-founder</span>
-                                <span className="founder-role">A painter with 15 years of estimating</span>
-                            </figcaption>
-                        </figure>
                         <nav className="founder-articles" aria-label="Articles from the field">
                             <span className="founder-articles-label">Read more from the field</span>
                             <ul>
@@ -437,13 +615,13 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         like a pro?
                     </h2>
                     <p className="cta-copy">
-                        EstimateSync is available by invite through Google Play and the App Store.
-                        Enter your email and we'll send you access — it's free to start.
+                        EstimateSync is in an invite-only beta on Google Play and the App Store.
+                        Enter your email and we&apos;ll send you a beta invite. It&apos;s free to start.
                     </p>
                     <WaitlistForm
                         placeholder="your@email.com"
-                        submitLabel="Request Invite →"
-                        successMessage="Thanks! We'll send your invite soon."
+                        submitLabel="Get a beta invite →"
+                        successMessage="Thanks! We'll send your beta invite soon."
                     />
                     <p className="cta-note">
                         No credit card required · Available on iOS & Android · Powered by EstimateSync
