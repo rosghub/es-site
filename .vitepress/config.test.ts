@@ -40,12 +40,16 @@ describe("VitePress config", () => {
     expect(await dev.transformHtml?.(page, "", {} as never)).toBe(page);
   });
 
-  it("hands off the Get started nav link to the React app with a full document navigation", () => {
-    const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
+  it("hands off the console and beta invite nav links to the React app with full document navigations", async () => {
+    vi.resetModules();
+    const config = (await import("./config")).default;
+    const nav = config.themeConfig?.nav ?? [];
 
-    expect(configSource).toContain(
-      '{ text: "Get started", link: "/paint-estimate-app", target: "_self" }',
-    );
+    expect(nav.slice(-2)).toEqual([
+      { text: "Open Console", link: "/console", target: "_self" },
+      { text: "Get a beta invite", link: "/paint-estimate-app#waitlist", target: "_self" },
+    ]);
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
   });
 
   it("points the top-left brand link to the React landing page", () => {

@@ -4,7 +4,7 @@
 // the working waitlist form, and sets the page title, description, and
 // social preview tags. In the es-site repo, landing/page.md shows it as a
 // preview with a placeholder form.
-import { Fragment, type ComponentType } from "react";
+import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
 import "./LandingPage.css";
@@ -238,6 +238,193 @@ const fieldArticles = [
     },
 ];
 
+// The header menus. They link to the site's other pages, and use the same
+// section names as the header on those pages.
+type NavMenu = {
+    label: string;
+    items: { title: string; description?: string; href: string }[];
+};
+
+const navMenus: NavMenu[] = [
+    {
+        label: "Product",
+        items: [
+            {
+                title: "Estimating",
+                description: "Price each room with production rates, spread rates, and markup.",
+                href: "/paint-estimate-app/estimating",
+            },
+            {
+                title: "Projects",
+                description: "Status, versions, totals, and payments for every job in one place.",
+                href: "/paint-estimate-app/projects",
+            },
+            {
+                title: "Payments",
+                description: "Send invoices, collect deposits, and track what's still owed.",
+                href: "/paint-estimate-app/payments",
+            },
+            {
+                title: "Teams",
+                description: "One shared workspace for everyone who touches an estimate.",
+                href: "/paint-estimate-app/teams",
+            },
+            {
+                title: "Contacts and Appointments",
+                description: "Customer intake from first contact to scheduled walkthrough.",
+                href: "/paint-estimate-app/contacts-appointments",
+            },
+        ],
+    },
+    {
+        label: "Articles",
+        items: [
+            {
+                title: "How to Estimate a Painting Job",
+                href: "/paint-estimate-app/how-to-estimate-a-painting-job",
+            },
+            {
+                title: "How to Price a Painting Job",
+                href: "/paint-estimate-app/how-to-price-a-painting-job",
+            },
+            {
+                title: "Painting Estimate Spreadsheet",
+                href: "/paint-estimate-app/painting-estimate-spreadsheet",
+            },
+        ],
+    },
+    {
+        label: "Help",
+        items: [
+            {
+                title: "Guides",
+                description: "Step-by-step help for setting up and using EstimateSync.",
+                href: "/docs/guide/account-team-access",
+            },
+            {
+                title: "Reference",
+                description: "Items, project statuses, roles, and payment settings explained.",
+                href: "/docs/reference/items",
+            },
+        ],
+    },
+];
+
+// Each menu is a <details> element, so it opens without JavaScript. This
+// script only closes the other menus when one opens, and closes every menu
+// on Escape or on a click outside the header.
+function LandingNav() {
+    const navRef = useRef<HTMLElement>(null);
+
+    useEffect(() => {
+        const nav = navRef.current;
+        if (!nav) {
+            return;
+        }
+
+        const openMenus = () => Array.from(nav.querySelectorAll("details[open]"));
+        const closeMenus = (except?: Element) => {
+            openMenus().forEach((menu) => {
+                if (menu !== except) {
+                    menu.removeAttribute("open");
+                }
+            });
+        };
+        const handleToggle = (event: Event) => {
+            const menu = event.target;
+            if (menu instanceof HTMLDetailsElement && menu.open) {
+                closeMenus(menu);
+            }
+        };
+        const handleClick = (event: MouseEvent) => {
+            if (!(event.target instanceof Node) || !nav.contains(event.target)) {
+                closeMenus();
+            }
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key !== "Escape") {
+                return;
+            }
+            const focusedMenu = openMenus().find((menu) => menu.contains(document.activeElement));
+            closeMenus();
+            focusedMenu?.querySelector("summary")?.focus();
+        };
+
+        // The toggle event doesn't bubble, so listen for it while it captures.
+        nav.addEventListener("toggle", handleToggle, true);
+        document.addEventListener("click", handleClick);
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            nav.removeEventListener("toggle", handleToggle, true);
+            document.removeEventListener("click", handleClick);
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, []);
+
+    return (
+        <nav ref={navRef} className="landing-nav" aria-label="Main navigation">
+            <a href={landingPath} aria-label="EstimateSync Home" className="nav-logo">
+                <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
+            </a>
+            <ul className="nav-links">
+                {navMenus.map((menu) => (
+                    <li key={menu.label}>
+                        <details className="landing-nav-menu">
+                            <summary className="nav-link landing-nav-menu-trigger">{menu.label}</summary>
+                            <ul className="landing-nav-menu-panel">
+                                {menu.items.map((item) => (
+                                    <li key={item.href}>
+                                        <a href={item.href} className="landing-nav-menu-item">
+                                            <span className="landing-nav-menu-item-title">{item.title}</span>
+                                            {item.description && (
+                                                <span className="landing-nav-menu-item-description">
+                                                    {item.description}
+                                                </span>
+                                            )}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    </li>
+                ))}
+            </ul>
+            <div className="nav-actions">
+                <a href="/console" className="btn-nav-ghost" aria-label="Open Console">
+                    <span className="landing-nav-label-long">Open Console</span>
+                    <span className="landing-nav-label-short">Console</span>
+                </a>
+                <a href="#waitlist" className="btn-nav-primary" aria-label="Get a beta invite">
+                    <span className="landing-nav-label-long">Get a beta invite →</span>
+                    <span className="landing-nav-label-short">Beta invite</span>
+                </a>
+                <details className="landing-nav-mobile">
+                    <summary className="landing-nav-mobile-toggle" aria-label="Menu">
+                        <span className="landing-nav-mobile-icon" aria-hidden="true" />
+                    </summary>
+                    <div className="landing-nav-mobile-panel">
+                        {navMenus.map((menu) => (
+                            <div key={menu.label} className="landing-nav-mobile-group">
+                                <p className="landing-nav-mobile-heading">{menu.label}</p>
+                                <ul>
+                                    {menu.items.map((item) => (
+                                        <li key={item.href}>
+                                            <a href={item.href} className="landing-nav-mobile-link">
+                                                {item.title}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
+                    </div>
+                </details>
+            </div>
+        </nav>
+    );
+}
+
 export default function LandingPage({ WaitlistForm }: LandingPageProps) {
     return (
         <div className="landing-page">
@@ -247,20 +434,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     __html: JSON.stringify(landingStructuredData).replace(/</g, "\\u003c"),
                 }}
             />
-            <nav className="landing-nav" role="navigation" aria-label="Main navigation">
-                <a href={landingPath} aria-label="EstimateSync Home" className="nav-logo">
-                    <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
-                </a>
-                <ul className="nav-links">
-                    <li><a href="#features" className="nav-link">Features</a></li>
-                    <li><a href="#calculator" className="nav-link">Calculator</a></li>
-                    <li><a href="#team" className="nav-link">Teams</a></li>
-                </ul>
-                <div className="nav-actions">
-                    <a href="#waitlist" className="btn-nav-primary">Get a beta invite →</a>
-                    <a href="/console" className="btn-nav-ghost">Open Console</a>
-                </div>
-            </nav>
+            <LandingNav />
 
             <header className="hero-section" id="hero">
                 <div className="hero-inner">

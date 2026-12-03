@@ -201,7 +201,9 @@ export default defineConfig({
       },
       { text: "Guides", link: "/docs/guide/account-team-access" },
       { text: "Reference", link: "/docs/reference/items" },
-      { text: "Get started", link: "/paint-estimate-app", target: "_self" },
+      // The web app serves these routes, so load them as full pages.
+      { text: "Open Console", link: "/console", target: "_self" },
+      { text: "Get a beta invite", link: "/paint-estimate-app#waitlist", target: "_self" },
     ],
     sidebar: {
       "/paint-estimate-app/": [
