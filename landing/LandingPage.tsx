@@ -9,13 +9,12 @@ import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
 import "./LandingPage.css";
 
-// The web app shell still writes the document title, description, and social
-// tags. These are the strings that shell should use. This file cannot replace
-// the tags in index.html; see the pull request.
-export const landingPageSeo = {
-    title: "Paint Estimate App for Painters | EstimateSync",
+// Match the title and description the web app shell already publishes, so the
+// structured data agrees with the live page.
+const landingHead = {
+    title: "Painting Estimating Software for Contractors | EstimateSync",
     description:
-        "EstimateSync is a paint estimate app for painters. Bid by the room, by the area, or your own way, from your phone.",
+        "EstimateSync is painting estimating software for residential and commercial painting contractors. Build room-by-room estimates, calculate labor and paint quantities using production and spread rates, send branded proposals, collect payments, and manage jobs from your phone.",
 };
 
 export type LandingWaitlistFormProps = {
@@ -98,7 +97,7 @@ const featureShowcaseSections = [
         learnMoreUrl: "/paint-estimate-app/estimating",
         learnMoreLabel: "Explore estimating features",
         imageSrc: "/screenshots/rooms.png",
-        imageAlt: "Rooms screen in the paint estimate app, with time, materials, and a total for each room",
+        imageAlt: "Rooms screen with time, materials, and a total for each room",
     },
     {
         id: "team",
@@ -182,8 +181,8 @@ const landingStructuredData = {
     "@graph": [
         {
             "@type": "WebPage",
-            name: landingPageSeo.title,
-            description: landingPageSeo.description,
+            name: landingHead.title,
+            description: landingHead.description,
             url: `${hostingBaseUrl}${landingPath}`,
         },
         {
@@ -192,7 +191,7 @@ const landingStructuredData = {
             applicationCategory: "BusinessApplication",
             operatingSystem: "iOS, Android",
             url: `${hostingBaseUrl}${landingPath}`,
-            description: landingPageSeo.description,
+            description: landingHead.description,
         },
         {
             "@type": "FAQPage",
@@ -268,7 +267,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <div className="hero-left">
                         <div className="hero-badge">Built for painters. Ready from the start.</div>
                         <h1>
-                            The paint estimate app. <span>Bid it your way.</span>
+                            Start estimating. <span>Not setting up software.</span>
                         </h1>
                         <p className="hero-sub">
                             Fast and simple on your phone. Bid by the room, by the area, or your own way.
@@ -295,7 +294,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <PhoneScreenshot
                             src="/screenshots/room-editor.png"
                             sizes={phoneScreenshotSizes}
-                            alt="Room screen in the paint estimate app with dimensions, repairs, and painting items"
+                            alt="Room screen with dimensions, repairs, and painting items"
                             className="landing-device-frame"
                         />
                     </div>
@@ -310,7 +309,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             Made for Painting Contractors
                         </div>
                         <h2 id="estimating-software-title" className="section-title">
-                            A paint estimate app built for professional painters
+                            Painting estimating software built for professional painters
                         </h2>
                     </div>
                     <div className="section-prose">
@@ -330,7 +329,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <p>
                             Create estimates and send branded proposals from your phone. Once the
                             job is sold, collect deposits, track payments, and manage the job in the
-                            same paint estimate app. EstimateSync is available for iOS and Android.
+                            same painting estimate app. EstimateSync is available for iOS and Android.
                         </p>
                     </div>
                 </div>
