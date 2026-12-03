@@ -2,10 +2,17 @@
 import { computed } from "vue";
 import { useData } from "vitepress";
 
+type ProductCta = {
+  label?: string;
+  href?: string;
+  note?: string;
+};
+
 type ProductHero = {
   lead?: string | string[];
   image?: string;
   imageAlt?: string;
+  cta?: ProductCta;
 };
 
 type ProductBanner = {
@@ -43,6 +50,10 @@ const banner = computed(() => product.value.banner ?? {});
 const hero = computed(() => product.value.hero ?? {});
 const title = computed(() => String(frontmatter.value.title ?? "EstimateSync"));
 const heroLead = computed(() => asTextArray(hero.value.lead));
+const heroCta = computed(() => {
+  const cta = hero.value.cta;
+  return cta?.label && cta?.href ? cta : undefined;
+});
 const sections = computed(() => {
   return Array.isArray(product.value.sections) ? product.value.sections : [];
 });
@@ -142,6 +153,14 @@ function isMobileImage(imagePath?: string): boolean {
         >
           {{ paragraph }}
         </p>
+        <div v-if="heroCta" class="product-showcase__cta">
+          <!-- target="_self" makes VitePress hand the link to the browser, so
+               links to the React landing page load it instead of a 404. -->
+          <a class="product-showcase__cta-button" :href="heroCta.href" target="_self">
+            {{ heroCta.label }}
+          </a>
+          <p v-if="heroCta.note" class="product-showcase__cta-note">{{ heroCta.note }}</p>
+        </div>
       </div>
 
       <div v-if="hero.image" class="product-showcase__media-container hero-media">

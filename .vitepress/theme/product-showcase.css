@@ -143,6 +143,36 @@
   line-height: 1.65;
 }
 
+/* Optional call to action under the hero text (product.hero.cta). */
+.product-showcase__cta {
+  margin-top: 32px;
+}
+
+.product-showcase a.product-showcase__cta-button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 12px;
+  background: #f5a623;
+  color: #1e2d4a;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.18s;
+}
+
+.product-showcase a.product-showcase__cta-button:hover {
+  background: #e09510;
+  color: #1e2d4a;
+}
+
+.product-showcase__cta-note {
+  margin: 12px 0 0;
+  color: var(--product-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 /* Feature Sections alternating layout */
 .product-showcase__feature {
   padding: 96px 24px;
