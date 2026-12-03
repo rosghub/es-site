@@ -41,36 +41,42 @@ const featureHighlights = [
         title: "Designed for Quick Estimates",
         description:
             "Add rooms, surfaces, repairs, and photos in seconds.",
+        href: "/paint-estimate-app/estimating",
     },
     {
         icon: "⚠️",
         title: "Catch Mistakes Before You Send",
         description:
             "Rooms missing wall or ceiling dimensions get flagged before the client sees a number.",
+        href: "/paint-estimate-app/estimating",
     },
     {
         icon: "⏱",
         title: "Industry-Trusted Calculations",
         description:
             "Use production rates, production area, and spread rate to price each room accurately.",
+        href: "/paint-estimate-app/how-to-price-a-painting-job",
     },
     {
         icon: "🔄",
         title: "Keep your CRM",
         description:
             "Leads and sold-job updates can move through webhooks and APIs. EstimateSync is not a CRM.",
+        href: "/docs/guide/integrations",
     },
     {
         icon: "📄",
         title: "Configurable estimates and invoices",
         description:
             "Brand each document with your logo and terms, and control the details customers see.",
+        href: "/paint-estimate-app/account-settings",
     },
     {
         icon: "💳",
         title: "Payment Requests",
         description:
             "Request payments, track open balances, and know exactly what is still owed.",
+        href: "/paint-estimate-app/payments",
     },
 ];
 
@@ -352,6 +358,12 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                     <div className="feature-card-icon" aria-hidden="true">{feature.icon}</div>
                                     <h3>{feature.title}</h3>
                                     <p>{feature.description}</p>
+                                    {feature.href ? (
+                                        <a className="feature-card-link" href={feature.href}>
+                                            Learn more
+                                            <span className="feature-card-link-name"> about {feature.title}</span>
+                                        </a>
+                                    ) : null}
                                 </article>
                             ))}
                         </div>
