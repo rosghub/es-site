@@ -47,7 +47,14 @@ describe("VitePress config", () => {
 
     expect(nav.slice(-2)).toEqual([
       { text: "Open Console", link: "/console", target: "_self" },
-      { text: "Get a beta invite", link: "/paint-estimate-app#waitlist", target: "_self" },
+      {
+        component: "NavInviteButton",
+        props: {
+          text: "Get a beta invite",
+          shortText: "Beta invite",
+          link: "/paint-estimate-app#waitlist",
+        },
+      },
     ]);
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
   });

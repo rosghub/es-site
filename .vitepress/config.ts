@@ -203,7 +203,15 @@ export default defineConfig({
       { text: "Reference", link: "/docs/reference/items" },
       // The web app serves these routes, so load them as full pages.
       { text: "Open Console", link: "/console", target: "_self" },
-      { text: "Get a beta invite", link: "/paint-estimate-app#waitlist", target: "_self" },
+      // theme/NavInviteButton.vue draws this one as the landing page's button.
+      {
+        component: "NavInviteButton",
+        props: {
+          text: "Get a beta invite",
+          shortText: "Beta invite",
+          link: "/paint-estimate-app#waitlist",
+        },
+      },
     ],
     sidebar: {
       "/paint-estimate-app/": [
