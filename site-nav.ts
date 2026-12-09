@@ -24,10 +24,19 @@ export const guideNavItems: SiteNavLink[] = [
   { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
 ];
 
-export const mainNav: { text: string; items: SiteNavLink[] }[] = [
-  { text: "Features", items: featureNavItems },
-  { text: "Guides", items: guideNavItems },
+export const topNavLinks: SiteNavLink[] = [
+  { text: "Estimating", link: "/paint-estimate-app/estimating" },
+  { text: "Estimates & Invoices", link: "/paint-estimate-app/projects" },
+  { text: "Get Paid", link: "/paint-estimate-app/payments" },
 ];
+
+export const featuresAndGuidesNav = {
+  text: "Features & Guides",
+  groups: [
+    { text: "Features", items: featureNavItems },
+    { text: "Guides", items: guideNavItems },
+  ],
+};
 
 export const teamsNavItem: SiteNavLink = {
   text: "Teams",

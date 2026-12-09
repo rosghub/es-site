@@ -40,17 +40,18 @@ describe("VitePress config", () => {
     expect(await dev.transformHtml?.(page, "", {} as never)).toBe(page);
   });
 
-  it("orders the header as Features, Guides, then the beta invite", async () => {
+  it("orders the header as plain links, one Features and Guides menu, then the beta invite", async () => {
     vi.resetModules();
     const { default: config, betaInviteNavLabel } = await import("./config");
     const {
       betaInviteNavLink,
       betaInviteNavShortLabel,
       featureNavItems,
+      featuresAndGuidesNav,
       footerResourceLinks,
       guideNavItems,
-      mainNav,
       teamsNavItem,
+      topNavLinks,
     } = await import("../site-nav");
     const nav = config.themeConfig?.nav ?? [];
     const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
@@ -64,11 +65,20 @@ describe("VitePress config", () => {
     expect(configSource).toContain('from "../site-nav"');
     expect(landingSource).toContain('from "../site-nav"');
     expect(footerSource).toContain("footerResourceLinks");
+    expect(topNavLinks.map((item) => item.text)).toEqual([
+      "Estimating",
+      "Estimates & Invoices",
+      "Get Paid",
+    ]);
     expect(nav).toEqual([
-      ...mainNav.map((group) => ({
-        text: group.text,
-        items: group.items.map(link),
-      })),
+      ...topNavLinks.map(link),
+      {
+        text: featuresAndGuidesNav.text,
+        items: featuresAndGuidesNav.groups.map((group) => ({
+          text: group.text,
+          items: group.items.map(link),
+        })),
+      },
       {
         component: "NavInviteButton",
         props: {

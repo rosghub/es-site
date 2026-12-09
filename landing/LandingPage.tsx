@@ -12,8 +12,9 @@ import {
     betaInviteNavLink,
     betaInviteNavShortLabel,
     featureNavItems,
+    featuresAndGuidesNav,
     footerResourceLinks,
-    mainNav,
+    topNavLinks,
 } from "../site-nav";
 import "./LandingPage.css";
 
@@ -280,9 +281,9 @@ const fieldArticles = [
 
 // The header menus. Labels and links come from site-nav.ts, the same list
 // the other pages use.
-const navMenus = mainNav.map((menu) => ({
-    label: menu.text,
-    items: menu.items.map((item) => ({
+const navMenus = featuresAndGuidesNav.groups.map((group) => ({
+    label: group.text,
+    items: group.items.map((item) => ({
         title: item.text,
         href: item.link,
     })),
@@ -464,22 +465,32 @@ function LandingNav() {
                 <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
             </a>
             <ul className="nav-links">
-                {navMenus.map((menu) => (
-                    <li key={menu.label}>
-                        <details className="landing-nav-menu">
-                            <summary className="nav-link landing-nav-menu-trigger">{menu.label}</summary>
-                            <ul className="landing-nav-menu-panel">
-                                {menu.items.map((item) => (
-                                    <li key={item.href}>
-                                        <a href={item.href} className="landing-nav-menu-item">
-                                            <span className="landing-nav-menu-item-title">{item.title}</span>
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </details>
+                {topNavLinks.map((item) => (
+                    <li key={item.link}>
+                        <a href={item.link} className="nav-link">{item.text}</a>
                     </li>
                 ))}
+                <li>
+                    <details className="landing-nav-menu">
+                        <summary className="nav-link landing-nav-menu-trigger">{featuresAndGuidesNav.text}</summary>
+                        <div className="landing-nav-menu-panel landing-nav-menu-panel--groups">
+                            {navMenus.map((menu) => (
+                                <div key={menu.label} className="landing-nav-menu-group">
+                                    <p className="landing-nav-menu-group-label">{menu.label}</p>
+                                    <ul>
+                                        {menu.items.map((item) => (
+                                            <li key={item.href}>
+                                                <a href={item.href} className="landing-nav-menu-item">
+                                                    <span className="landing-nav-menu-item-title">{item.title}</span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </details>
+                </li>
             </ul>
             <div className="nav-actions">
                 <a href={betaInviteNavLink} className="btn-nav-primary" aria-label={betaInviteNavLabel}>
@@ -491,6 +502,14 @@ function LandingNav() {
                         <span className="landing-nav-mobile-icon" aria-hidden="true" />
                     </summary>
                     <div className="landing-nav-mobile-panel">
+                        <ul className="landing-nav-mobile-links">
+                            {topNavLinks.map((item) => (
+                                <li key={item.link}>
+                                    <a href={item.link} className="landing-nav-mobile-link">{item.text}</a>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="landing-nav-mobile-heading">{featuresAndGuidesNav.text}</p>
                         {navMenus.map((menu) => (
                             <div key={menu.label} className="landing-nav-mobile-group">
                                 <p className="landing-nav-mobile-heading">{menu.label}</p>
@@ -601,39 +620,63 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                 </ul>
             </section>
 
-            <section className="section" id="estimating-app" aria-labelledby="estimating-app-title">
-                <div className="section-inner">
-                    <div className="features-header">
-                        <div className="section-label">
-                            <span className="section-label-icon">🎨</span>
-                            Made for Painting Contractors
+            <section className="section contractor-section" id="estimating-app" aria-labelledby="estimating-app-title">
+                <div className="section-inner contractor-layout">
+                    <div>
+                        <div className="features-header">
+                            <div className="section-label">
+                                <span className="section-label-icon">🎨</span>
+                                Made for Painting Contractors
+                            </div>
+                            <h2 id="estimating-app-title" className="section-title">
+                                A painting estimate app built for professional painters
+                            </h2>
                         </div>
-                        <h2 id="estimating-app-title" className="section-title">
-                            A painting estimate app for contractors
-                        </h2>
+                        <div className="contractor-blocks">
+                            <div>
+                                <h3>Walk the job and price every room</h3>
+                                <p>
+                                    Most &ldquo;estimate apps&rdquo; are invoice apps with a nicer logo.
+                                    EstimateSync gives painting contractors a room-by-room workflow.
+                                    Walk the property, add each room, and record surfaces, coats, and
+                                    prep as you go. That is what to look for in the best painting
+                                    estimate app for contractors.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Your rates, your markup</h3>
+                                <p>
+                                    Every work item uses production rates and spread rates you control
+                                    to calculate labor hours and paint quantities. Add your labor costs,
+                                    material costs, and markup, and defend the number room by room.
+                                    That is the test of the best app for painting estimates.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Send it, sell it, get paid your way</h3>
+                                <p>
+                                    Send a branded proposal from your phone. Once the job is sold,
+                                    request a deposit or a payment through Venmo, PayPal, or whatever
+                                    method you already use, and track what&apos;s still owed.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="contractor-cta">
+                            <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
+                            <a href="/paint-estimate-app/estimating" className="contractor-cta-link">
+                                See how room-by-room estimating works
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <p>Available on iOS &amp; Android, for phone and tablet.</p>
+                        </div>
                     </div>
-                    <div className="section-prose">
-                        <p>
-                            Most &ldquo;estimate apps&rdquo; are invoice apps with a nicer logo. You
-                            still do all the math yourself. EstimateSync gives residential and
-                            commercial painting contractors a room-by-room estimating workflow
-                            instead. Walk the property, add each room, and record surfaces, coats,
-                            and prep work as you go. That is what to look for in the best painting
-                            estimate app for contractors.
-                        </p>
-                        <p>
-                            Every work item uses production rates and spread rates to calculate
-                            labor hours and paint quantities. Add your labor costs, material costs,
-                            and markup to build an accurate painting estimate you can defend room
-                            by room. That is the test of the best app for painting estimates.
-                        </p>
-                        <p>
-                            Create estimates and send branded proposals from your phone. Once the
-                            job is sold, get paid your way with Venmo, PayPal, or whatever link you
-                            already use, and track what's still owed in the same painting estimate
-                            app. EstimateSync is available for iOS and Android.
-                        </p>
-                    </div>
+                    <PhoneScreenshot
+                        src="/screenshots/rooms.png"
+                        sizes="(max-width: 1100px) 260px, 300px"
+                        alt="Room list with time, materials, and a total for each room"
+                        className="landing-device-frame"
+                        loading="lazy"
+                    />
                 </div>
             </section>
 

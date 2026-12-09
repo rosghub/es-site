@@ -10,9 +10,10 @@ import {
   betaInviteNavLink,
   betaInviteNavShortLabel,
   featureNavItems,
+  featuresAndGuidesNav,
   guideNavItems,
-  mainNav,
   teamsNavItem,
+  topNavLinks,
 } from "../site-nav";
 
 export { betaInviteNavLabel };
@@ -191,10 +192,14 @@ export default defineConfig({
     },
     siteTitle: "EstimateSync",
     nav: [
-      ...mainNav.map((group) => ({
-        text: group.text,
-        items: group.items.map(({ text, link }) => ({ text, link })),
-      })),
+      ...topNavLinks.map(({ text, link }) => ({ text, link })),
+      {
+        text: featuresAndGuidesNav.text,
+        items: featuresAndGuidesNav.groups.map((group) => ({
+          text: group.text,
+          items: group.items.map(({ text, link }) => ({ text, link })),
+        })),
+      },
       // theme/NavInviteButton.vue draws this one as the landing page's button.
       {
         component: "NavInviteButton",

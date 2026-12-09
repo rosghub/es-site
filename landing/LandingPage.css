@@ -162,6 +162,33 @@ body {
     box-shadow: var(--shadow-lg);
 }
 
+.landing-page .landing-nav-menu-panel--groups {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr);
+    gap: 4px 12px;
+    min-width: 520px;
+    max-width: 560px;
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.landing-page .landing-nav-menu-group ul,
+.landing-page .landing-nav-mobile-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.landing-page .landing-nav-menu-group-label {
+    margin: 8px 12px 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
 .landing-nav-menu-item {
     display: flex;
     flex-direction: column;
@@ -575,6 +602,58 @@ body {
 .section-inner {
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.landing-page .contractor-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.landing-page .contractor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) auto;
+    gap: 48px;
+    align-items: center;
+}
+
+.landing-page .contractor-blocks {
+    display: grid;
+    gap: 22px;
+}
+
+.landing-page .contractor-blocks h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.landing-page .contractor-blocks p,
+.landing-page .contractor-cta p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.landing-page .contractor-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-top: 28px;
+}
+
+.landing-page .contractor-cta-link {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.landing-page .contractor-cta-link:hover {
+    text-decoration: underline;
 }
 
 .section-label {
@@ -1425,11 +1504,16 @@ body {
 }
 
 @media (max-width: 1100px) {
-    .hero-inner {
+    .hero-inner,
+    .landing-page .contractor-layout {
         grid-template-columns: 1fr;
         min-height: auto;
         gap: 48px;
         text-align: center;
+    }
+
+    .landing-page .contractor-cta {
+        justify-content: center;
     }
 
     .hero-left {
