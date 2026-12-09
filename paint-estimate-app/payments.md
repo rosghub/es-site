@@ -1,6 +1,6 @@
 ---
-title: "Painting Invoices, Deposits, and Payment Tracking"
-description: "Send painting estimates clients can confirm online, request deposits with the payment links you already use, and track open balances for every job with EstimateSync."
+title: "Get Paid Your Way: Venmo, PayPal, or Your Own Method"
+description: "Request payment through Venmo, PayPal, or whatever method you already use, and track what's still owed on every painting job."
 "source packet": "projects-packet.md; account-settings-portal-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/payments"
@@ -15,8 +15,8 @@ pageClass: product-page
 product:
   hero:
     lead: >-
-      Get the estimate out and the deposit in, then know exactly what's still
-      owed on every job.
+      Get paid your way. Request payment through Venmo, PayPal, or whatever
+      method you already use, then see what's still owed on every job.
     image: "/invoice-laptop.png"
     imageAlt: "Customer invoice page on a laptop"
   sections:
@@ -43,15 +43,15 @@ product:
           project moves to Sold. Your team gets the work order with links to
           view the job and schedule it. Not Included items show up as notes,
           so the crew knows which rooms to leave alone.
-    - heading: "Request the deposit"
+    - heading: "Get paid your way"
       image: "/screenshots/payments.png"
       imageAlt: "Payment progress with collected amount, open balance, and payment history"
       imagePosition: "right"
       body:
         - >-
-          Send a payment request for part of the job or the full balance, with
-          the payment links you already use, like Venmo, Zelle, or a card
-          processor. Cash and check instructions can go out with it too.
+          Send a payment request for part of the job or the full balance.
+          Customers pay through Venmo, PayPal, or whatever method you already
+          use. Cash and check instructions can go out with it too.
       bullets:
         - "Quick percentage presets or a custom amount"
         - "Set a default deposit that fills in when a job is sold"

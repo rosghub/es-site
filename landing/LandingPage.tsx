@@ -83,7 +83,7 @@ const featureHighlights = [
         icon: "💳",
         title: "Payment Requests",
         description:
-            "Request payments, track open balances, and know exactly what is still owed.",
+            "Get paid your way: Venmo, PayPal, or whatever you use.",
         href: "/paint-estimate-app/payments",
     },
 ];
@@ -119,7 +119,7 @@ const featureShowcaseSections = [
         bullets: [
             "Customize document layouts, scope, notes, terms, and branding",
             "Write and reuse email messages for estimates, invoices, and follow-ups",
-            "Send payment requests with a simple way for customers to pay",
+            "Request payment through Venmo, PayPal, or your own link",
             "Get notified when documents are viewed and payment statuses change",
         ],
         learnMoreUrl: "/paint-estimate-app/payments",
@@ -204,7 +204,7 @@ const homepageFaqs = [
     {
         question: "How do I send estimates and get paid?",
         answer:
-            "Send a branded proposal from your phone. You put your own Venmo, PayPal, and other payment links on the invoice. Credit card processing through Square or a similar service is planned but isn't live yet.",
+            "Send a branded proposal from your phone, then get paid your way. Put your Venmo, PayPal, or whatever payment link you already use on the invoice. Credit card processing through Square is planned but isn't live yet.",
     },
 ];
 
@@ -295,41 +295,81 @@ type FeatureIconName = "rooms" | "estimate" | "payments" | "contacts";
 function FeatureIcon({ name }: { name: FeatureIconName }) {
     const navy = "#1e2d4a";
     const amber = "#f5a623";
+    const cream = "#fff8ee";
+    const ink = "#4e5f7a";
+    const shared = {
+        viewBox: "0 0 220 108",
+        role: "img" as const,
+        focusable: false,
+        "aria-hidden": true as const,
+    };
+    const label = {
+        fontFamily: "Manrope, Segoe UI, sans-serif",
+        fill: navy,
+    };
     if (name === "rooms") {
         return (
-            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-                <rect x="4" y="4" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
-                <rect x="18" y="4" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
-                <rect x="4" y="18" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
-                <rect x="18" y="18" width="10" height="10" rx="2.5" fill={amber} />
+            <svg {...shared}>
+                <rect x="1" y="1" width="218" height="102" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+                <text x="16" y="26" fontSize="15" fontWeight="800" {...label}>Rooms</text>
+                <rect x="118" y="10" width="86" height="24" rx="12" fill={amber} />
+                <text x="161" y="27" textAnchor="middle" fontSize="13" fontWeight="800" {...label}>$3,452</text>
+                {[0, 1].map((row) => (
+                    <g key={row} transform={`translate(0 ${row * 28})`}>
+                        <circle cx="24" cy="58" r="10" fill={navy} />
+                        <text x="24" y="62" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">{row + 1}</text>
+                        <text x="42" y="62" fontSize="14" fontWeight="700" {...label}>{["Side porch", "Entry"][row]}</text>
+                        <text x="204" y="62" textAnchor="end" fontSize="14" fontWeight="800" fill={amber}>{["$668", "$1,568"][row]}</text>
+                    </g>
+                ))}
             </svg>
         );
     }
     if (name === "estimate") {
         return (
-            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-                <path d="M8 4.5h11l5 5V27.5H8v-23z" fill="none" stroke={navy} strokeWidth="1.8" strokeLinejoin="round" />
-                <path d="M19 4.5V10h5" fill={amber} stroke={navy} strokeWidth="1.8" strokeLinejoin="round" />
-                <path d="M12 16h8M12 20.5h8M12 25h5" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
+            <svg {...shared}>
+                <rect x="46" y="6" width="128" height="96" rx="8" fill="#fff" stroke={navy} strokeWidth="1.5" />
+                <rect x="58" y="16" width="46" height="22" rx="4" fill={amber} />
+                <text x="81" y="31" textAnchor="middle" fontSize="11" fontWeight="800" {...label}>Logo</text>
+                <text x="160" y="26" textAnchor="end" fontSize="9" fill={ink}>Apr 3, 2026</text>
+                <text x="160" y="38" textAnchor="end" fontSize="9" fill={ink}>EST-260124</text>
+                <path d="M58 48h104" stroke="#e4e0d8" strokeWidth="1.5" />
+                <text x="58" y="64" fontSize="12" fontWeight="800" {...label}>Room 1</text>
+                <text x="162" y="64" textAnchor="end" fontSize="12" fontWeight="800" {...label}>$1,361</text>
+                <path d="M58 78h70" stroke={navy} strokeWidth="1.4" />
+                <text x="58" y="92" fontSize="9" fill={ink}>Signature</text>
             </svg>
         );
     }
     if (name === "payments") {
         return (
-            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-                <rect x="3.5" y="8" width="20" height="14" rx="3" fill="none" stroke={navy} strokeWidth="1.8" />
-                <path d="M3.5 13h20" stroke={navy} strokeWidth="1.8" />
-                <circle cx="23.5" cy="21.5" r="5.2" fill={amber} />
-                <path d="M23.5 19.2v4.6M21.4 21.5h4.2" stroke={navy} strokeWidth="1.6" strokeLinecap="round" />
+            <svg {...shared}>
+                <rect x="1" y="1" width="218" height="106" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+                <text x="16" y="28" fontSize="14" fontWeight="800" {...label}>Payment request</text>
+                <text x="204" y="28" textAnchor="end" fontSize="14" fontWeight="800" {...label}>$1,678</text>
+                <rect x="16" y="44" width="72" height="26" rx="13" fill={navy} />
+                <text x="52" y="62" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">Venmo</text>
+                <rect x="96" y="44" width="72" height="26" rx="13" fill={amber} />
+                <text x="132" y="62" textAnchor="middle" fontSize="12" fontWeight="800" {...label}>PayPal</text>
+                <rect x="16" y="78" width="78" height="20" rx="10" fill="#fff" stroke={navy} strokeWidth="1.4" />
+                <path d="M26 88l4 4 8-8" fill="none" stroke={amber} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="44" y="92" fontSize="11" fontWeight="800" {...label}>Paid</text>
             </svg>
         );
     }
     return (
-        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-            <circle cx="12" cy="11" r="4" fill="none" stroke={navy} strokeWidth="1.8" />
-            <path d="M5.5 24.5c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5" fill="none" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
-            <rect x="19" y="14" width="9" height="9" rx="2" fill={amber} />
-            <path d="M21 16.5h5M23.5 16.5v-1.2" stroke={navy} strokeWidth="1.4" strokeLinecap="round" />
+        <svg {...shared}>
+            <rect x="1" y="1" width="218" height="106" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+            <circle cx="36" cy="40" r="16" fill={amber} />
+            <circle cx="36" cy="36" r="6" fill={navy} />
+            <path d="M26 50c2-5 6-7 10-7s8 2 10 7" fill="none" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
+            <text x="62" y="36" fontSize="14" fontWeight="800" {...label}>Alex Rivera</text>
+            <text x="62" y="54" fontSize="12" fill={ink}>Walkthrough</text>
+            <rect x="150" y="22" width="52" height="58" rx="8" fill="#fff" stroke={navy} strokeWidth="1.5" />
+            <rect x="150" y="22" width="52" height="16" rx="8" fill={navy} />
+            <text x="176" y="34" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff">AUG</text>
+            <text x="176" y="62" textAnchor="middle" fontSize="18" fontWeight="800" {...label}>24</text>
+            <text x="16" y="90" fontSize="12" fontWeight="700" {...label}>10:00 AM</text>
         </svg>
     );
 }
@@ -355,7 +395,7 @@ const heroFeatureCards: {
     {
         title: paymentsNavItem.text,
         href: paymentsNavItem.link,
-        benefit: "Know exactly what is still owed.",
+        benefit: "Get paid your way: Venmo, PayPal, or whatever you use.",
         icon: "payments",
     },
     {
@@ -548,7 +588,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     {heroFeatureCards.map((card) => (
                         <li key={card.href}>
                             <article className="hero-feature-card">
-                                <span className="hero-feature-icon">
+                                <span className="hero-feature-visual">
                                     <FeatureIcon name={card.icon} />
                                 </span>
                                 <h2>
@@ -589,8 +629,9 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         </p>
                         <p>
                             Create estimates and send branded proposals from your phone. Once the
-                            job is sold, collect deposits, track payments, and manage the job in the
-                            same painting estimate app. EstimateSync is available for iOS and Android.
+                            job is sold, get paid your way with Venmo, PayPal, or whatever link you
+                            already use, and track what's still owed in the same painting estimate
+                            app. EstimateSync is available for iOS and Android.
                         </p>
                     </div>
                 </div>
