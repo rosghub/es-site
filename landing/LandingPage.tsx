@@ -6,7 +6,15 @@
 // preview with a placeholder form.
 import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
-import PhoneScreenshot from "./PhoneScreenshot";
+import PhoneScreenshot, { buildPhoneScreenshotSrcSet } from "./PhoneScreenshot";
+import {
+    betaInviteNavLabel,
+    betaInviteNavLink,
+    betaInviteNavShortLabel,
+    featureNavItems,
+    footerResourceLinks,
+    mainNav,
+} from "../site-nav";
 import "./LandingPage.css";
 
 // Match the title and description the web app shell already publishes, so the
@@ -238,75 +246,46 @@ const fieldArticles = [
     },
 ];
 
-// The header menus. They link to the site's other pages, and use the same
-// section names as the header on those pages.
-type NavMenu = {
-    label: string;
-    items: { title: string; description?: string; href: string }[];
-};
+// The header menus. Labels and links come from site-nav.ts, the same list
+// the other pages use.
+const navMenus = mainNav.map((menu) => ({
+    label: menu.text,
+    items: menu.items.map((item) => ({
+        title: item.text,
+        href: item.link,
+    })),
+}));
 
-const navMenus: NavMenu[] = [
+const [estimatingNavItem, estimatesNavItem, paymentsNavItem, contactsNavItem] = featureNavItems;
+
+const heroFeatureCards = [
     {
-        label: "Product",
-        items: [
-            {
-                title: "Estimating",
-                description: "Price each room with production rates, spread rates, and markup.",
-                href: "/paint-estimate-app/estimating",
-            },
-            {
-                title: "Projects",
-                description: "Status, versions, totals, and payments for every job in one place.",
-                href: "/paint-estimate-app/projects",
-            },
-            {
-                title: "Payments",
-                description: "Send invoices, collect deposits, and track what's still owed.",
-                href: "/paint-estimate-app/payments",
-            },
-            {
-                title: "Teams",
-                description: "One shared workspace for everyone who touches an estimate.",
-                href: "/paint-estimate-app/teams",
-            },
-            {
-                title: "Contacts and Appointments",
-                description: "Customer intake from first contact to scheduled walkthrough.",
-                href: "/paint-estimate-app/contacts-appointments",
-            },
-        ],
+        title: estimatingNavItem.text,
+        href: estimatingNavItem.link,
+        benefit: "Add rooms, surfaces, repairs, and photos in seconds.",
+        imageSrc: "/screenshots/rooms.png",
+        imageAlt: "Rooms screen with time, materials, and a total for each room",
     },
     {
-        label: "Articles",
-        items: [
-            {
-                title: "How to Estimate a Painting Job",
-                href: "/paint-estimate-app/how-to-estimate-a-painting-job",
-            },
-            {
-                title: "How to Price a Painting Job",
-                href: "/paint-estimate-app/how-to-price-a-painting-job",
-            },
-            {
-                title: "Painting Estimate Spreadsheet",
-                href: "/paint-estimate-app/painting-estimate-spreadsheet",
-            },
-        ],
+        title: "Branded Estimates and Invoices",
+        href: estimatesNavItem.link,
+        benefit: "Brand each document with your logo and terms, and control the details customers see.",
+        imageSrc: "/screenshots/reviewscreen_1x2.png",
+        imageAlt: "Branded estimate preview with a logo, the customer, and a living room total",
     },
     {
-        label: "Help",
-        items: [
-            {
-                title: "Guides",
-                description: "Step-by-step help for setting up and using EstimateSync.",
-                href: "/docs/guide/account-team-access",
-            },
-            {
-                title: "Reference",
-                description: "Items, project statuses, roles, and payment settings explained.",
-                href: "/docs/reference/items",
-            },
-        ],
+        title: paymentsNavItem.text,
+        href: paymentsNavItem.link,
+        benefit: "Request payments, track open balances, and know exactly what is still owed.",
+        imageSrc: "/screenshots/payments.png",
+        imageAlt: "Payment progress screen with an open balance, a payment request, and payment history",
+    },
+    {
+        title: contactsNavItem.text,
+        href: contactsNavItem.link,
+        benefit: "From first contact to scheduled walkthrough, customer intake that just works.",
+        imageSrc: "/screenshots/dash_1x2.png",
+        imageAlt: "Dashboard with Contacts and Appointments above the job pipeline",
     },
 ];
 
@@ -377,11 +356,6 @@ function LandingNav() {
                                     <li key={item.href}>
                                         <a href={item.href} className="landing-nav-menu-item">
                                             <span className="landing-nav-menu-item-title">{item.title}</span>
-                                            {item.description && (
-                                                <span className="landing-nav-menu-item-description">
-                                                    {item.description}
-                                                </span>
-                                            )}
                                         </a>
                                     </li>
                                 ))}
@@ -391,13 +365,9 @@ function LandingNav() {
                 ))}
             </ul>
             <div className="nav-actions">
-                <a href="/console" className="btn-nav-ghost" aria-label="Open Console">
-                    <span className="landing-nav-label-long">Open Console</span>
-                    <span className="landing-nav-label-short">Console</span>
-                </a>
-                <a href="#waitlist" className="btn-nav-primary" aria-label="Get a beta invite">
-                    <span className="landing-nav-label-long">Get a beta invite →</span>
-                    <span className="landing-nav-label-short">Beta invite</span>
+                <a href={betaInviteNavLink} className="btn-nav-primary" aria-label={betaInviteNavLabel}>
+                    <span className="landing-nav-label-long">{betaInviteNavLabel} →</span>
+                    <span className="landing-nav-label-short">{betaInviteNavShortLabel}</span>
                 </a>
                 <details className="landing-nav-mobile">
                     <summary className="landing-nav-mobile-toggle" aria-label="Menu">
@@ -470,10 +440,36 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             sizes={phoneScreenshotSizes}
                             alt="Room screen with dimensions, repairs, and painting items"
                             className="landing-device-frame"
+                            loading="eager"
                         />
                     </div>
                 </div>
             </header>
+
+            <section className="hero-feature-row" aria-label="Features">
+                <ul className="hero-feature-grid">
+                    {heroFeatureCards.map((card) => (
+                        <li key={card.href}>
+                            <article className="hero-feature-card">
+                                <img
+                                    src={card.imageSrc}
+                                    srcSet={buildPhoneScreenshotSrcSet(card.imageSrc)}
+                                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 280px"
+                                    alt={card.imageAlt}
+                                    width={320}
+                                    height={108}
+                                />
+                                <div className="hero-feature-copy">
+                                    <h2>
+                                        <a href={card.href}>{card.title}</a>
+                                    </h2>
+                                    <p>{card.benefit}</p>
+                                </div>
+                            </article>
+                        </li>
+                    ))}
+                </ul>
+            </section>
 
             <section className="section" id="estimating-software" aria-labelledby="estimating-software-title">
                 <div className="section-inner">
@@ -565,6 +561,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         sizes={phoneScreenshotSizes}
                                         alt={section.imageAlt}
                                         className="landing-device-frame"
+                                        loading="lazy"
                                     />
                                 </div>
                             ) : (
@@ -575,6 +572,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         src={section.imageSrc}
                                         alt={section.imageAlt}
                                         className="split-laptop-visual"
+                                        loading="lazy"
                                     />
                                 </div>
                             )}
@@ -814,13 +812,25 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
 
             <footer className="landing-footer" role="contentinfo">
                 <div className="footer-inner">
-                    <div className="footer-links">
-                        <a href="/paint-estimate-app/estimating" className="footer-link">Product Pages</a>
-                        <a href={hostingBaseUrl} target="_blank" rel="noreferrer" className="footer-link">EstimateSync</a>
-                        <a href="https://patchandpaintpros.com" target="_blank" rel="noreferrer" className="footer-link">Patch &amp; Paint Pros</a>
-                        <a href={privacyPolicyPath} className="footer-link">Privacy Policy</a>
+                    <nav className="footer-resources" aria-label="Resources">
+                        <p className="footer-heading">Resources</p>
+                        <ul>
+                            {footerResourceLinks.map((item) => (
+                                <li key={item.link}>
+                                    <a href={item.link}>{item.text}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                    <div className="footer-meta">
+                        <div className="footer-links">
+                            <a href="/paint-estimate-app/estimating" className="footer-link">Product Pages</a>
+                            <a href={hostingBaseUrl} target="_blank" rel="noreferrer" className="footer-link">EstimateSync</a>
+                            <a href="https://patchandpaintpros.com" target="_blank" rel="noreferrer" className="footer-link">Patch &amp; Paint Pros</a>
+                            <a href={privacyPolicyPath} className="footer-link">Privacy Policy</a>
+                        </div>
+                        <p className="footer-copy">© {new Date().getFullYear()} EstimateSync</p>
                     </div>
-                    <p className="footer-copy">© {new Date().getFullYear()} EstimateSync</p>
                 </div>
             </footer>
         </div>

@@ -40,76 +40,84 @@ describe("VitePress config", () => {
     expect(await dev.transformHtml?.(page, "", {} as never)).toBe(page);
   });
 
-  it("orders the header as Features, Guides, Help, then the beta invite", async () => {
+  it("orders the header as Features, Guides, then the beta invite", async () => {
     vi.resetModules();
     const { default: config, betaInviteNavLabel } = await import("./config");
+    const {
+      betaInviteNavLink,
+      betaInviteNavShortLabel,
+      featureNavItems,
+      footerResourceLinks,
+      guideNavItems,
+      mainNav,
+      teamsNavItem,
+    } = await import("../site-nav");
     const nav = config.themeConfig?.nav ?? [];
     const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
+    const navSource = fs.readFileSync(path.join(__dirname, "../site-nav.ts"), "utf8");
+    const landingSource = fs.readFileSync(path.join(__dirname, "../landing/LandingPage.tsx"), "utf8");
+    const footerSource = fs.readFileSync(path.join(__dirname, "theme/SiteFooter.vue"), "utf8");
+    const link = ({ text, link: href }: { text: string; link: string }) => ({ text, link: href });
 
-    expect(configSource.match(/Get a beta invite/g)).toEqual(["Get a beta invite"]);
-    expect(configSource).toContain("text: betaInviteNavLabel");
+    expect(navSource.match(/Get a beta invite/g)).toEqual(["Get a beta invite"]);
+    expect(configSource).not.toContain("Get a beta invite");
+    expect(configSource).toContain('from "../site-nav"');
+    expect(landingSource).toContain('from "../site-nav"');
+    expect(footerSource).toContain("footerResourceLinks");
     expect(nav).toEqual([
-      {
-        text: "Features",
-        items: [
-          { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
-          { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
-          { text: "Payment Requests", link: "/paint-estimate-app/payments" },
-          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
-        ],
-      },
-      {
-        text: "Guides",
-        items: [
-          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
-          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
-          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
-        ],
-      },
-      {
-        text: "Help",
-        items: [
-          { text: "Guides", link: "/docs/guide/account-team-access" },
-          { text: "Reference", link: "/docs/reference/items" },
-        ],
-      },
+      ...mainNav.map((group) => ({
+        text: group.text,
+        items: group.items.map(link),
+      })),
       {
         component: "NavInviteButton",
         props: {
           text: betaInviteNavLabel,
-          shortText: "Beta invite",
-          link: "/paint-estimate-app#waitlist",
+          shortText: betaInviteNavShortLabel,
+          link: betaInviteNavLink,
         },
       },
     ]);
+    expect(featureNavItems.map((item) => item.link)).toEqual([
+      "/paint-estimate-app/estimating",
+      "/paint-estimate-app/projects",
+      "/paint-estimate-app/payments",
+      "/paint-estimate-app/contacts-appointments",
+    ]);
+    expect(guideNavItems.map((item) => item.text)).toEqual([
+      "How to Price a Painting Job",
+      "How to Estimate a Painting Job",
+      "Painting Estimate Spreadsheet",
+    ]);
+    expect(footerResourceLinks).toEqual([
+      { text: "Guides", link: "/docs/guide/account-team-access" },
+      { text: "Reference", link: "/docs/reference/items" },
+      teamsNavItem,
+      { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
+    ]);
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Help" }));
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Open Console" }));
     expect(JSON.stringify(nav)).not.toContain("/paint-estimate-app/teams");
+    expect(JSON.stringify(nav)).not.toContain("/paint-estimate-app/account-settings");
+    expect(JSON.stringify(nav)).not.toContain("/docs/");
+    expect(landingSource).not.toContain("Open Console");
   });
 
   it("groups the marketing sidebar into Features and Guides", async () => {
     vi.resetModules();
     const config = (await import("./config")).default;
+    const { featureNavItems, guideNavItems, teamsNavItem } = await import("../site-nav");
+    const link = ({ text, link: href }: { text: string; link: string }) => ({ text, link: href });
 
     expect(config.themeConfig?.sidebar?.["/paint-estimate-app/"]).toEqual([
       {
         text: "Features",
-        items: [
-          { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
-          { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
-          { text: "Payment Requests", link: "/paint-estimate-app/payments" },
-          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
-          { text: "Teams", link: "/paint-estimate-app/teams" },
-        ],
+        items: [...featureNavItems.map(link), link(teamsNavItem)],
       },
       {
         text: "Guides",
-        items: [
-          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
-          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
-          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
-        ],
+        items: guideNavItems.map(link),
       },
     ]);
   });

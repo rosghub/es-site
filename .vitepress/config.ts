@@ -5,6 +5,17 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { addGoogleTagToHead } from "./google-tag-manager";
+import {
+  betaInviteNavLabel,
+  betaInviteNavLink,
+  betaInviteNavShortLabel,
+  featureNavItems,
+  guideNavItems,
+  mainNav,
+  teamsNavItem,
+} from "../site-nav";
+
+export { betaInviteNavLabel };
 
 const siteUrl = "https://estimatesync.com";
 const defaultShareImage = "/banners/estimating-banner.png";
@@ -26,8 +37,6 @@ const loadsGoogleTag =
   !isStandalone &&
   !docsEnvMode && !process.env.PQP_DOCS_SKIP_GOOGLE_TAG && !process.argv.includes("dev");
 const appLandingPath = "/paint-estimate-app";
-// The primary nav invite button. Rename it on this line.
-export const betaInviteNavLabel = "Get a beta invite";
 const appLandingHref = process.argv.includes("dev")
   ? `${process.env.PQP_APP_ORIGIN ?? "http://127.0.0.1:5173"}${appLandingPath}`
   : appLandingPath;
@@ -182,38 +191,17 @@ export default defineConfig({
     },
     siteTitle: "EstimateSync",
     nav: [
-      {
-        text: "Features",
-        items: [
-          { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
-          { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
-          { text: "Payment Requests", link: "/paint-estimate-app/payments" },
-          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
-        ],
-      },
-      {
-        text: "Guides",
-        items: [
-          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
-          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
-          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
-        ],
-      },
-      {
-        text: "Help",
-        items: [
-          { text: "Guides", link: "/docs/guide/account-team-access" },
-          { text: "Reference", link: "/docs/reference/items" },
-        ],
-      },
+      ...mainNav.map((group) => ({
+        text: group.text,
+        items: group.items.map(({ text, link }) => ({ text, link })),
+      })),
       // theme/NavInviteButton.vue draws this one as the landing page's button.
       {
         component: "NavInviteButton",
         props: {
           text: betaInviteNavLabel,
-          shortText: "Beta invite",
-          link: "/paint-estimate-app#waitlist",
+          shortText: betaInviteNavShortLabel,
+          link: betaInviteNavLink,
         },
       },
     ],
@@ -222,21 +210,13 @@ export default defineConfig({
         {
           text: "Features",
           items: [
-            { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
-            { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
-            { text: "Payment Requests", link: "/paint-estimate-app/payments" },
-            { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-            { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
-            { text: "Teams", link: "/paint-estimate-app/teams" },
+            ...featureNavItems.map(({ text, link }) => ({ text, link })),
+            { text: teamsNavItem.text, link: teamsNavItem.link },
           ],
         },
         {
           text: "Guides",
-          items: [
-            { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
-            { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
-            { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
-          ],
+          items: guideNavItems.map(({ text, link }) => ({ text, link })),
         },
       ],
       "/docs/guide/": [
