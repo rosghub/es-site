@@ -6,7 +6,7 @@
 // preview with a placeholder form.
 import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
-import PhoneScreenshot, { buildPhoneScreenshotSrcSet } from "./PhoneScreenshot";
+import PhoneScreenshot from "./PhoneScreenshot";
 import {
     betaInviteNavLabel,
     betaInviteNavLink,
@@ -17,12 +17,13 @@ import {
 } from "../site-nav";
 import "./LandingPage.css";
 
-// Match the title and description the web app shell already publishes, so the
-// structured data agrees with the live page.
+// Title and description for structured data. The preview also copies these
+// into the document title and link-preview tags after the page loads. The
+// live site's first HTML title and preview tags are set by the web app shell.
 const landingHead = {
-    title: "Painting Estimating Software for Contractors | EstimateSync",
+    title: "Paint Estimate App for Painting Contractors | EstimateSync",
     description:
-        "EstimateSync is painting estimating software for residential and commercial painting contractors. Build room-by-room estimates, calculate labor and paint quantities using production and spread rates, send branded proposals, collect payments, and manage jobs from your phone.",
+        "EstimateSync is a paint estimate app for painting contractors. Build room-by-room estimates, send branded proposals, and collect payments on iPhone, iPad, and Android.",
 };
 
 export type LandingWaitlistFormProps = {
@@ -258,34 +259,79 @@ const navMenus = mainNav.map((menu) => ({
 
 const [estimatingNavItem, estimatesNavItem, paymentsNavItem, contactsNavItem] = featureNavItems;
 
-const heroFeatureCards = [
+type FeatureIconName = "rooms" | "estimate" | "payments" | "contacts";
+
+function FeatureIcon({ name }: { name: FeatureIconName }) {
+    const navy = "#1e2d4a";
+    const amber = "#f5a623";
+    if (name === "rooms") {
+        return (
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                <rect x="4" y="4" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
+                <rect x="18" y="4" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
+                <rect x="4" y="18" width="10" height="10" rx="2.5" fill="none" stroke={navy} strokeWidth="1.8" />
+                <rect x="18" y="18" width="10" height="10" rx="2.5" fill={amber} />
+            </svg>
+        );
+    }
+    if (name === "estimate") {
+        return (
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                <path d="M8 4.5h11l5 5V27.5H8v-23z" fill="none" stroke={navy} strokeWidth="1.8" strokeLinejoin="round" />
+                <path d="M19 4.5V10h5" fill={amber} stroke={navy} strokeWidth="1.8" strokeLinejoin="round" />
+                <path d="M12 16h8M12 20.5h8M12 25h5" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    if (name === "payments") {
+        return (
+            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+                <rect x="3.5" y="8" width="20" height="14" rx="3" fill="none" stroke={navy} strokeWidth="1.8" />
+                <path d="M3.5 13h20" stroke={navy} strokeWidth="1.8" />
+                <circle cx="23.5" cy="21.5" r="5.2" fill={amber} />
+                <path d="M23.5 19.2v4.6M21.4 21.5h4.2" stroke={navy} strokeWidth="1.6" strokeLinecap="round" />
+            </svg>
+        );
+    }
+    return (
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <circle cx="12" cy="11" r="4" fill="none" stroke={navy} strokeWidth="1.8" />
+            <path d="M5.5 24.5c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5" fill="none" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
+            <rect x="19" y="14" width="9" height="9" rx="2" fill={amber} />
+            <path d="M21 16.5h5M23.5 16.5v-1.2" stroke={navy} strokeWidth="1.4" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+const heroFeatureCards: {
+    title: string;
+    href: string;
+    benefit: string;
+    icon: FeatureIconName;
+}[] = [
     {
         title: estimatingNavItem.text,
         href: estimatingNavItem.link,
-        benefit: "Add rooms, surfaces, repairs, and photos in seconds.",
-        imageSrc: "/screenshots/rooms.png",
-        imageAlt: "Rooms screen with time, materials, and a total for each room",
+        benefit: "Add rooms and photos in seconds.",
+        icon: "rooms",
     },
     {
         title: "Branded Estimates and Invoices",
         href: estimatesNavItem.link,
-        benefit: "Brand each document with your logo and terms, and control the details customers see.",
-        imageSrc: "/screenshots/reviewscreen_1x2.png",
-        imageAlt: "Branded estimate preview with a logo, the customer, and a living room total",
+        benefit: "Brand each document with your logo and terms.",
+        icon: "estimate",
     },
     {
         title: paymentsNavItem.text,
         href: paymentsNavItem.link,
-        benefit: "Request payments, track open balances, and know exactly what is still owed.",
-        imageSrc: "/screenshots/payments.png",
-        imageAlt: "Payment progress screen with an open balance, a payment request, and payment history",
+        benefit: "Know exactly what is still owed.",
+        icon: "payments",
     },
     {
         title: contactsNavItem.text,
         href: contactsNavItem.link,
-        benefit: "From first contact to scheduled walkthrough, customer intake that just works.",
-        imageSrc: "/screenshots/dash_1x2.png",
-        imageAlt: "Dashboard with Contacts and Appointments above the job pipeline",
+        benefit: "From first contact to the walkthrough.",
+        icon: "contacts",
     },
 ];
 
@@ -396,6 +442,25 @@ function LandingNav() {
 }
 
 export default function LandingPage({ WaitlistForm }: LandingPageProps) {
+    useEffect(() => {
+        document.title = landingHead.title;
+        const upsertMeta = (attribute: "name" | "property", key: string, content: string) => {
+            const selector = `meta[${attribute}="${key}"]`;
+            let element = document.head.querySelector(selector);
+            if (!(element instanceof HTMLMetaElement)) {
+                element = document.createElement("meta");
+                element.setAttribute(attribute, key);
+                document.head.appendChild(element);
+            }
+            element.content = content;
+        };
+        upsertMeta("name", "description", landingHead.description);
+        upsertMeta("property", "og:title", landingHead.title);
+        upsertMeta("property", "og:description", landingHead.description);
+        upsertMeta("name", "twitter:title", landingHead.title);
+        upsertMeta("name", "twitter:description", landingHead.description);
+    }, []);
+
     return (
         <div className="landing-page">
             <script
@@ -411,10 +476,10 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <div className="hero-left">
                         <div className="hero-badge">Built for painters. Ready from the start.</div>
                         <h1>
-                            Start estimating. <span>Not setting up software.</span>
+                            Start estimating <span>on your phone.</span>
                         </h1>
                         <p className="hero-sub">
-                            Fast and simple on your phone. Bid by the room, by the area, or your own way.
+                            A paint estimate app for contractors. Bid by the room, by the area, or your own way.
                         </p>
                         <div className="hero-actions">
                             <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
@@ -422,7 +487,8 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                 Add each room while you walk the job.
                             </span>
                         </div>
-                        <div className="store-badges store-badges--hidden">
+                        <p className="hero-availability">Available on iOS &amp; Android, for phone and tablet.</p>
+                        <div className="store-badges">
                             <a href="#waitlist" className="store-badge store-badge--ios" aria-label="Download on the App Store">
                                 <img src="/ios-badge.svg" alt="Download on the App Store" />
                             </a>
@@ -451,35 +517,28 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     {heroFeatureCards.map((card) => (
                         <li key={card.href}>
                             <article className="hero-feature-card">
-                                <img
-                                    src={card.imageSrc}
-                                    srcSet={buildPhoneScreenshotSrcSet(card.imageSrc)}
-                                    sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 280px"
-                                    alt={card.imageAlt}
-                                    width={320}
-                                    height={108}
-                                />
-                                <div className="hero-feature-copy">
-                                    <h2>
-                                        <a href={card.href}>{card.title}</a>
-                                    </h2>
-                                    <p>{card.benefit}</p>
-                                </div>
+                                <span className="hero-feature-icon">
+                                    <FeatureIcon name={card.icon} />
+                                </span>
+                                <h2>
+                                    <a href={card.href}>{card.title}</a>
+                                </h2>
+                                <p>{card.benefit}</p>
                             </article>
                         </li>
                     ))}
                 </ul>
             </section>
 
-            <section className="section" id="estimating-software" aria-labelledby="estimating-software-title">
+            <section className="section" id="estimating-app" aria-labelledby="estimating-app-title">
                 <div className="section-inner">
                     <div className="features-header">
                         <div className="section-label">
                             <span className="section-label-icon">🎨</span>
                             Made for Painting Contractors
                         </div>
-                        <h2 id="estimating-software-title" className="section-title">
-                            Painting estimating software built for professional painters
+                        <h2 id="estimating-app-title" className="section-title">
+                            A painting estimate app built for professional painters
                         </h2>
                     </div>
                     <div className="section-prose">
@@ -604,7 +663,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <section className="section landing-copy-section" aria-labelledby="your-numbers-title">
                             <div className="section-inner">
                                 <h2 id="your-numbers-title" className="section-title">
-                                    Your numbers, not the software&apos;s.
+                                    Your numbers, not ours.
                                 </h2>
                                 <div className="section-prose">
                                     <p>
@@ -614,7 +673,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         adjust it up or down to match what you know the job will take.
                                     </p>
                                     <p>
-                                        No paint estimating software can price a job on its own. You know when
+                                        No app can price a job on its own. You know when
                                         the setup is heavy, the prep is slow, the furniture has to move, or the
                                         client is picky. You also know when it&apos;s worth trimming margin to keep
                                         a crew busy through the winter. EstimateSync does the math and you make
@@ -644,9 +703,9 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                     <p>
                                         Running a small painting business, I&apos;ve watched a lot of money go to
                                         PayPal, Venmo, and Cash App in processing fees, usually 3 to 4 percent.
-                                        Some estimating software adds another 1 to 2 percent on top of that. In
+                                        Some estimating apps add another 1 to 2 percent on top of that. In
                                         an industry where a 10 percent net margin is typical, the payment
-                                        processors and the software can eat half your profit.
+                                        processors and the app can eat half your profit.
                                     </p>
                                     <p>
                                         EstimateSync&apos;s goal is to keep payments as cheap as possible, or free.

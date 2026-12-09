@@ -460,11 +460,16 @@ body {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
+    margin-top: 4px;
 }
 
-/* Temporary pre-launch state. Remove this modifier to show the store links. */
-.store-badges--hidden {
-    display: none;
+.landing-page .hero-availability {
+    margin: 16px 0 10px;
+    max-width: 460px;
+    color: var(--text-sub);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
 .store-badge {
@@ -1613,51 +1618,46 @@ body {
 .landing-page .hero-feature-card {
     display: flex;
     flex-direction: column;
+    gap: 8px;
     height: 100%;
+    padding: 16px 16px 18px;
     background: var(--white);
     border: 1px solid var(--border);
     border-radius: 16px;
-    overflow: hidden;
     box-shadow: var(--shadow);
 }
 
-.landing-page .hero-feature-card img {
-    display: block;
-    width: 100%;
-    height: 108px;
-    object-fit: cover;
-    object-position: top center;
-    background: var(--bg-section);
+.landing-page .hero-feature-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--amber-light);
 }
 
-.landing-page .hero-feature-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 12px 14px 14px;
-}
-
-.landing-page .hero-feature-copy h2 {
+.landing-page .hero-feature-card h2 {
     margin: 0;
     font-size: 16px;
     font-weight: 800;
     line-height: 1.25;
 }
 
-.landing-page .hero-feature-copy a {
+.landing-page .hero-feature-card a {
     color: var(--navy);
     text-decoration: none;
 }
 
-.landing-page .hero-feature-copy a:hover {
+.landing-page .hero-feature-card a:hover {
     text-decoration: underline;
 }
 
-.landing-page .hero-feature-copy p {
+.landing-page .hero-feature-card p {
     margin: 0;
     color: var(--text-sub);
     font-size: 14px;
-    line-height: 1.4;
+    line-height: 1.35;
 }
 
 .landing-page .landing-beta-cta {
