@@ -19,6 +19,10 @@ product:
       estimate gets finished in the house, not at the kitchen table at 11 p.m.
     image: "/screenshots/room-editor.png"
     imageAlt: "Room editor with dimensions, painting items, and room totals"
+    cta:
+      label: "Request a beta invite"
+      href: "/paint-estimate-app#waitlist"
+      note: "Invite-only beta on Google Play and the App Store. Free to start."
   sections:
     - heading: "Turn a walkthrough into numbers"
       image: "/screenshots/rooms.png"
