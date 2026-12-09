@@ -1,6 +1,6 @@
 ---
-title: "Painting Estimate Projects"
-description: "Create painting estimate projects, send customer proposals, track revisions, and mark jobs sold — all from your phone with EstimateSync."
+title: "Painting Bid App for Contractors"
+description: "An easy painting quote app for small business. Send proposals, track revisions, and mark jobs sold from your phone with EstimateSync."
 "source packet": "projects-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/projects"
@@ -16,7 +16,7 @@ product:
   hero:
     lead: "One record for every job. Status, versions, totals, customer links, and payments - all in one place."
     image: "/screenshots/dash_1x2.png"
-    imageAlt: "EstimateSync projects dashboard"
+    imageAlt: "Projects dashboard in a painting bid app, with each job's status and total"
   sections:
     - heading: "Send it, revise it, close it"
       image: "/screenshots/dash_1x2.png"
@@ -25,7 +25,8 @@ product:
       body:
         - >-
           A painting job has a lifecycle, and EstimateSync projects are built around it.
-          Draft an estimate. Send it. Let your customer confirm the proposal,
+          It is an easy painting quote app for small business: draft an estimate, send it,
+          and keep the revisions with the job. Let your customer confirm the proposal,
           or mark the work as sold yourself. Revise it when the homeowner
           changes their mind about the accent wall. Track invoices and
           payments through completion.

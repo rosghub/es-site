@@ -185,6 +185,29 @@ const walkthroughSteps = [
 const productionRatesAnswer =
     "No. They're a starting point. If you price by days per room, set those times directly and adjust each room up or down.";
 
+const homepageFaqs = [
+    {
+        question: "Is EstimateSync free?",
+        answer:
+            "EstimateSync is in an invite-only beta on Google Play and the App Store. It's free to start. No credit card required.",
+    },
+    {
+        question: "Does it work on Android and iPhone or iPad?",
+        answer:
+            "Yes. EstimateSync is available on iOS and Android, for phone and tablet.",
+    },
+    {
+        question: "What makes it different from other painting estimate apps?",
+        answer:
+            "You estimate room by room, with production rates and spread rates you set yourself. EstimateSync was built by a painter with 15 years of estimating.",
+    },
+    {
+        question: "How do I send estimates and get paid?",
+        answer:
+            "Send a branded proposal from your phone. You put your own Venmo, PayPal, and other payment links on the invoice. Credit card processing through Square or a similar service is planned but isn't live yet.",
+    },
+];
+
 const landingStructuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -213,6 +236,14 @@ const landingStructuredData = {
                         text: productionRatesAnswer,
                     },
                 },
+                ...homepageFaqs.map((item) => ({
+                    "@type": "Question",
+                    name: item.question,
+                    acceptedAnswer: {
+                        "@type": "Answer",
+                        text: item.answer,
+                    },
+                })),
             ],
         },
     ],
@@ -538,7 +569,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             Made for Painting Contractors
                         </div>
                         <h2 id="estimating-app-title" className="section-title">
-                            A painting estimate app built for professional painters
+                            A painting estimate app for contractors
                         </h2>
                     </div>
                     <div className="section-prose">
@@ -547,13 +578,14 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             still do all the math yourself. EstimateSync gives residential and
                             commercial painting contractors a room-by-room estimating workflow
                             instead. Walk the property, add each room, and record surfaces, coats,
-                            and prep work as you go.
+                            and prep work as you go. That is what to look for in the best painting
+                            estimate app for contractors.
                         </p>
                         <p>
                             Every work item uses production rates and spread rates to calculate
                             labor hours and paint quantities. Add your labor costs, material costs,
                             and markup to build an accurate painting estimate you can defend room
-                            by room.
+                            by room. That is the test of the best app for painting estimates.
                         </p>
                         <p>
                             Create estimates and send branded proposals from your phone. Once the
@@ -839,6 +871,20 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                 ))}
                             </ul>
                         </nav>
+                    </div>
+                </div>
+            </section>
+
+            <section className="section landing-faq-section" aria-labelledby="homepage-faq-title">
+                <div className="section-inner">
+                    <h2 id="homepage-faq-title" className="section-title">Questions painters ask</h2>
+                    <div className="landing-faq-list">
+                        {homepageFaqs.map((item) => (
+                            <div className="landing-faq" key={item.question}>
+                                <h3>{item.question}</h3>
+                                <p>{item.answer}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

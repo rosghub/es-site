@@ -1,6 +1,6 @@
 ---
-title: "Painting Estimate Calculator & Room-by-Room Estimating"
-description: "Build painting estimates room by room on your phone. EstimateSync calculates area, labor hours and gallons from your rates and flags missing dimensions before you send."
+title: "Easy Painting Estimate Maker for Contractors"
+description: "A fast painting quote app for painters. Build each room on your phone from your own rates, and flag missing dimensions before you send."
 "source packet": "project-editor-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/estimating"
@@ -15,10 +15,11 @@ pageClass: product-page
 product:
   hero:
     lead: >-
-      Walk the job, add each room, and price it the way you price. The
-      estimate gets finished in the house, not at the kitchen table at 11 p.m.
+      A fast painting quote app for painters. Walk the job, add each room,
+      and price it the way you price. The estimate gets finished in the house,
+      not at the kitchen table at 11 p.m.
     image: "/screenshots/room-editor.png"
-    imageAlt: "Room editor with dimensions, painting items, and room totals"
+    imageAlt: "Room editor in an easy painting estimate maker, with dimensions, painting items, and room totals"
   sections:
     - heading: "Turn a walkthrough into numbers"
       image: "/screenshots/rooms.png"
@@ -36,7 +37,7 @@ product:
         - "Measure with your camera on supported Android devices"
         - "Manual dimension fields are always available"
         - "Room photos and notes stay with the room"
-    - heading: "Price it the way you price"
+    - heading: "A simple painting bid creator"
       image: "/screenshots/item-editor.png"
       imageAlt: "Walls item with coats, production rate, and production area"
       imagePosition: "right"
@@ -71,7 +72,7 @@ product:
           count or setup time later, tick Modify existing rooms, and every
           room on the estimate updates.
         - >-
-          With the last estimating software our co-founder used, setup took
+          With the last estimating app our co-founder used, setup took
           forever. Here it's one checkbox.
     - heading: "See the profit before you send"
       image: "/screenshots/reviewscreen_1x2.png"

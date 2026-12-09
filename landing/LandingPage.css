@@ -1719,6 +1719,19 @@ body {
     color: var(--text-sub);
 }
 
+.landing-page .landing-faq-section {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.landing-page .landing-faq-list {
+    max-width: 760px;
+}
+
+.landing-page .landing-faq-list .landing-faq:first-child {
+    margin-top: 8px;
+}
+
 .landing-page .founder-card h3 {
     margin: 22px 0 8px;
     font-size: 20px;

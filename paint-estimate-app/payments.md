@@ -26,7 +26,7 @@ product:
       imagePosition: "right"
       body:
         - >-
-          Send a branded estimate link with your logo, the room breakdown,
+          From the painting estimate app, send a branded estimate link with your logo, the room breakdown,
           notes, totals, and a PDF download. If the client's email or a price
           is missing, EstimateSync flags it before anything goes out.
       bullets:

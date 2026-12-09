@@ -8,6 +8,7 @@ audience: "prospects"
 "publish status": "ready for staging"
 author: "Ryan"
 date: "2026-10-22"
+updated: "2026-12-09"
 ogImage: "/banners/pricing-banner.png"
 layout: doc
 sidebar: false
@@ -106,7 +107,7 @@ margin, not just the total, before the estimate goes out.
 
 ## No app will tell you what to charge
 
-You still need to know your costs. What software can do is the arithmetic and
+You still need to know your costs. What an estimating tool can do is the arithmetic and
 the paperwork, so your judgment is the only thing left to get right.
 
 EstimateSync prices each item the way you price it: production rates for
