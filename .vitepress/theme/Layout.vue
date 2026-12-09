@@ -3,6 +3,7 @@ import { onMounted, watch } from "vue";
 import { useRoute } from "vitepress";
 import DefaultTheme from "vitepress/theme";
 import DocsSupportAssistantIsland from "./DocsSupportAssistantIsland.vue";
+import SiteFooter from "./SiteFooter.vue";
 
 declare const __ES_SITE_PREVIEW__: boolean;
 
@@ -27,6 +28,7 @@ onMounted(() => {
 <template>
   <Layout>
     <template #layout-bottom>
+      <SiteFooter />
       <DocsSupportAssistantIsland />
     </template>
   </Layout>

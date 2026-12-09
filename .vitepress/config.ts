@@ -5,6 +5,18 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { addGoogleTagToHead } from "./google-tag-manager";
+import {
+  betaInviteNavLabel,
+  betaInviteNavLink,
+  betaInviteNavShortLabel,
+  featureNavItems,
+  featuresAndGuidesNav,
+  guideNavItems,
+  teamsNavItem,
+  topNavLinks,
+} from "../site-nav";
+
+export { betaInviteNavLabel };
 
 const siteUrl = "https://estimatesync.com";
 const defaultShareImage = "/banners/estimating-banner.png";
@@ -180,51 +192,36 @@ export default defineConfig({
     },
     siteTitle: "EstimateSync",
     nav: [
+      ...topNavLinks.map(({ text, link }) => ({ text, link })),
       {
-        text: "Product",
-        items: [
-          { text: "Teams", link: "/paint-estimate-app/teams" },
-          { text: "Projects", link: "/paint-estimate-app/projects" },
-          { text: "Estimating", link: "/paint-estimate-app/estimating" },
-          { text: "Payments", link: "/paint-estimate-app/payments" },
-          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
-        ],
+        text: featuresAndGuidesNav.text,
+        items: featuresAndGuidesNav.groups.map((group) => ({
+          text: group.text,
+          items: group.items.map(({ text, link }) => ({ text, link })),
+        })),
       },
-      {
-        text: "Articles",
-        items: [
-          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
-          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
-          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
-        ],
-      },
-      { text: "Guides", link: "/docs/guide/account-team-access" },
-      { text: "Reference", link: "/docs/reference/items" },
-      // The web app serves these routes, so load them as full pages.
-      { text: "Open Console", link: "/console", target: "_self" },
       // theme/NavInviteButton.vue draws this one as the landing page's button.
       {
         component: "NavInviteButton",
         props: {
-          text: "Get a beta invite",
-          shortText: "Beta invite",
-          link: "/paint-estimate-app#waitlist",
+          text: betaInviteNavLabel,
+          shortText: betaInviteNavShortLabel,
+          link: betaInviteNavLink,
         },
       },
     ],
     sidebar: {
       "/paint-estimate-app/": [
         {
-          text: "Product Pages",
+          text: "Features",
           items: [
-            { text: "Teams", link: "/paint-estimate-app/teams" },
-            { text: "Projects", link: "/paint-estimate-app/projects" },
-            { text: "Estimating", link: "/paint-estimate-app/estimating" },
-            { text: "Payments", link: "/paint-estimate-app/payments" },
-            { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
-            { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
+            ...featureNavItems.map(({ text, link }) => ({ text, link })),
+            { text: teamsNavItem.text, link: teamsNavItem.link },
           ],
+        },
+        {
+          text: "Guides",
+          items: guideNavItems.map(({ text, link }) => ({ text, link })),
         },
       ],
       "/docs/guide/": [

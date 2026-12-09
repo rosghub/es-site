@@ -7,14 +7,24 @@
 import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
+import {
+    betaInviteNavLabel,
+    betaInviteNavLink,
+    betaInviteNavShortLabel,
+    featureNavItems,
+    featuresAndGuidesNav,
+    footerResourceLinks,
+    topNavLinks,
+} from "../site-nav";
 import "./LandingPage.css";
 
-// Match the title and description the web app shell already publishes, so the
-// structured data agrees with the live page.
+// Title and description for structured data. The preview also copies these
+// into the document title and link-preview tags after the page loads. The
+// live site's first HTML title and preview tags are set by the web app shell.
 const landingHead = {
-    title: "Painting Estimating Software for Contractors | EstimateSync",
+    title: "Paint Estimate App for Painting Contractors | EstimateSync",
     description:
-        "EstimateSync is painting estimating software for residential and commercial painting contractors. Build room-by-room estimates, calculate labor and paint quantities using production and spread rates, send branded proposals, collect payments, and manage jobs from your phone.",
+        "EstimateSync is a paint estimate app for painting contractors. Build room-by-room estimates, send branded proposals, and collect payments on iPhone, iPad, and Android.",
 };
 
 export type LandingWaitlistFormProps = {
@@ -74,7 +84,7 @@ const featureHighlights = [
         icon: "💳",
         title: "Payment Requests",
         description:
-            "Request payments, track open balances, and know exactly what is still owed.",
+            "Get paid your way: Venmo, PayPal, or whatever you use.",
         href: "/paint-estimate-app/payments",
     },
 ];
@@ -110,7 +120,7 @@ const featureShowcaseSections = [
         bullets: [
             "Customize document layouts, scope, notes, terms, and branding",
             "Write and reuse email messages for estimates, invoices, and follow-ups",
-            "Send payment requests with a simple way for customers to pay",
+            "Request payment through Venmo, PayPal, or your own link",
             "Get notified when documents are viewed and payment statuses change",
         ],
         learnMoreUrl: "/paint-estimate-app/payments",
@@ -176,6 +186,29 @@ const walkthroughSteps = [
 const productionRatesAnswer =
     "No. They're a starting point. If you price by days per room, set those times directly and adjust each room up or down.";
 
+const homepageFaqs = [
+    {
+        question: "Is EstimateSync free?",
+        answer:
+            "EstimateSync is in an invite-only beta on Google Play and the App Store. It's free to start. No credit card required.",
+    },
+    {
+        question: "Does it work on Android and iPhone or iPad?",
+        answer:
+            "Yes. EstimateSync is available on iOS and Android, for phone and tablet.",
+    },
+    {
+        question: "What makes it different from other painting estimate apps?",
+        answer:
+            "You estimate room by room, with production rates and spread rates you set yourself. EstimateSync was built by a painter with 15 years of estimating.",
+    },
+    {
+        question: "How do I send estimates and get paid?",
+        answer:
+            "Send a branded proposal from your phone, then get paid your way. Put your Venmo, PayPal, or whatever payment link you already use on the invoice. Credit card processing through Square is planned but isn't live yet.",
+    },
+];
+
 const landingStructuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -204,6 +237,14 @@ const landingStructuredData = {
                         text: productionRatesAnswer,
                     },
                 },
+                ...homepageFaqs.map((item) => ({
+                    "@type": "Question",
+                    name: item.question,
+                    acceptedAnswer: {
+                        "@type": "Answer",
+                        text: item.answer,
+                    },
+                })),
             ],
         },
     ],
@@ -238,75 +279,131 @@ const fieldArticles = [
     },
 ];
 
-// The header menus. They link to the site's other pages, and use the same
-// section names as the header on those pages.
-type NavMenu = {
-    label: string;
-    items: { title: string; description?: string; href: string }[];
-};
+// The header menus. Labels and links come from site-nav.ts, the same list
+// the other pages use.
+const navMenus = featuresAndGuidesNav.groups.map((group) => ({
+    label: group.text,
+    items: group.items.map((item) => ({
+        title: item.text,
+        href: item.link,
+    })),
+}));
 
-const navMenus: NavMenu[] = [
+const [estimatingNavItem, estimatesNavItem, paymentsNavItem, contactsNavItem] = featureNavItems;
+
+type FeatureIconName = "rooms" | "estimate" | "payments" | "contacts";
+
+function FeatureIcon({ name }: { name: FeatureIconName }) {
+    const navy = "#1e2d4a";
+    const amber = "#f5a623";
+    const cream = "#fff8ee";
+    const ink = "#4e5f7a";
+    const shared = {
+        viewBox: "0 0 220 108",
+        role: "img" as const,
+        focusable: false,
+        "aria-hidden": true as const,
+    };
+    const label = {
+        fontFamily: "Manrope, Segoe UI, sans-serif",
+        fill: navy,
+    };
+    if (name === "rooms") {
+        return (
+            <svg {...shared}>
+                <rect x="1" y="1" width="218" height="102" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+                <text x="16" y="26" fontSize="15" fontWeight="800" {...label}>Rooms</text>
+                <rect x="118" y="10" width="86" height="24" rx="12" fill={amber} />
+                <text x="161" y="27" textAnchor="middle" fontSize="13" fontWeight="800" {...label}>$3,452</text>
+                {[0, 1].map((row) => (
+                    <g key={row} transform={`translate(0 ${row * 28})`}>
+                        <circle cx="24" cy="58" r="10" fill={navy} />
+                        <text x="24" y="62" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">{row + 1}</text>
+                        <text x="42" y="62" fontSize="14" fontWeight="700" {...label}>{["Side porch", "Entry"][row]}</text>
+                        <text x="204" y="62" textAnchor="end" fontSize="14" fontWeight="800" fill={amber}>{["$668", "$1,568"][row]}</text>
+                    </g>
+                ))}
+            </svg>
+        );
+    }
+    if (name === "estimate") {
+        return (
+            <svg {...shared}>
+                <rect x="46" y="6" width="128" height="96" rx="8" fill="#fff" stroke={navy} strokeWidth="1.5" />
+                <rect x="58" y="16" width="46" height="22" rx="4" fill={amber} />
+                <text x="81" y="31" textAnchor="middle" fontSize="11" fontWeight="800" {...label}>Logo</text>
+                <text x="160" y="26" textAnchor="end" fontSize="9" fill={ink}>Apr 3, 2026</text>
+                <text x="160" y="38" textAnchor="end" fontSize="9" fill={ink}>EST-260124</text>
+                <path d="M58 48h104" stroke="#e4e0d8" strokeWidth="1.5" />
+                <text x="58" y="64" fontSize="12" fontWeight="800" {...label}>Room 1</text>
+                <text x="162" y="64" textAnchor="end" fontSize="12" fontWeight="800" {...label}>$1,361</text>
+                <path d="M58 78h70" stroke={navy} strokeWidth="1.4" />
+                <text x="58" y="92" fontSize="9" fill={ink}>Signature</text>
+            </svg>
+        );
+    }
+    if (name === "payments") {
+        return (
+            <svg {...shared}>
+                <rect x="1" y="1" width="218" height="106" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+                <text x="16" y="28" fontSize="14" fontWeight="800" {...label}>Payment request</text>
+                <text x="204" y="28" textAnchor="end" fontSize="14" fontWeight="800" {...label}>$1,678</text>
+                <rect x="16" y="44" width="72" height="26" rx="13" fill={navy} />
+                <text x="52" y="62" textAnchor="middle" fontSize="12" fontWeight="800" fill="#fff">Venmo</text>
+                <rect x="96" y="44" width="72" height="26" rx="13" fill={amber} />
+                <text x="132" y="62" textAnchor="middle" fontSize="12" fontWeight="800" {...label}>PayPal</text>
+                <rect x="16" y="78" width="78" height="20" rx="10" fill="#fff" stroke={navy} strokeWidth="1.4" />
+                <path d="M26 88l4 4 8-8" fill="none" stroke={amber} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                <text x="44" y="92" fontSize="11" fontWeight="800" {...label}>Paid</text>
+            </svg>
+        );
+    }
+    return (
+        <svg {...shared}>
+            <rect x="1" y="1" width="218" height="106" rx="16" fill={cream} stroke={navy} strokeWidth="1.5" />
+            <circle cx="36" cy="40" r="16" fill={amber} />
+            <circle cx="36" cy="36" r="6" fill={navy} />
+            <path d="M26 50c2-5 6-7 10-7s8 2 10 7" fill="none" stroke={navy} strokeWidth="1.8" strokeLinecap="round" />
+            <text x="62" y="36" fontSize="14" fontWeight="800" {...label}>Alex Rivera</text>
+            <text x="62" y="54" fontSize="12" fill={ink}>Walkthrough</text>
+            <rect x="150" y="22" width="52" height="58" rx="8" fill="#fff" stroke={navy} strokeWidth="1.5" />
+            <rect x="150" y="22" width="52" height="16" rx="8" fill={navy} />
+            <text x="176" y="34" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff">AUG</text>
+            <text x="176" y="62" textAnchor="middle" fontSize="18" fontWeight="800" {...label}>24</text>
+            <text x="16" y="90" fontSize="12" fontWeight="700" {...label}>10:00 AM</text>
+        </svg>
+    );
+}
+
+const heroFeatureCards: {
+    title: string;
+    href: string;
+    benefit: string;
+    icon: FeatureIconName;
+}[] = [
     {
-        label: "Product",
-        items: [
-            {
-                title: "Estimating",
-                description: "Price each room with production rates, spread rates, and markup.",
-                href: "/paint-estimate-app/estimating",
-            },
-            {
-                title: "Projects",
-                description: "Status, versions, totals, and payments for every job in one place.",
-                href: "/paint-estimate-app/projects",
-            },
-            {
-                title: "Payments",
-                description: "Send invoices, collect deposits, and track what's still owed.",
-                href: "/paint-estimate-app/payments",
-            },
-            {
-                title: "Teams",
-                description: "One shared workspace for everyone who touches an estimate.",
-                href: "/paint-estimate-app/teams",
-            },
-            {
-                title: "Contacts and Appointments",
-                description: "Customer intake from first contact to scheduled walkthrough.",
-                href: "/paint-estimate-app/contacts-appointments",
-            },
-        ],
+        title: estimatingNavItem.text,
+        href: estimatingNavItem.link,
+        benefit: "Add rooms and photos in seconds.",
+        icon: "rooms",
     },
     {
-        label: "Articles",
-        items: [
-            {
-                title: "How to Estimate a Painting Job",
-                href: "/paint-estimate-app/how-to-estimate-a-painting-job",
-            },
-            {
-                title: "How to Price a Painting Job",
-                href: "/paint-estimate-app/how-to-price-a-painting-job",
-            },
-            {
-                title: "Painting Estimate Spreadsheet",
-                href: "/paint-estimate-app/painting-estimate-spreadsheet",
-            },
-        ],
+        title: "Branded Estimates and Invoices",
+        href: estimatesNavItem.link,
+        benefit: "Brand each document with your logo and terms.",
+        icon: "estimate",
     },
     {
-        label: "Help",
-        items: [
-            {
-                title: "Guides",
-                description: "Step-by-step help for setting up and using EstimateSync.",
-                href: "/docs/guide/account-team-access",
-            },
-            {
-                title: "Reference",
-                description: "Items, project statuses, roles, and payment settings explained.",
-                href: "/docs/reference/items",
-            },
-        ],
+        title: paymentsNavItem.text,
+        href: paymentsNavItem.link,
+        benefit: "Get paid your way: Venmo, PayPal, or whatever you use.",
+        icon: "payments",
+    },
+    {
+        title: contactsNavItem.text,
+        href: contactsNavItem.link,
+        benefit: "From first contact to the walkthrough.",
+        icon: "contacts",
     },
 ];
 
@@ -368,42 +465,51 @@ function LandingNav() {
                 <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
             </a>
             <ul className="nav-links">
-                {navMenus.map((menu) => (
-                    <li key={menu.label}>
-                        <details className="landing-nav-menu">
-                            <summary className="nav-link landing-nav-menu-trigger">{menu.label}</summary>
-                            <ul className="landing-nav-menu-panel">
-                                {menu.items.map((item) => (
-                                    <li key={item.href}>
-                                        <a href={item.href} className="landing-nav-menu-item">
-                                            <span className="landing-nav-menu-item-title">{item.title}</span>
-                                            {item.description && (
-                                                <span className="landing-nav-menu-item-description">
-                                                    {item.description}
-                                                </span>
-                                            )}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </details>
+                {topNavLinks.map((item) => (
+                    <li key={item.link}>
+                        <a href={item.link} className="nav-link">{item.text}</a>
                     </li>
                 ))}
+                <li>
+                    <details className="landing-nav-menu">
+                        <summary className="nav-link landing-nav-menu-trigger">{featuresAndGuidesNav.text}</summary>
+                        <div className="landing-nav-menu-panel landing-nav-menu-panel--groups">
+                            {navMenus.map((menu) => (
+                                <div key={menu.label} className="landing-nav-menu-group">
+                                    <p className="landing-nav-menu-group-label">{menu.label}</p>
+                                    <ul>
+                                        {menu.items.map((item) => (
+                                            <li key={item.href}>
+                                                <a href={item.href} className="landing-nav-menu-item">
+                                                    <span className="landing-nav-menu-item-title">{item.title}</span>
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
+                    </details>
+                </li>
             </ul>
             <div className="nav-actions">
-                <a href="/console" className="btn-nav-ghost" aria-label="Open Console">
-                    <span className="landing-nav-label-long">Open Console</span>
-                    <span className="landing-nav-label-short">Console</span>
-                </a>
-                <a href="#waitlist" className="btn-nav-primary" aria-label="Get a beta invite">
-                    <span className="landing-nav-label-long">Get a beta invite →</span>
-                    <span className="landing-nav-label-short">Beta invite</span>
+                <a href={betaInviteNavLink} className="btn-nav-primary" aria-label={betaInviteNavLabel}>
+                    <span className="landing-nav-label-long">{betaInviteNavLabel} →</span>
+                    <span className="landing-nav-label-short">{betaInviteNavShortLabel}</span>
                 </a>
                 <details className="landing-nav-mobile">
                     <summary className="landing-nav-mobile-toggle" aria-label="Menu">
                         <span className="landing-nav-mobile-icon" aria-hidden="true" />
                     </summary>
                     <div className="landing-nav-mobile-panel">
+                        <ul className="landing-nav-mobile-links">
+                            {topNavLinks.map((item) => (
+                                <li key={item.link}>
+                                    <a href={item.link} className="landing-nav-mobile-link">{item.text}</a>
+                                </li>
+                            ))}
+                        </ul>
+                        <p className="landing-nav-mobile-heading">{featuresAndGuidesNav.text}</p>
                         {navMenus.map((menu) => (
                             <div key={menu.label} className="landing-nav-mobile-group">
                                 <p className="landing-nav-mobile-heading">{menu.label}</p>
@@ -426,6 +532,25 @@ function LandingNav() {
 }
 
 export default function LandingPage({ WaitlistForm }: LandingPageProps) {
+    useEffect(() => {
+        document.title = landingHead.title;
+        const upsertMeta = (attribute: "name" | "property", key: string, content: string) => {
+            const selector = `meta[${attribute}="${key}"]`;
+            let element = document.head.querySelector(selector);
+            if (!(element instanceof HTMLMetaElement)) {
+                element = document.createElement("meta");
+                element.setAttribute(attribute, key);
+                document.head.appendChild(element);
+            }
+            element.content = content;
+        };
+        upsertMeta("name", "description", landingHead.description);
+        upsertMeta("property", "og:title", landingHead.title);
+        upsertMeta("property", "og:description", landingHead.description);
+        upsertMeta("name", "twitter:title", landingHead.title);
+        upsertMeta("name", "twitter:description", landingHead.description);
+    }, []);
+
     return (
         <div className="landing-page">
             <script
@@ -441,10 +566,10 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     <div className="hero-left">
                         <div className="hero-badge">Built for painters. Ready from the start.</div>
                         <h1>
-                            Start estimating. <span>Not setting up software.</span>
+                            Start estimating <span>on your phone.</span>
                         </h1>
                         <p className="hero-sub">
-                            Fast and simple on your phone. Bid by the room, by the area, or your own way.
+                            A paint estimate app for contractors. Bid by the room, by the area, or your own way.
                         </p>
                         <div className="hero-actions">
                             <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
@@ -452,7 +577,8 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                 Add each room while you walk the job.
                             </span>
                         </div>
-                        <div className="store-badges store-badges--hidden">
+                        <p className="hero-availability">Available on iOS &amp; Android, for phone and tablet.</p>
+                        <div className="store-badges">
                             <a href="#waitlist" className="store-badge store-badge--ios" aria-label="Download on the App Store">
                                 <img src="/ios-badge.svg" alt="Download on the App Store" />
                             </a>
@@ -470,42 +596,87 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             sizes={phoneScreenshotSizes}
                             alt="Room screen with dimensions, repairs, and painting items"
                             className="landing-device-frame"
+                            loading="eager"
                         />
                     </div>
                 </div>
             </header>
 
-            <section className="section" id="estimating-software" aria-labelledby="estimating-software-title">
-                <div className="section-inner">
-                    <div className="features-header">
-                        <div className="section-label">
-                            <span className="section-label-icon">🎨</span>
-                            Made for Painting Contractors
+            <section className="hero-feature-row" aria-label="Features">
+                <ul className="hero-feature-grid">
+                    {heroFeatureCards.map((card) => (
+                        <li key={card.href}>
+                            <article className="hero-feature-card">
+                                <span className="hero-feature-visual">
+                                    <FeatureIcon name={card.icon} />
+                                </span>
+                                <h2>
+                                    <a href={card.href}>{card.title}</a>
+                                </h2>
+                                <p>{card.benefit}</p>
+                            </article>
+                        </li>
+                    ))}
+                </ul>
+            </section>
+
+            <section className="section contractor-section" id="estimating-app" aria-labelledby="estimating-app-title">
+                <div className="section-inner contractor-layout">
+                    <div>
+                        <div className="features-header">
+                            <div className="section-label">
+                                <span className="section-label-icon">🎨</span>
+                                Made for Painting Contractors
+                            </div>
+                            <h2 id="estimating-app-title" className="section-title">
+                                A painting estimate app built for professional painters
+                            </h2>
                         </div>
-                        <h2 id="estimating-software-title" className="section-title">
-                            Painting estimating software built for professional painters
-                        </h2>
+                        <div className="contractor-blocks">
+                            <div>
+                                <h3>Walk the job and price every room</h3>
+                                <p>
+                                    Most &ldquo;estimate apps&rdquo; are invoice apps with a nicer logo.
+                                    EstimateSync gives painting contractors a room-by-room workflow.
+                                    Walk the property, add each room, and record surfaces, coats, and
+                                    prep as you go. That is what to look for in the best painting
+                                    estimate app for contractors.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Your rates, your markup</h3>
+                                <p>
+                                    Every work item uses production rates and spread rates you control
+                                    to calculate labor hours and paint quantities. Add your labor costs,
+                                    material costs, and markup, and defend the number room by room.
+                                    That is the test of the best app for painting estimates.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Send it, sell it, get paid your way</h3>
+                                <p>
+                                    Send a branded proposal from your phone. Once the job is sold,
+                                    request a deposit or a payment through Venmo, PayPal, or whatever
+                                    method you already use, and track what&apos;s still owed.
+                                </p>
+                            </div>
+                        </div>
+                        <div className="contractor-cta">
+                            <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
+                            <a href="/paint-estimate-app/estimating" className="contractor-cta-link">
+                                See how room-by-room estimating works
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <p>Available on iOS &amp; Android, for phone and tablet.</p>
+                        </div>
                     </div>
-                    <div className="section-prose">
-                        <p>
-                            Most &ldquo;estimate apps&rdquo; are invoice apps with a nicer logo. You
-                            still do all the math yourself. EstimateSync gives residential and
-                            commercial painting contractors a room-by-room estimating workflow
-                            instead. Walk the property, add each room, and record surfaces, coats,
-                            and prep work as you go.
-                        </p>
-                        <p>
-                            Every work item uses production rates and spread rates to calculate
-                            labor hours and paint quantities. Add your labor costs, material costs,
-                            and markup to build an accurate painting estimate you can defend room
-                            by room.
-                        </p>
-                        <p>
-                            Create estimates and send branded proposals from your phone. Once the
-                            job is sold, collect deposits, track payments, and manage the job in the
-                            same painting estimate app. EstimateSync is available for iOS and Android.
-                        </p>
-                    </div>
+                    <PhoneScreenshot
+                        src="/screenshots/rooms.png"
+                        sizes="(max-width: 1100px) 260px, 300px"
+                        alt="Room list with time, materials, and a total for each room"
+                        className="landing-device-frame"
+                        loading="lazy"
+                    />
                 </div>
             </section>
 
@@ -565,6 +736,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         sizes={phoneScreenshotSizes}
                                         alt={section.imageAlt}
                                         className="landing-device-frame"
+                                        loading="lazy"
                                     />
                                 </div>
                             ) : (
@@ -575,6 +747,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         src={section.imageSrc}
                                         alt={section.imageAlt}
                                         className="split-laptop-visual"
+                                        loading="lazy"
                                     />
                                 </div>
                             )}
@@ -606,7 +779,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         <section className="section landing-copy-section" aria-labelledby="your-numbers-title">
                             <div className="section-inner">
                                 <h2 id="your-numbers-title" className="section-title">
-                                    Your numbers, not the software&apos;s.
+                                    Your numbers, not ours.
                                 </h2>
                                 <div className="section-prose">
                                     <p>
@@ -616,7 +789,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         adjust it up or down to match what you know the job will take.
                                     </p>
                                     <p>
-                                        No paint estimating software can price a job on its own. You know when
+                                        No app can price a job on its own. You know when
                                         the setup is heavy, the prep is slow, the furniture has to move, or the
                                         client is picky. You also know when it&apos;s worth trimming margin to keep
                                         a crew busy through the winter. EstimateSync does the math and you make
@@ -646,9 +819,9 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                     <p>
                                         Running a small painting business, I&apos;ve watched a lot of money go to
                                         PayPal, Venmo, and Cash App in processing fees, usually 3 to 4 percent.
-                                        Some estimating software adds another 1 to 2 percent on top of that. In
+                                        Some estimating apps add another 1 to 2 percent on top of that. In
                                         an industry where a 10 percent net margin is typical, the payment
-                                        processors and the software can eat half your profit.
+                                        processors and the app can eat half your profit.
                                     </p>
                                     <p>
                                         EstimateSync&apos;s goal is to keep payments as cheap as possible, or free.
@@ -786,6 +959,20 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                 </div>
             </section>
 
+            <section className="section landing-faq-section" aria-labelledby="homepage-faq-title">
+                <div className="section-inner">
+                    <h2 id="homepage-faq-title" className="section-title">Questions painters ask</h2>
+                    <div className="landing-faq-list">
+                        {homepageFaqs.map((item) => (
+                            <div className="landing-faq" key={item.question}>
+                                <h3>{item.question}</h3>
+                                <p>{item.answer}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
             <section className="cta-section" id="waitlist" aria-labelledby="waitlist-title">
                 <div className="cta-inner">
                     <div className="cta-badge">
@@ -814,13 +1001,25 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
 
             <footer className="landing-footer" role="contentinfo">
                 <div className="footer-inner">
-                    <div className="footer-links">
-                        <a href="/paint-estimate-app/estimating" className="footer-link">Product Pages</a>
-                        <a href={hostingBaseUrl} target="_blank" rel="noreferrer" className="footer-link">EstimateSync</a>
-                        <a href="https://patchandpaintpros.com" target="_blank" rel="noreferrer" className="footer-link">Patch &amp; Paint Pros</a>
-                        <a href={privacyPolicyPath} className="footer-link">Privacy Policy</a>
+                    <nav className="footer-resources" aria-label="Resources">
+                        <p className="footer-heading">Resources</p>
+                        <ul>
+                            {footerResourceLinks.map((item) => (
+                                <li key={item.link}>
+                                    <a href={item.link}>{item.text}</a>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                    <div className="footer-meta">
+                        <div className="footer-links">
+                            <a href="/paint-estimate-app/estimating" className="footer-link">Product Pages</a>
+                            <a href={hostingBaseUrl} target="_blank" rel="noreferrer" className="footer-link">EstimateSync</a>
+                            <a href="https://patchandpaintpros.com" target="_blank" rel="noreferrer" className="footer-link">Patch &amp; Paint Pros</a>
+                            <a href={privacyPolicyPath} className="footer-link">Privacy Policy</a>
+                        </div>
+                        <p className="footer-copy">© {new Date().getFullYear()} EstimateSync</p>
                     </div>
-                    <p className="footer-copy">© {new Date().getFullYear()} EstimateSync</p>
                 </div>
             </footer>
         </div>

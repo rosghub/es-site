@@ -40,23 +40,96 @@ describe("VitePress config", () => {
     expect(await dev.transformHtml?.(page, "", {} as never)).toBe(page);
   });
 
-  it("hands off the console and beta invite nav links to the React app with full document navigations", async () => {
+  it("orders the header as plain links, one Features and Guides menu, then the beta invite", async () => {
     vi.resetModules();
-    const config = (await import("./config")).default;
+    const { default: config, betaInviteNavLabel } = await import("./config");
+    const {
+      betaInviteNavLink,
+      betaInviteNavShortLabel,
+      featureNavItems,
+      featuresAndGuidesNav,
+      footerResourceLinks,
+      guideNavItems,
+      teamsNavItem,
+      topNavLinks,
+    } = await import("../site-nav");
     const nav = config.themeConfig?.nav ?? [];
+    const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
+    const navSource = fs.readFileSync(path.join(__dirname, "../site-nav.ts"), "utf8");
+    const landingSource = fs.readFileSync(path.join(__dirname, "../landing/LandingPage.tsx"), "utf8");
+    const footerSource = fs.readFileSync(path.join(__dirname, "theme/SiteFooter.vue"), "utf8");
+    const link = ({ text, link: href }: { text: string; link: string }) => ({ text, link: href });
 
-    expect(nav.slice(-2)).toEqual([
-      { text: "Open Console", link: "/console", target: "_self" },
+    expect(navSource.match(/Get a beta invite/g)).toEqual(["Get a beta invite"]);
+    expect(configSource).not.toContain("Get a beta invite");
+    expect(configSource).toContain('from "../site-nav"');
+    expect(landingSource).toContain('from "../site-nav"');
+    expect(footerSource).toContain("footerResourceLinks");
+    expect(topNavLinks.map((item) => item.text)).toEqual([
+      "Estimating",
+      "Estimates & Invoices",
+      "Get Paid",
+    ]);
+    expect(nav).toEqual([
+      ...topNavLinks.map(link),
+      {
+        text: featuresAndGuidesNav.text,
+        items: featuresAndGuidesNav.groups.map((group) => ({
+          text: group.text,
+          items: group.items.map(link),
+        })),
+      },
       {
         component: "NavInviteButton",
         props: {
-          text: "Get a beta invite",
-          shortText: "Beta invite",
-          link: "/paint-estimate-app#waitlist",
+          text: betaInviteNavLabel,
+          shortText: betaInviteNavShortLabel,
+          link: betaInviteNavLink,
         },
       },
     ]);
+    expect(featureNavItems.map((item) => item.link)).toEqual([
+      "/paint-estimate-app/estimating",
+      "/paint-estimate-app/projects",
+      "/paint-estimate-app/payments",
+      "/paint-estimate-app/contacts-appointments",
+    ]);
+    expect(guideNavItems.map((item) => item.text)).toEqual([
+      "How to Price a Painting Job",
+      "How to Estimate a Painting Job",
+      "Painting Estimate Spreadsheet",
+    ]);
+    expect(footerResourceLinks).toEqual([
+      { text: "Guides", link: "/docs/guide/account-team-access" },
+      { text: "Reference", link: "/docs/reference/items" },
+      teamsNavItem,
+      { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
+    ]);
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Help" }));
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Open Console" }));
+    expect(JSON.stringify(nav)).not.toContain("/paint-estimate-app/teams");
+    expect(JSON.stringify(nav)).not.toContain("/paint-estimate-app/account-settings");
+    expect(JSON.stringify(nav)).not.toContain("/docs/");
+    expect(landingSource).not.toContain("Open Console");
+  });
+
+  it("groups the marketing sidebar into Features and Guides", async () => {
+    vi.resetModules();
+    const config = (await import("./config")).default;
+    const { featureNavItems, guideNavItems, teamsNavItem } = await import("../site-nav");
+    const link = ({ text, link: href }: { text: string; link: string }) => ({ text, link: href });
+
+    expect(config.themeConfig?.sidebar?.["/paint-estimate-app/"]).toEqual([
+      {
+        text: "Features",
+        items: [...featureNavItems.map(link), link(teamsNavItem)],
+      },
+      {
+        text: "Guides",
+        items: guideNavItems.map(link),
+      },
+    ]);
   });
 
   it("points the top-left brand link to the React landing page", () => {

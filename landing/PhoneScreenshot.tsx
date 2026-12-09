@@ -8,6 +8,7 @@ type PhoneScreenshotProps = {
     imageClassName?: string;
     availableWidths?: readonly number[];
     masterWidth?: number;
+    loading?: "eager" | "lazy";
 };
 
 export function buildPhoneScreenshotSrcSet(
@@ -36,6 +37,7 @@ export default function PhoneScreenshot({
     imageClassName,
     availableWidths,
     masterWidth = 1440,
+    loading,
 }: PhoneScreenshotProps) {
     const frameClassName = ["phone-screenshot-frame", className].filter(Boolean).join(" ");
     const imageClasses = ["phone-screenshot-image", imageClassName].filter(Boolean).join(" ");
@@ -49,6 +51,7 @@ export default function PhoneScreenshot({
                     sizes={sizes}
                     alt={alt}
                     className={imageClasses}
+                    loading={loading}
                 />
             </div>
         </div>
