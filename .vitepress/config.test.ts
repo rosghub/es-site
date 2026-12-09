@@ -40,23 +40,78 @@ describe("VitePress config", () => {
     expect(await dev.transformHtml?.(page, "", {} as never)).toBe(page);
   });
 
-  it("hands off the console and beta invite nav links to the React app with full document navigations", async () => {
+  it("orders the header as Features, Guides, Help, then the beta invite", async () => {
     vi.resetModules();
-    const config = (await import("./config")).default;
+    const { default: config, betaInviteNavLabel } = await import("./config");
     const nav = config.themeConfig?.nav ?? [];
+    const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
 
-    expect(nav.slice(-2)).toEqual([
-      { text: "Open Console", link: "/console", target: "_self" },
+    expect(configSource.match(/Get a beta invite/g)).toEqual(["Get a beta invite"]);
+    expect(configSource).toContain("text: betaInviteNavLabel");
+    expect(nav).toEqual([
+      {
+        text: "Features",
+        items: [
+          { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
+          { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
+          { text: "Payment Requests", link: "/paint-estimate-app/payments" },
+          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
+          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
+          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
+          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
+        ],
+      },
+      {
+        text: "Help",
+        items: [
+          { text: "Guides", link: "/docs/guide/account-team-access" },
+          { text: "Reference", link: "/docs/reference/items" },
+        ],
+      },
       {
         component: "NavInviteButton",
         props: {
-          text: "Get a beta invite",
+          text: betaInviteNavLabel,
           shortText: "Beta invite",
           link: "/paint-estimate-app#waitlist",
         },
       },
     ]);
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
+    expect(JSON.stringify(nav)).not.toContain("/paint-estimate-app/teams");
+  });
+
+  it("groups the marketing sidebar into Features and Guides", async () => {
+    vi.resetModules();
+    const config = (await import("./config")).default;
+
+    expect(config.themeConfig?.sidebar?.["/paint-estimate-app/"]).toEqual([
+      {
+        text: "Features",
+        items: [
+          { text: "Room-by-Room Estimating", link: "/paint-estimate-app/estimating" },
+          { text: "Estimates and Invoices", link: "/paint-estimate-app/projects" },
+          { text: "Payment Requests", link: "/paint-estimate-app/payments" },
+          { text: "Contacts and Appointments", link: "/paint-estimate-app/contacts-appointments" },
+          { text: "Account Settings", link: "/paint-estimate-app/account-settings" },
+          { text: "Teams", link: "/paint-estimate-app/teams" },
+        ],
+      },
+      {
+        text: "Guides",
+        items: [
+          { text: "How to Price a Painting Job", link: "/paint-estimate-app/how-to-price-a-painting-job" },
+          { text: "How to Estimate a Painting Job", link: "/paint-estimate-app/how-to-estimate-a-painting-job" },
+          { text: "Painting Estimate Spreadsheet", link: "/paint-estimate-app/painting-estimate-spreadsheet" },
+        ],
+      },
+    ]);
   });
 
   it("points the top-left brand link to the React landing page", () => {
