@@ -59,7 +59,7 @@ describe("VitePress config", () => {
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
   });
 
-  it("orders the header as Product, Articles, Guides, and leaves Reference to the footer", async () => {
+  it("orders the header as Product, Articles, Guides menus, and leaves Reference to the footer", async () => {
     vi.resetModules();
     const config = (await import("./config")).default;
     const nav = config.themeConfig?.nav ?? [];
@@ -70,6 +70,17 @@ describe("VitePress config", () => {
       "Articles",
       "Guides",
     ]);
+    expect(nav[2]).toEqual({
+      text: "Guides",
+      items: [
+        { text: "Account and Team Access", link: "/docs/guide/account-team-access" },
+        { text: "Projects, Estimates, and Invoices", link: "/docs/guide/projects-estimates-invoices" },
+        { text: "Project Editor", link: "/docs/guide/project-editor" },
+        { text: "Contacts and Appointments", link: "/docs/guide/contacts-appointments" },
+        { text: "Account Settings", link: "/docs/guide/account-settings" },
+        { text: "Integrations", link: "/docs/guide/integrations" },
+      ],
+    });
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Reference" }));
     expect(footerSource).toContain('link: "/docs/reference/items"');
   });

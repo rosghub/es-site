@@ -6,6 +6,16 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { addGoogleTagToHead } from "./google-tag-manager";
 
+// The guide pages, listed in the header's Guides menu and the guide sidebar.
+const guideLinks = [
+  { text: "Account and Team Access", link: "/docs/guide/account-team-access" },
+  { text: "Projects, Estimates, and Invoices", link: "/docs/guide/projects-estimates-invoices" },
+  { text: "Project Editor", link: "/docs/guide/project-editor" },
+  { text: "Contacts and Appointments", link: "/docs/guide/contacts-appointments" },
+  { text: "Account Settings", link: "/docs/guide/account-settings" },
+  { text: "Integrations", link: "/docs/guide/integrations" },
+];
+
 const siteUrl = "https://estimatesync.com";
 const defaultShareImage = "/banners/estimating-banner.png";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -200,7 +210,7 @@ export default defineConfig({
         ],
       },
       // Reference is in the footer (theme/SiteFooter.vue).
-      { text: "Guides", link: "/docs/guide/account-team-access" },
+      { text: "Guides", items: guideLinks },
       // The web app serves these routes, so load them as full pages.
       { text: "Open Console", link: "/console", target: "_self" },
       // theme/NavInviteButton.vue draws this one as the landing page's button.
@@ -230,14 +240,7 @@ export default defineConfig({
       "/docs/guide/": [
         {
           text: "Guides",
-          items: [
-            { text: "Account and Team Access", link: "/docs/guide/account-team-access" },
-            { text: "Projects, Estimates, and Invoices", link: "/docs/guide/projects-estimates-invoices" },
-            { text: "Project Editor", link: "/docs/guide/project-editor" },
-            { text: "Contacts and Appointments", link: "/docs/guide/contacts-appointments" },
-            { text: "Account Settings", link: "/docs/guide/account-settings" },
-            { text: "Integrations", link: "/docs/guide/integrations" },
-          ],
+          items: guideLinks,
         },
       ],
       "/docs/reference/": [

@@ -96,16 +96,6 @@ body {
     color: var(--navy);
 }
 
-/* Guides is a plain link, and .landing-page a would give it the navy text
-   color. Match the menu triggers beside it. */
-.landing-page a.nav-link {
-    color: var(--text-sub);
-}
-
-.landing-page a.nav-link:hover {
-    color: var(--navy);
-}
-
 .landing-nav-menu {
     position: relative;
 }

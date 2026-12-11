@@ -326,13 +326,22 @@ const navMenus: NavMenu[] = [
             },
         ],
     },
+    {
+        label: "Guides",
+        items: [
+            { title: "Account and Team Access", href: "/docs/guide/account-team-access" },
+            { title: "Projects, Estimates, and Invoices", href: "/docs/guide/projects-estimates-invoices" },
+            { title: "Project Editor", href: "/docs/guide/project-editor" },
+            { title: "Contacts and Appointments", href: "/docs/guide/contacts-appointments" },
+            { title: "Account Settings", href: "/docs/guide/account-settings" },
+            { title: "Integrations", href: "/docs/guide/integrations" },
+        ],
+    },
 ];
 
-// The header's plain links, after the menus. Reference is in the footer.
-const guidesLink = { title: "Guides", href: "/docs/guide/account-team-access" };
-
+// The footer's Help list. Reference isn't in the header.
 const helpLinks = [
-    guidesLink,
+    { title: "Guides", href: "/docs/guide/account-team-access" },
     { title: "Reference", href: "/docs/reference/items" },
 ];
 
@@ -531,9 +540,6 @@ function LandingNav() {
                         </details>
                     </li>
                 ))}
-                <li>
-                    <a href={guidesLink.href} className="nav-link">{guidesLink.title}</a>
-                </li>
             </ul>
             <div className="nav-actions">
                 <a href="/console" className="btn-nav-ghost" aria-label="Open Console">
@@ -563,16 +569,6 @@ function LandingNav() {
                                 </ul>
                             </div>
                         ))}
-                        <div className="landing-nav-mobile-group">
-                            <p className="landing-nav-mobile-heading">Help</p>
-                            <ul>
-                                <li>
-                                    <a href={guidesLink.href} className="landing-nav-mobile-link">
-                                        {guidesLink.title}
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
                     </div>
                 </details>
             </div>
