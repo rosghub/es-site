@@ -98,8 +98,8 @@ const featureShowcaseSections = [
         ],
         learnMoreUrl: "/paint-estimate-app/estimating",
         learnMoreLabel: "Explore estimating features",
-        imageSrc: "/screenshots/rooms.png",
-        imageAlt: "Rooms screen with time, materials, and a total for each room",
+        imageSrc: "/screenshots/item-editor.png",
+        imageAlt: "Walls item with coats, production rate, and production area",
     },
     {
         id: "team",
@@ -420,7 +420,7 @@ function FeatureIcon({ name }: { name: FeatureIconName }) {
     );
 }
 
-const heroFeatureCards: {
+const featureOverviewCards: {
     title: string;
     href: string;
     benefit: string;
@@ -603,51 +603,64 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         </p>
                         <div className="hero-actions">
                             <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
-                            <span className="hero-cta-hint">
-                                Add each room while you walk the job.
-                            </span>
-                        </div>
-                        <p className="hero-availability">Available on iOS &amp; Android, for phone and tablet.</p>
-                        <div className="store-badges">
-                            <a href="#waitlist" className="store-badge store-badge--ios" aria-label="Download on the App Store">
-                                <img src="/ios-badge.svg" alt="Download on the App Store" />
-                            </a>
-                            <a href="#waitlist" className="store-badge store-badge--android" aria-label="Get it on Google Play">
-                                <img src="/android-badge.png" alt="Get it on Google Play" />
+                            <a href="#app-features" className="hero-btn-secondary">
+                                See what it does
+                                <span aria-hidden="true">↓</span>
                             </a>
                         </div>
+                        <ul className="hero-facts">
+                            <li>Invite-only beta</li>
+                            <li>iPhone, iPad &amp; Android</li>
+                            <li>Free to start</li>
+                        </ul>
                     </div>
                     <div className="hero-right">
-                        <div className="phone-blob" aria-hidden="true"></div>
-                        <div className="shape-blob shape-amber" aria-hidden="true"></div>
-                        <div className="shape-blob shape-navy" aria-hidden="true"></div>
-                        <PhoneScreenshot
-                            src="/screenshots/room-editor.png"
-                            sizes={phoneScreenshotSizes}
-                            alt="Room screen with dimensions, repairs, and painting items"
-                            className="landing-device-frame"
-                            loading="eager"
-                        />
+                        <div className="hero-phone">
+                            <div className="phone-blob" aria-hidden="true"></div>
+                            <div className="shape-blob shape-amber" aria-hidden="true"></div>
+                            <div className="shape-blob shape-navy" aria-hidden="true"></div>
+                            <PhoneScreenshot
+                                src="/screenshots/rooms.png"
+                                sizes={phoneScreenshotSizes}
+                                alt="Room list with time, materials, and a total for each room"
+                                className="landing-device-frame"
+                                loading="eager"
+                            />
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <section className="hero-feature-row" aria-label="Features">
-                <ul className="hero-feature-grid">
-                    {heroFeatureCards.map((card) => (
-                        <li key={card.href}>
-                            <article className="hero-feature-card">
-                                <span className="hero-feature-visual">
-                                    <FeatureIcon name={card.icon} />
-                                </span>
-                                <h2>
-                                    <a href={card.href}>{card.title}</a>
-                                </h2>
-                                <p>{card.benefit}</p>
-                            </article>
-                        </li>
-                    ))}
-                </ul>
+            <section className="feature-overview" id="app-features" aria-labelledby="app-features-title">
+                <div className="feature-overview-inner">
+                    <div className="feature-overview-header">
+                        <div className="section-label">
+                            <span className="section-label-icon">📱</span>
+                            One App, Start to Finish
+                        </div>
+                        <h2 id="app-features-title" className="section-title">
+                            From the walkthrough to getting paid
+                        </h2>
+                    </div>
+                    <ul className="feature-overview-grid">
+                        {featureOverviewCards.map((card) => (
+                            <li key={card.href}>
+                                <article className="feature-overview-card">
+                                    <span className="feature-overview-visual">
+                                        <FeatureIcon name={card.icon} />
+                                    </span>
+                                    <h3>
+                                        <a href={card.href}>{card.title}</a>
+                                    </h3>
+                                    <p>{card.benefit}</p>
+                                    <span className="feature-overview-more" aria-hidden="true">
+                                        Learn more →
+                                    </span>
+                                </article>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </section>
 
             <section className="section contractor-section" id="estimating-app" aria-labelledby="estimating-app-title">
@@ -701,9 +714,9 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                         </div>
                     </div>
                     <PhoneScreenshot
-                        src="/screenshots/rooms.png"
+                        src="/screenshots/room-editor.png"
                         sizes="(max-width: 1100px) 260px, 300px"
-                        alt="Room list with time, materials, and a total for each room"
+                        alt="Room screen with dimensions, repairs, and painting items"
                         className="landing-device-frame"
                         loading="lazy"
                     />
