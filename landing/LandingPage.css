@@ -96,6 +96,16 @@ body {
     color: var(--navy);
 }
 
+/* Guides is a plain link, and .landing-page a would give it the navy text
+   color. Match the menu triggers beside it. */
+.landing-page a.nav-link {
+    color: var(--text-sub);
+}
+
+.landing-page a.nav-link:hover {
+    color: var(--navy);
+}
+
 .landing-nav-menu {
     position: relative;
 }
@@ -160,33 +170,6 @@ body {
     border: 1px solid var(--border);
     border-radius: 14px;
     box-shadow: var(--shadow-lg);
-}
-
-.landing-page .landing-nav-menu-panel--groups {
-    display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(220px, 1fr);
-    gap: 4px 12px;
-    min-width: 520px;
-    max-width: 560px;
-    left: auto;
-    right: 0;
-    transform: none;
-}
-
-.landing-page .landing-nav-menu-group ul,
-.landing-page .landing-nav-mobile-links {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.landing-page .landing-nav-menu-group-label {
-    margin: 8px 12px 0;
-    color: var(--text-muted);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 .landing-nav-menu-item {
@@ -1441,7 +1424,7 @@ body {
     gap: 28px;
 }
 
-.landing-page .footer-resources ul {
+.landing-page .footer-help ul {
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -1459,14 +1442,14 @@ body {
     text-transform: uppercase;
 }
 
-.landing-page .footer-resources a {
+.landing-page .footer-help a {
     color: rgba(255, 255, 255, 0.78);
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
 }
 
-.landing-page .footer-resources a:hover {
+.landing-page .footer-help a:hover {
     color: var(--white);
 }
 
@@ -1675,7 +1658,7 @@ body {
         text-align: center;
     }
 
-    .landing-page .footer-resources ul,
+    .landing-page .footer-help ul,
     .landing-page .footer-meta {
         align-items: center;
     }

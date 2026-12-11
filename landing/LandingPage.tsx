@@ -7,20 +7,12 @@
 import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
-import {
-    betaInviteNavLabel,
-    betaInviteNavLink,
-    betaInviteNavShortLabel,
-    featureNavItems,
-    featuresAndGuidesNav,
-    footerResourceLinks,
-    topNavLinks,
-} from "../site-nav";
 import "./LandingPage.css";
 
-// Title and description for structured data. The preview also copies these
-// into the document title and link-preview tags after the page loads. The
-// live site's first HTML title and preview tags are set by the web app shell.
+// Title and description for structured data. The live page's <title>,
+// meta description, and link-preview tags come from the web app
+// (src/pages/LandingPage.tsx, index.html, and scripts/prerender-landing.js in
+// the monorepo), so change them there too after this merges.
 const landingHead = {
     title: "Paint Estimate App for Painting Contractors | EstimateSync",
     description:
@@ -279,17 +271,70 @@ const fieldArticles = [
     },
 ];
 
-// The header menus. Labels and links come from site-nav.ts, the same list
-// the other pages use.
-const navMenus = featuresAndGuidesNav.groups.map((group) => ({
-    label: group.text,
-    items: group.items.map((item) => ({
-        title: item.text,
-        href: item.link,
-    })),
-}));
+// The header menus. They link to the site's other pages, and use the same
+// section names as the header on those pages.
+type NavMenu = {
+    label: string;
+    items: { title: string; description?: string; href: string }[];
+};
 
-const [estimatingNavItem, estimatesNavItem, paymentsNavItem, contactsNavItem] = featureNavItems;
+const navMenus: NavMenu[] = [
+    {
+        label: "Product",
+        items: [
+            {
+                title: "Estimating",
+                description: "Price each room with production rates, spread rates, and markup.",
+                href: "/paint-estimate-app/estimating",
+            },
+            {
+                title: "Projects",
+                description: "Status, versions, totals, and payments for every job in one place.",
+                href: "/paint-estimate-app/projects",
+            },
+            {
+                title: "Payments",
+                description: "Send invoices, collect deposits, and track what's still owed.",
+                href: "/paint-estimate-app/payments",
+            },
+            {
+                title: "Teams",
+                description: "One shared workspace for everyone who touches an estimate.",
+                href: "/paint-estimate-app/teams",
+            },
+            {
+                title: "Contacts and Appointments",
+                description: "Customer intake from first contact to scheduled walkthrough.",
+                href: "/paint-estimate-app/contacts-appointments",
+            },
+        ],
+    },
+    {
+        label: "Articles",
+        items: [
+            {
+                title: "How to Estimate a Painting Job",
+                href: "/paint-estimate-app/how-to-estimate-a-painting-job",
+            },
+            {
+                title: "How to Price a Painting Job",
+                href: "/paint-estimate-app/how-to-price-a-painting-job",
+            },
+            {
+                title: "Painting Estimate Spreadsheet",
+                href: "/paint-estimate-app/painting-estimate-spreadsheet",
+            },
+        ],
+    },
+];
+
+// The header's plain links, after the menus. Reference is in the footer.
+const guidesLink = { title: "Guides", href: "/docs/guide/account-team-access" };
+
+const helpLinks = [
+    guidesLink,
+    { title: "Reference", href: "/docs/reference/items" },
+];
 
 type FeatureIconName = "rooms" | "estimate" | "payments" | "contacts";
 
@@ -382,26 +427,26 @@ const heroFeatureCards: {
     icon: FeatureIconName;
 }[] = [
     {
-        title: estimatingNavItem.text,
-        href: estimatingNavItem.link,
+        title: "Room-by-Room Estimating",
+        href: "/paint-estimate-app/estimating",
         benefit: "Add rooms and photos in seconds.",
         icon: "rooms",
     },
     {
         title: "Branded Estimates and Invoices",
-        href: estimatesNavItem.link,
+        href: "/paint-estimate-app/projects",
         benefit: "Brand each document with your logo and terms.",
         icon: "estimate",
     },
     {
-        title: paymentsNavItem.text,
-        href: paymentsNavItem.link,
+        title: "Payment Requests",
+        href: "/paint-estimate-app/payments",
         benefit: "Get paid your way: Venmo, PayPal, or whatever you use.",
         icon: "payments",
     },
     {
-        title: contactsNavItem.text,
-        href: contactsNavItem.link,
+        title: "Contacts and Appointments",
+        href: "/paint-estimate-app/contacts-appointments",
         benefit: "From first contact to the walkthrough.",
         icon: "contacts",
     },
@@ -465,51 +510,45 @@ function LandingNav() {
                 <img src={bannerImage} alt="EstimateSync" className="landing-logo" />
             </a>
             <ul className="nav-links">
-                {topNavLinks.map((item) => (
-                    <li key={item.link}>
-                        <a href={item.link} className="nav-link">{item.text}</a>
+                {navMenus.map((menu) => (
+                    <li key={menu.label}>
+                        <details className="landing-nav-menu">
+                            <summary className="nav-link landing-nav-menu-trigger">{menu.label}</summary>
+                            <ul className="landing-nav-menu-panel">
+                                {menu.items.map((item) => (
+                                    <li key={item.href}>
+                                        <a href={item.href} className="landing-nav-menu-item">
+                                            <span className="landing-nav-menu-item-title">{item.title}</span>
+                                            {item.description && (
+                                                <span className="landing-nav-menu-item-description">
+                                                    {item.description}
+                                                </span>
+                                            )}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
                     </li>
                 ))}
                 <li>
-                    <details className="landing-nav-menu">
-                        <summary className="nav-link landing-nav-menu-trigger">{featuresAndGuidesNav.text}</summary>
-                        <div className="landing-nav-menu-panel landing-nav-menu-panel--groups">
-                            {navMenus.map((menu) => (
-                                <div key={menu.label} className="landing-nav-menu-group">
-                                    <p className="landing-nav-menu-group-label">{menu.label}</p>
-                                    <ul>
-                                        {menu.items.map((item) => (
-                                            <li key={item.href}>
-                                                <a href={item.href} className="landing-nav-menu-item">
-                                                    <span className="landing-nav-menu-item-title">{item.title}</span>
-                                                </a>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            ))}
-                        </div>
-                    </details>
+                    <a href={guidesLink.href} className="nav-link">{guidesLink.title}</a>
                 </li>
             </ul>
             <div className="nav-actions">
-                <a href={betaInviteNavLink} className="btn-nav-primary" aria-label={betaInviteNavLabel}>
-                    <span className="landing-nav-label-long">{betaInviteNavLabel} →</span>
-                    <span className="landing-nav-label-short">{betaInviteNavShortLabel}</span>
+                <a href="/console" className="btn-nav-ghost" aria-label="Open Console">
+                    <span className="landing-nav-label-long">Open Console</span>
+                    <span className="landing-nav-label-short">Console</span>
+                </a>
+                <a href="#waitlist" className="btn-nav-primary" aria-label="Get a beta invite">
+                    <span className="landing-nav-label-long">Get a beta invite →</span>
+                    <span className="landing-nav-label-short">Beta invite</span>
                 </a>
                 <details className="landing-nav-mobile">
                     <summary className="landing-nav-mobile-toggle" aria-label="Menu">
                         <span className="landing-nav-mobile-icon" aria-hidden="true" />
                     </summary>
                     <div className="landing-nav-mobile-panel">
-                        <ul className="landing-nav-mobile-links">
-                            {topNavLinks.map((item) => (
-                                <li key={item.link}>
-                                    <a href={item.link} className="landing-nav-mobile-link">{item.text}</a>
-                                </li>
-                            ))}
-                        </ul>
-                        <p className="landing-nav-mobile-heading">{featuresAndGuidesNav.text}</p>
                         {navMenus.map((menu) => (
                             <div key={menu.label} className="landing-nav-mobile-group">
                                 <p className="landing-nav-mobile-heading">{menu.label}</p>
@@ -524,6 +563,16 @@ function LandingNav() {
                                 </ul>
                             </div>
                         ))}
+                        <div className="landing-nav-mobile-group">
+                            <p className="landing-nav-mobile-heading">Help</p>
+                            <ul>
+                                <li>
+                                    <a href={guidesLink.href} className="landing-nav-mobile-link">
+                                        {guidesLink.title}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
                 </details>
             </div>
@@ -532,25 +581,6 @@ function LandingNav() {
 }
 
 export default function LandingPage({ WaitlistForm }: LandingPageProps) {
-    useEffect(() => {
-        document.title = landingHead.title;
-        const upsertMeta = (attribute: "name" | "property", key: string, content: string) => {
-            const selector = `meta[${attribute}="${key}"]`;
-            let element = document.head.querySelector(selector);
-            if (!(element instanceof HTMLMetaElement)) {
-                element = document.createElement("meta");
-                element.setAttribute(attribute, key);
-                document.head.appendChild(element);
-            }
-            element.content = content;
-        };
-        upsertMeta("name", "description", landingHead.description);
-        upsertMeta("property", "og:title", landingHead.title);
-        upsertMeta("property", "og:description", landingHead.description);
-        upsertMeta("name", "twitter:title", landingHead.title);
-        upsertMeta("name", "twitter:description", landingHead.description);
-    }, []);
-
     return (
         <div className="landing-page">
             <script
@@ -789,7 +819,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                         adjust it up or down to match what you know the job will take.
                                     </p>
                                     <p>
-                                        No app can price a job on its own. You know when
+                                        No paint estimating software can price a job on its own. You know when
                                         the setup is heavy, the prep is slow, the furniture has to move, or the
                                         client is picky. You also know when it&apos;s worth trimming margin to keep
                                         a crew busy through the winter. EstimateSync does the math and you make
@@ -819,7 +849,7 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                                     <p>
                                         Running a small painting business, I&apos;ve watched a lot of money go to
                                         PayPal, Venmo, and Cash App in processing fees, usually 3 to 4 percent.
-                                        Some estimating apps add another 1 to 2 percent on top of that. In
+                                        Some estimating software adds another 1 to 2 percent on top of that. In
                                         an industry where a 10 percent net margin is typical, the payment
                                         processors and the app can eat half your profit.
                                     </p>
@@ -1001,12 +1031,12 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
 
             <footer className="landing-footer" role="contentinfo">
                 <div className="footer-inner">
-                    <nav className="footer-resources" aria-label="Resources">
-                        <p className="footer-heading">Resources</p>
+                    <nav className="footer-help" aria-label="Help">
+                        <p className="footer-heading">Help</p>
                         <ul>
-                            {footerResourceLinks.map((item) => (
-                                <li key={item.link}>
-                                    <a href={item.link}>{item.text}</a>
+                            {helpLinks.map((item) => (
+                                <li key={item.href}>
+                                    <a href={item.href}>{item.title}</a>
                                 </li>
                             ))}
                         </ul>

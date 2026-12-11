@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { footerResourceLinks } from "../../site-nav";
+// The header links to Guides only. Reference is reachable from here.
+const helpLinks = [
+  { text: "Guides", link: "/docs/guide/account-team-access" },
+  { text: "Reference", link: "/docs/reference/items" },
+];
 </script>
 
 <template>
   <footer class="site-footer">
-    <nav class="site-footer-resources" aria-label="Resources">
-      <p class="site-footer-heading">Resources</p>
+    <nav class="site-footer-help" aria-label="Help">
+      <p class="site-footer-heading">Help</p>
       <ul>
-        <li v-for="item in footerResourceLinks" :key="item.link">
+        <li v-for="item in helpLinks" :key="item.link">
           <a :href="item.link">{{ item.text }}</a>
         </li>
       </ul>
@@ -22,7 +26,7 @@ import { footerResourceLinks } from "../../site-nav";
   background: var(--vp-c-bg);
 }
 
-.site-footer-resources {
+.site-footer-help {
   max-width: 1224px;
   margin: 0 auto;
 }
