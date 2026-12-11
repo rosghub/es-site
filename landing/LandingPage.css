@@ -648,9 +648,14 @@ body {
     align-items: center;
 }
 
+.landing-page .contractor-section .features-header {
+    margin-bottom: 36px;
+}
+
 .landing-page .contractor-blocks {
     display: grid;
     gap: 22px;
+    max-width: 560px;
 }
 
 .landing-page .contractor-blocks h3 {
@@ -661,8 +666,7 @@ body {
     line-height: 1.25;
 }
 
-.landing-page .contractor-blocks p,
-.landing-page .contractor-cta p {
+.landing-page .contractor-blocks p {
     margin: 0;
     color: var(--text-sub);
     font-size: 16px;
@@ -1545,6 +1549,12 @@ body {
 
     .landing-page .contractor-cta {
         justify-content: center;
+    }
+
+    .landing-page .contractor-section .features-header,
+    .landing-page .contractor-blocks {
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .features-grid {

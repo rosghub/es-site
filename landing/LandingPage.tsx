@@ -674,43 +674,36 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             <h2 id="estimating-app-title" className="section-title">
                                 A painting estimate app built for professional painters
                             </h2>
+                            <p className="section-sub">
+                                Most estimate apps are invoice apps with a nicer logo. EstimateSync
+                                prices a job the way painting contractors do: room by room.
+                            </p>
                         </div>
                         <div className="contractor-blocks">
                             <div>
-                                <h3>Walk the job and price every room</h3>
-                                <p>
-                                    Most &ldquo;estimate apps&rdquo; are invoice apps with a nicer logo.
-                                    EstimateSync gives painting contractors a room-by-room workflow.
-                                    Walk the property, add each room, and record surfaces, coats, and
-                                    prep as you go. That is what to look for in the best painting
-                                    estimate app for contractors.
-                                </p>
+                                <h3>Walk the job, price every room</h3>
+                                <p>Add each room as you walk the property, with its surfaces, coats, and prep.</p>
                             </div>
                             <div>
                                 <h3>Your rates, your markup</h3>
                                 <p>
-                                    Every work item uses production rates and spread rates you control
-                                    to calculate labor hours and paint quantities. Add your labor costs,
-                                    material costs, and markup, and defend the number room by room.
-                                    That is the test of the best app for painting estimates.
+                                    Your production rates and spread rates work out labor hours and paint,
+                                    so you can stand behind every room&apos;s price.
                                 </p>
                             </div>
                             <div>
-                                <h3>Send it, sell it, get paid your way</h3>
+                                <h3>Send it and get paid your way</h3>
                                 <p>
-                                    Send a branded proposal from your phone. Once the job is sold,
-                                    request a deposit or a payment through Venmo, PayPal, or whatever
-                                    method you already use, and track what&apos;s still owed.
+                                    Send a branded proposal from your phone, then collect the deposit
+                                    through Venmo, PayPal, or whatever you already use.
                                 </p>
                             </div>
                         </div>
                         <div className="contractor-cta">
-                            <a href="#waitlist" className="hero-btn-primary">Get a beta invite →</a>
                             <a href="/paint-estimate-app/estimating" className="contractor-cta-link">
                                 See how room-by-room estimating works
                                 <span aria-hidden="true">→</span>
                             </a>
-                            <p>Available on iOS &amp; Android, for phone and tablet.</p>
                         </div>
                     </div>
                     <PhoneScreenshot
