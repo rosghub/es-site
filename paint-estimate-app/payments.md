@@ -1,6 +1,6 @@
 ---
-title: "Get Paid Your Way: Venmo, PayPal, or Your Own Method"
-description: "Request payment through Venmo, PayPal, or whatever method you already use, and track what's still owed on every painting job."
+title: "Get Paid Your Way: Painting Invoices and Deposits"
+description: "Send painting invoices and deposit requests customers can pay through Venmo, PayPal, or whatever you already use, and track what's still owed on every job."
 "source packet": "projects-packet.md; account-settings-portal-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/payments"
@@ -26,7 +26,7 @@ product:
       imagePosition: "right"
       body:
         - >-
-          From the painting estimate app, send a branded estimate link with your logo, the room breakdown,
+          Send a branded estimate link with your logo, the room breakdown,
           notes, totals, and a PDF download. If the client's email or a price
           is missing, EstimateSync flags it before anything goes out.
       bullets:

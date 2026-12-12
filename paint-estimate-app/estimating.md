@@ -1,6 +1,6 @@
 ---
-title: "Easy Painting Estimate Maker for Contractors"
-description: "A fast painting quote app for painters. Build each room on your phone from your own rates, and flag missing dimensions before you send."
+title: "Painting Estimate Calculator App for Contractors"
+description: "Price each room on your phone. EstimateSync calculates area, labor hours, and gallons from your own rates, and flags missing dimensions before you send."
 "source packet": "project-editor-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/estimating"
@@ -19,7 +19,7 @@ product:
       and price it the way you price. The estimate gets finished in the house,
       not at the kitchen table at 11 p.m.
     image: "/screenshots/room-editor.png"
-    imageAlt: "Room editor in an easy painting estimate maker, with dimensions, painting items, and room totals"
+    imageAlt: "Room editor with dimensions, painting items, and room totals"
   sections:
     - heading: "Turn a walkthrough into numbers"
       image: "/screenshots/rooms.png"
@@ -37,7 +37,7 @@ product:
         - "Measure with your camera on supported Android devices"
         - "Manual dimension fields are always available"
         - "Room photos and notes stay with the room"
-    - heading: "A simple painting bid creator"
+    - heading: "Price it the way you price"
       image: "/screenshots/item-editor.png"
       imageAlt: "Walls item with coats, production rate, and production area"
       imagePosition: "right"
