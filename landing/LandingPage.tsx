@@ -1,23 +1,15 @@
 // The EstimateSync landing page at estimatesync.com/paint-estimate-app.
 //
-// This file renders the page's visible content. The web app wraps it, adds
-// the working waitlist form, and sets the page title, description, and
-// social preview tags. In the es-site repo, landing/page.md shows it as a
-// preview with a placeholder form.
+// This file renders the page's visible content. The page's title and search
+// result description are in landingHead.ts. The web app wraps this page, adds
+// the working waitlist form, and writes landingHead into the page's head. In
+// the es-site repo, landing/page.md shows it as a preview with a placeholder
+// form.
 import { Fragment, useEffect, useRef, type ComponentType } from "react";
 import bannerImage from "./banner.png";
 import PhoneScreenshot from "./PhoneScreenshot";
+import { landingHead } from "./landingHead";
 import "./LandingPage.css";
-
-// Title and description for structured data. The live page's <title>,
-// meta description, and link-preview tags come from the web app
-// (src/pages/LandingPage.tsx, index.html, and scripts/prerender-landing.js in
-// the monorepo), so change them there too after this merges.
-const landingHead = {
-    title: "Paint Estimate App for Painting Contractors | EstimateSync",
-    description:
-        "EstimateSync is a paint estimate app for painting contractors. Build room-by-room estimates, send branded proposals, and collect payments on iPhone, iPad, and Android.",
-};
 
 export type LandingWaitlistFormProps = {
     placeholder: string;

@@ -2,3 +2,6 @@ node_modules/
 .vitepress/cache/
 .vitepress/dist/
 .claude/settings.local.json
+# The web app's build writes this from each page's frontmatter. It isn't
+# committed, so a page title change can't leave a stale copy behind.
+.public-docs-manifest.json

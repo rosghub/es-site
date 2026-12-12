@@ -220,6 +220,23 @@ Rules for code changes:
   script isn't in this repository. Ignore the note and edit the page
   directly.
 
+## Writing for the site
+
+Readers are painting contractors, often skimming on a phone. Keep the text
+short and plain.
+
+- Keep each paragraph, card, or section block to one or two sentences. If a
+  block runs longer, cut it down before you add anything.
+- Put a search phrase, such as "painting estimate app", in the page title or
+  a heading, and use it at most once more in the body. Don't repeat it to
+  rank better, and don't work it into a sentence where it reads oddly.
+- Don't write claims like "the best app for painting estimates" or "what to
+  look for in the best estimate app".
+- Alt text describes what the image shows. Never add search phrases to it.
+- When you change a page's title, keep the words it already has and add the
+  new phrase, unless the request says to drop them. A page can lose searches
+  it already ranks for when a word leaves its title.
+
 ## The landing page
 
 The landing page at `estimatesync.com/paint-estimate-app` gets more search
@@ -231,6 +248,9 @@ EstimateSync web app renders it from the React files in `landing/`:
   `featureShowcaseSections`, `walkthroughSteps`, and `fieldArticles`, hold
   the text of the repeated cards and sections. All other text is written
   where it appears on the page, below `export default function LandingPage`.
+- `landing/landingHead.ts` holds the page's title and search result
+  description. The live site puts them in the browser tab, search results,
+  and link previews.
 - `landing/LandingPage.css` styles the page.
 - `landing/PhoneScreenshot.tsx` draws the phone frames. The web app's other
   pages use it too, so change it only when a request is about the phone
@@ -249,9 +269,16 @@ with them:
 - Never remove the links to other pages, such as the `learnMoreUrl` links
   and the `fieldArticles` links, unless the request asks for it. Every link
   must point to a page that exists.
-- The page's title, search result description, and link preview tags aren't
-  in this repository. If a request asks to change them, make no change and
-  say in the pull request that a developer needs to make it.
+- Change the page's title and search result description only in
+  `landing/landingHead.ts`, and only when the request asks. Keep the title
+  under about 60 characters, because search results cut off the rest. List
+  the old and new wording in the pull request description.
+- Never set the page title or meta tags from page code, such as
+  `document.title` in a React effect. The web app sets them from
+  `landingHead.ts`, and page code would fight it.
+- The link preview image isn't in this repository. If a request asks to
+  change it, make no change and say in the pull request that a developer
+  needs to make it.
 
 Rules for the landing page files:
 
@@ -341,7 +368,6 @@ Write "purpose" or "role" instead.
 ## Files you never change
 
 - `package.json`, `package-lock.json`, and `.gitignore`.
-- `.public-docs-manifest.json`. The live site's build regenerates it.
 - Anything in `scripts/`.
 - `.devcontainer/` and `.claude/`, which set up the codespace and your
   permissions.
@@ -360,7 +386,11 @@ Write "purpose" or "role" instead.
    with its route, and each component or CSS file you added or changed, with
    one sentence each on what changed. Call out any change to `Layout.vue`,
    `config.ts`, or a component other pages use.
-5. Ask the user to open each changed or new page in the preview (the
+5. Read the pull request description against the diff and check each claim
+   in it. If a link was removed or moved, say where it went and confirm it
+   is there. Do this again whenever a later push changes what the
+   description says.
+6. Ask the user to open each changed or new page in the preview (the
    codespace preview, or the Cloudflare Pages preview link), once in
    a full-width window and once in a narrow one, and to confirm it looks
    right.
