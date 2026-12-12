@@ -1,6 +1,6 @@
 ---
-title: "Painting Estimate Projects"
-description: "Create painting estimate projects, send customer proposals, track revisions, and mark jobs sold — all from your phone with EstimateSync."
+title: "Painting Bid App for Contractors"
+description: "A painting bid app for small painting businesses. Send proposals, track revisions, and mark jobs sold from your phone with EstimateSync."
 "source packet": "projects-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/projects"
@@ -16,7 +16,7 @@ product:
   hero:
     lead: "One record for every job. Status, versions, totals, customer links, and payments - all in one place."
     image: "/screenshots/dash_1x2.png"
-    imageAlt: "EstimateSync projects dashboard"
+    imageAlt: "Projects dashboard with each job's status and total"
   sections:
     - heading: "Send it, revise it, close it"
       image: "/screenshots/dash_1x2.png"

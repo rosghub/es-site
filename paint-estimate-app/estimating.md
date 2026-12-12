@@ -1,6 +1,6 @@
 ---
-title: "Painting Estimate Calculator & Room-by-Room Estimating"
-description: "Build painting estimates room by room on your phone. EstimateSync calculates area, labor hours and gallons from your rates and flags missing dimensions before you send."
+title: "Painting Estimate Calculator App for Contractors"
+description: "Price each room on your phone. EstimateSync calculates area, labor hours, and gallons from your own rates, and flags missing dimensions before you send."
 "source packet": "project-editor-packet.md"
 audience: "prospects"
 "intended URL": "/paint-estimate-app/estimating"
@@ -15,8 +15,9 @@ pageClass: product-page
 product:
   hero:
     lead: >-
-      Walk the job, add each room, and price it the way you price. The
-      estimate gets finished in the house, not at the kitchen table at 11 p.m.
+      A fast painting quote app for painters. Walk the job, add each room,
+      and price it the way you price. The estimate gets finished in the house,
+      not at the kitchen table at 11 p.m.
     image: "/screenshots/room-editor.png"
     imageAlt: "Room editor with dimensions, painting items, and room totals"
   sections:
@@ -71,7 +72,7 @@ product:
           count or setup time later, tick Modify existing rooms, and every
           room on the estimate updates.
         - >-
-          With the last estimating software our co-founder used, setup took
+          With the last estimating app our co-founder used, setup took
           forever. Here it's one checkbox.
     - heading: "See the profit before you send"
       image: "/screenshots/reviewscreen_1x2.png"

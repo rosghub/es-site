@@ -59,6 +59,32 @@ describe("VitePress config", () => {
     expect(nav).not.toContainEqual(expect.objectContaining({ text: "Get started" }));
   });
 
+  it("orders the header as Product, Articles, Guides menus, and leaves Reference to the footer", async () => {
+    vi.resetModules();
+    const config = (await import("./config")).default;
+    const nav = config.themeConfig?.nav ?? [];
+    const footerSource = fs.readFileSync(path.join(__dirname, "theme/SiteFooter.vue"), "utf8");
+
+    expect(nav.slice(0, 3).map((item) => ("text" in item ? item.text : undefined))).toEqual([
+      "Product",
+      "Articles",
+      "Guides",
+    ]);
+    expect(nav[2]).toEqual({
+      text: "Guides",
+      items: [
+        { text: "Account and Team Access", link: "/docs/guide/account-team-access" },
+        { text: "Projects, Estimates, and Invoices", link: "/docs/guide/projects-estimates-invoices" },
+        { text: "Project Editor", link: "/docs/guide/project-editor" },
+        { text: "Contacts and Appointments", link: "/docs/guide/contacts-appointments" },
+        { text: "Account Settings", link: "/docs/guide/account-settings" },
+        { text: "Integrations", link: "/docs/guide/integrations" },
+      ],
+    });
+    expect(nav).not.toContainEqual(expect.objectContaining({ text: "Reference" }));
+    expect(footerSource).toContain('link: "/docs/reference/items"');
+  });
+
   it("points the top-left brand link to the React landing page", () => {
     const configSource = fs.readFileSync(path.join(__dirname, "config.ts"), "utf8");
 

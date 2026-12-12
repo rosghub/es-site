@@ -14,7 +14,7 @@ aside: false
 pageClass: product-page
 product:
   hero:
-    lead: "From first contact to scheduled walkthrough, customer intake that just works."
+    lead: "From first contact to scheduled walkthrough in the painting estimate app, customer intake that just works."
     image: "/screenshots/dash_1x2.png"
     imageAlt: "EstimateSync dashboard with project and customer activity"
   sections:

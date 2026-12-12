@@ -340,12 +340,22 @@ body {
     color: var(--white);
 }
 
+/* The hero fills the first screen below the header, so the feature overview
+   starts at the fold instead of peeking in half cut off. The phone rises from
+   the hero's bottom edge, which crops it, and the hero fades to white so it
+   runs straight into the feature overview below. */
 .hero-section {
+    --hero-height: clamp(560px, calc(100vh - 68px), 1000px);
+    --hero-pad-top: 56px;
     position: relative;
-    padding: 80px 48px 60px;
+    display: flex;
+    min-height: var(--hero-height);
+    padding: var(--hero-pad-top) 48px 0;
     overflow: hidden;
-    background-image: radial-gradient(rgba(30, 45, 74, 0.085) 1.5px, transparent 1.5px);
-    background-size: 24px 24px;
+    background-image:
+        linear-gradient(to bottom, rgba(255, 255, 255, 0) 70%, var(--white) 100%),
+        radial-gradient(rgba(30, 45, 74, 0.085) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 24px 24px;
 }
 
 .hero-section::before {
@@ -369,7 +379,7 @@ body {
     height: 220px;
     background: var(--teal);
     border-radius: 50%;
-    bottom: 100px;
+    top: 160px;
     right: 80px;
     opacity: 0.07;
     filter: blur(50px);
@@ -377,19 +387,21 @@ body {
 }
 
 .hero-inner {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    min-height: calc(100vh - 128px);
     display: grid;
-    grid-template-columns: minmax(0, 560px) auto;
-    gap: 60px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 56px;
     position: relative;
     z-index: 1;
 }
 
 .hero-left {
-    max-width: 560px;
+    max-width: 600px;
+    align-self: center;
+    /* Matches the top padding, so the text sits in the middle of the hero. */
+    padding-bottom: var(--hero-pad-top);
 }
 
 .hero-badge {
@@ -403,28 +415,32 @@ body {
     font-size: 13px;
     font-weight: 700;
     letter-spacing: 0.01em;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .hero-left h1 {
-    margin: 0 0 22px;
-    font-size: clamp(38px, 4.5vw, 48px);
+    margin: 0 0 20px;
+    font-size: clamp(40px, 4.6vw, 58px);
     font-weight: 800;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
     color: var(--navy);
 }
 
-.hero-left h1 span,
+.hero-left h1 span {
+    display: block;
+    color: var(--amber);
+}
+
 .cta-title span {
     color: var(--amber);
 }
 
 .hero-sub {
-    margin: 0 0 36px;
-    max-width: 460px;
-    font-size: 18px;
-    line-height: 1.65;
+    margin: 0 0 32px;
+    max-width: 500px;
+    font-size: 19px;
+    line-height: 1.6;
     color: var(--text-sub);
 }
 
@@ -432,8 +448,7 @@ body {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 36px;
+    gap: 12px 28px;
 }
 
 .hero-btn-primary {
@@ -452,56 +467,94 @@ body {
     transform: translateY(-2px);
 }
 
-.hero-cta-hint {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-}
-
-.store-badges {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-/* Temporary pre-launch state. Remove this modifier to show the store links. */
-.store-badges--hidden {
-    display: none;
-}
-
-.store-badge {
-    --store-badge-height: 52px;
+.landing-page .hero-btn-secondary {
     display: inline-flex;
     align-items: center;
-    flex: 0 0 auto;
-    line-height: 0;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 700;
     text-decoration: none;
+}
+
+.landing-page .hero-btn-secondary span {
     transition: transform 0.18s;
 }
 
-.store-badge:hover {
-    transform: translateY(-2px);
+.landing-page .hero-btn-secondary:hover span {
+    transform: translateY(3px);
 }
 
-.store-badge img {
-    display: block;
-    height: var(--store-badge-height);
-    width: auto;
+.landing-page .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-sub);
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.store-badge--android {
-    --store-badge-height: 56px;
+.landing-page .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.landing-page .hero-facts li::before {
+    content: "✓";
+    display: inline-grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--amber-dim);
+    color: var(--amber-dark);
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .hero-right {
     position: relative;
     display: flex;
     justify-content: center;
-    align-items: center;
-    --phone-width: clamp(288px, 25vw, 360px);
+    align-items: flex-end;
+    /* Sized from the hero's height, so the phone is always taller than the
+       space it shows in and the crop stays visible on tall screens. */
+    --phone-width: clamp(
+        280px,
+        min(calc((var(--hero-height) - var(--hero-pad-top)) * 0.55), 30vw),
+        420px
+    );
 }
 
-.hero-right > .phone-screenshot-frame {
+/* As tall as the hero below its top padding. The phone inside is taller, and
+   the hero crops what hangs below. */
+.landing-page .hero-phone {
+    position: relative;
     width: var(--phone-width);
+    height: calc(var(--hero-height) - var(--hero-pad-top));
+}
+
+.landing-page .hero-phone > .phone-screenshot-frame {
+    width: 100%;
+    max-width: none;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Fades the cropped bottom of the phone into the white section below. */
+.landing-page .hero-phone::after {
+    content: "";
+    position: absolute;
+    left: -120px;
+    right: -120px;
+    bottom: 0;
+    height: 160px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--white) 85%);
+    z-index: 2;
+    pointer-events: none;
 }
 
 .phone-blob {
@@ -524,10 +577,10 @@ body {
 
 .shape-amber {
     background: var(--amber);
-    width: 60px;
-    height: 60px;
-    top: 80px;
-    left: -20px;
+    width: 64px;
+    height: 64px;
+    top: 96px;
+    left: -48px;
     opacity: 0.9;
 }
 
@@ -535,8 +588,8 @@ body {
     background: var(--navy);
     width: 36px;
     height: 36px;
-    bottom: 100px;
-    right: -16px;
+    top: 46%;
+    right: -28px;
     opacity: 0.6;
 }
 
@@ -571,6 +624,62 @@ body {
 .section-inner {
     max-width: 1200px;
     margin: 0 auto;
+}
+
+.landing-page .contractor-section {
+    padding-top: 56px;
+    padding-bottom: 56px;
+}
+
+.landing-page .contractor-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) auto;
+    gap: 48px;
+    align-items: center;
+}
+
+.landing-page .contractor-section .features-header {
+    margin-bottom: 36px;
+}
+
+.landing-page .contractor-blocks {
+    display: grid;
+    gap: 22px;
+    max-width: 560px;
+}
+
+.landing-page .contractor-blocks h3 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.landing-page .contractor-blocks p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.landing-page .contractor-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+    margin-top: 28px;
+}
+
+.landing-page .contractor-cta-link {
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.landing-page .contractor-cta-link:hover {
+    text-decoration: underline;
 }
 
 .section-label {
@@ -1352,10 +1461,46 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 28px;
+}
+
+.landing-page .footer-help ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.landing-page .footer-heading {
+    margin: 0 0 10px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.landing-page .footer-help a {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.landing-page .footer-help a:hover {
+    color: var(--white);
+}
+
+.landing-page .footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
 }
 
 .footer-links {
@@ -1385,26 +1530,21 @@ body {
 }
 
 @media (max-width: 1100px) {
-    .hero-inner {
+    .landing-page .contractor-layout {
         grid-template-columns: 1fr;
         min-height: auto;
         gap: 48px;
         text-align: center;
     }
 
-    .hero-left {
-        max-width: 640px;
-        margin: 0 auto;
+    .landing-page .contractor-cta {
+        justify-content: center;
     }
 
-    .hero-sub {
+    .landing-page .contractor-section .features-header,
+    .landing-page .contractor-blocks {
         margin-left: auto;
         margin-right: auto;
-    }
-
-    .hero-actions,
-    .store-badges {
-        justify-content: center;
     }
 
     .features-grid {
@@ -1467,14 +1607,10 @@ body {
     .section,
     .split-row,
     .cta-section,
-    .landing-footer {
+    .landing-footer,
+    .landing-page .feature-overview {
         padding-left: 24px;
         padding-right: 24px;
-    }
-
-    .hero-section {
-        padding-top: 64px;
-        padding-bottom: 48px;
     }
 
     .cta-section {
@@ -1487,10 +1623,6 @@ body {
     }
 
     .split-phone-wrap {
-        --phone-width: 260px;
-    }
-
-    .hero-right {
         --phone-width: 260px;
     }
 
@@ -1514,10 +1646,6 @@ body {
         font-size: 13px;
     }
 
-    .hero-left h1 {
-        font-size: 34px;
-    }
-
     .features-grid,
     .steps-grid {
         grid-template-columns: 1fr;
@@ -1528,10 +1656,6 @@ body {
     }
 
     .split-phone-wrap {
-        --phone-width: 240px;
-    }
-
-    .hero-right {
         --phone-width: 240px;
     }
 
@@ -1546,6 +1670,11 @@ body {
     .footer-inner {
         flex-direction: column;
         text-align: center;
+    }
+
+    .landing-page .footer-help ul,
+    .landing-page .footer-meta {
+        align-items: center;
     }
 
     .footer-links {
@@ -1610,6 +1739,19 @@ body {
     font-size: 17px;
     line-height: 1.7;
     color: var(--text-sub);
+}
+
+.landing-page .landing-faq-section {
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+.landing-page .landing-faq-list {
+    max-width: 760px;
+}
+
+.landing-page .landing-faq-list .landing-faq:first-child {
+    margin-top: 8px;
 }
 
 .landing-page .founder-card h3 {
@@ -1686,5 +1828,182 @@ body {
 
     .landing-page .landing-beta-cta .hero-btn-primary {
         width: 100%;
+    }
+}
+
+/* The four feature cards right under the hero. Each card is one link. */
+.landing-page .feature-overview {
+    background: var(--white);
+    padding: 40px 48px 96px;
+}
+
+.landing-page .feature-overview-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.landing-page .feature-overview-header {
+    max-width: 760px;
+    margin: 0 auto 44px;
+    text-align: center;
+}
+
+.landing-page .feature-overview-header .section-title {
+    margin: 0;
+    text-wrap: balance;
+}
+
+.landing-page .feature-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.landing-page .feature-overview-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    height: 100%;
+    padding: 18px 18px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.landing-page .feature-overview-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(245, 166, 35, 0.55);
+    box-shadow: var(--shadow-lg);
+}
+
+.landing-page .feature-overview-card:has(a:focus-visible) {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+}
+
+.landing-page .feature-overview-visual {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.landing-page .feature-overview-visual svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.landing-page .feature-overview-card h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.landing-page .feature-overview-card h3 a {
+    color: var(--navy);
+    text-decoration: none;
+}
+
+.landing-page .feature-overview-card h3 a:focus-visible {
+    outline: none;
+}
+
+/* Stretches the title link over the whole card. */
+.landing-page .feature-overview-card h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.landing-page .feature-overview-card p {
+    margin: 0;
+    color: var(--text-sub);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.landing-page .feature-overview-more {
+    margin-top: auto;
+    padding-top: 6px;
+    color: var(--amber-dark);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+@media (max-width: 1100px) {
+    .hero-section {
+        min-height: auto;
+        padding-top: 64px;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        text-align: center;
+    }
+
+    .hero-left {
+        max-width: 640px;
+        margin: 0 auto;
+        padding-bottom: 0;
+    }
+
+    .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions,
+    .landing-page .hero-facts {
+        justify-content: center;
+    }
+
+    .hero-right {
+        --phone-width: 280px;
+    }
+
+    .landing-page .hero-phone {
+        height: 440px;
+    }
+
+    .landing-page .feature-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-section {
+        padding-top: 48px;
+    }
+
+    .hero-left h1 {
+        font-size: 38px;
+    }
+
+    .hero-sub {
+        font-size: 17px;
+    }
+
+    .hero-right {
+        --phone-width: 250px;
+    }
+
+    .landing-page .hero-phone {
+        height: 380px;
+    }
+
+    .landing-page .feature-overview {
+        padding-top: 32px;
+        padding-bottom: 72px;
+    }
+
+    .landing-page .feature-overview-grid {
+        grid-template-columns: 1fr;
     }
 }
