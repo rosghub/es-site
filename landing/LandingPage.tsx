@@ -234,16 +234,36 @@ const landingStructuredData = {
     ],
 };
 
-function BetaInviteCta({ title, copy }: { title: string; copy: string }) {
+function BetaInviteCta({
+    title,
+    copy,
+    buttonLabel = "Get a beta invite →",
+    secondaryHref,
+    secondaryLabel,
+}: {
+    title: string;
+    copy: string;
+    buttonLabel?: string;
+    secondaryHref?: string;
+    secondaryLabel?: string;
+}) {
     return (
         <aside className="landing-beta-cta" aria-label="Get a beta invite">
             <div>
                 <p className="landing-beta-cta-title">{title}</p>
                 <p>{copy}</p>
             </div>
-            <a href="#waitlist" className="hero-btn-primary">
-                Get a beta invite →
-            </a>
+            <div className="landing-beta-cta-actions">
+                <a href="#waitlist" className="hero-btn-primary">
+                    {buttonLabel}
+                </a>
+                {secondaryHref && secondaryLabel ? (
+                    <a href={secondaryHref} className="landing-beta-cta-secondary">
+                        {secondaryLabel}
+                        <span aria-hidden="true">→</span>
+                    </a>
+                ) : null}
+            </div>
         </aside>
     );
 }
@@ -648,6 +668,13 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                             </li>
                         ))}
                     </ul>
+                    <BetaInviteCta
+                        title="Estimate the next job from your phone"
+                        copy="EstimateSync is in an invite-only beta on the App Store and Google Play. It’s free to start."
+                        buttonLabel="Get your free beta invite →"
+                        secondaryHref="/paint-estimate-app/estimating"
+                        secondaryLabel="See estimating features"
+                    />
                 </div>
             </section>
 
@@ -871,6 +898,12 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                 </Fragment>
             ))}
 
+            <BetaInviteCta
+                title="Collect the deposit your way"
+                copy="Put your Venmo, PayPal, or other payment link on the invoice, then send it from your phone."
+                buttonLabel="Get your free beta invite →"
+            />
+
             <section className="steps-section" aria-labelledby="how-it-works-title">
                 <div className="section">
                     <div className="section-inner">
@@ -996,6 +1029,12 @@ export default function LandingPage({ WaitlistForm }: LandingPageProps) {
                     </div>
                 </div>
             </section>
+
+            <BetaInviteCta
+                title="Join the invite-only beta"
+                copy="Enter your email below and we’ll send an invite for iPhone, iPad, or Android. It’s free to start."
+                buttonLabel="Get your free beta invite →"
+            />
 
             <section className="cta-section" id="waitlist" aria-labelledby="waitlist-title">
                 <div className="cta-inner">

@@ -1711,8 +1711,39 @@ body {
     color: var(--text-sub);
 }
 
+.landing-page .landing-beta-cta-actions {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
 .landing-page .landing-beta-cta .hero-btn-primary {
     flex: 0 0 auto;
+    white-space: normal;
+    text-align: center;
+    text-wrap: balance;
+}
+
+.landing-page .landing-beta-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.landing-page .landing-beta-cta-secondary:hover {
+    color: var(--amber-dark);
+}
+
+.landing-page .landing-beta-cta-secondary:focus-visible,
+.landing-page .landing-beta-cta .hero-btn-primary:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
 }
 
 .landing-page .landing-copy-section {
@@ -1744,6 +1775,10 @@ body {
 .landing-page .landing-faq-section {
     padding-top: 24px;
     padding-bottom: 24px;
+}
+
+.landing-page .landing-faq-section + .landing-beta-cta {
+    margin-bottom: 28px;
 }
 
 .landing-page .landing-faq-list {
@@ -1826,9 +1861,41 @@ body {
         padding: 22px;
     }
 
-    .landing-page .landing-beta-cta .hero-btn-primary {
+    .landing-page .landing-beta-cta-actions {
+        flex-direction: column;
+        align-items: stretch;
         width: 100%;
     }
+
+    .landing-page .landing-beta-cta .hero-btn-primary {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .landing-page .landing-beta-cta-secondary {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .landing-page .landing-beta-cta .hero-btn-primary {
+        font-size: 15px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .landing-page .landing-beta-cta-secondary {
+        font-size: 14px;
+        white-space: nowrap;
+    }
+}
+
+.landing-page .feature-overview .landing-beta-cta {
+    width: 100%;
+    margin-top: 36px;
+    margin-bottom: 0;
 }
 
 /* The four feature cards right under the hero. Each card is one link. */
