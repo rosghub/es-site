@@ -1,0 +1,84 @@
+---
+import Base from "../layouts/Base.astro";
+import Sketch from "../components/Sketch.astro";
+import Step from "../components/Step.astro";
+---
+
+<Base
+  title="How a Painter’s Spreadsheet Became EstimateSync"
+  description="Ryan Owsiany of Patch and Paint Pros shares why he kept underbidding painting jobs and how his room-by-room spreadsheet became EstimateSync."
+>
+  <div class="wrap grid block">
+    <div>
+      <h1>“That’s about a day. <span>That one’s a day and a half.”</span></h1>
+      <p>
+        That was me in May 2012, standing in a client’s house, guessing how
+        long each room would take.
+      </p>
+      <p>
+        I’m Ryan Owsiany, co-founder of EstimateSync. I own Patch and Paint
+        Pros, a residential painting company in Conshohocken, Pennsylvania.
+        Back then, I was just getting the business off the ground.
+      </p>
+    </div>
+    <Sketch kind="book" />
+  </div>
+  <div class="white block wrap">
+    <Step kind="room" title="What did I leave out of that day?">
+      My notebook told me how many windows I had to paint. It didn’t tell
+      me how much of that day I’d have left for the walls once I’d set up,
+      made repairs and painted all those windows. I kept underbidding.
+    </Step>
+    <Step kind="book" title="My first spreadsheet">
+      I gave each window and door a set amount of time. Setup, prep and
+      repairs got their own lines. I measured the walls and ceilings,
+      figured on two coats and added up the hours. Every time a job went
+      sideways, I added a line so it wouldn’t happen again.
+    </Step>
+    <Step kind="proposal" title="Back in the living room">
+      Eventually the spreadsheet got too big to use standing in someone’s
+      living room. A local developer and I turned it into a phone app.
+      I work out the estimating math and my co-founder writes the code.
+      We’ve used it on our own jobs at Patch and Paint Pros all along,
+      back when we called it Paint Estimate Pro and now as EstimateSync.
+    </Step>
+  </div>
+  <section class="wrap block">
+    <h2>These days, I walk the house twice.</h2>
+    <p>
+      The first time through, I listen. I ask what the homeowner wants done
+      and whether they’ve had a bad experience before. I add each room on my
+      phone as we go, then double back to measure. You can’t listen and
+      measure at the same time.
+    </p>
+    <p>
+      I still want to know how much time my crew needs to do the job right.
+      In the Maple Street sample, that includes an hour just to fill the nail
+      holes in the living room. You can follow that repair from the estimate
+      to the crew’s work order.
+    </p>
+    <div class="actions">
+      <a class="button" href="/sample-estimate">
+        View sample estimate
+      </a>
+      <a href="/paint-estimate-app/painting-estimate-spreadsheet">
+        Read my spreadsheet guide
+      </a>
+    </div>
+  </section>
+</Base>
+<style>
+  h1 span {
+    display: block;
+  }
+  .grid div {
+    grid-column: span 8;
+  }
+  .grid :global(svg) {
+    grid-column: 9/-1;
+    max-width: min(100%, 320px);
+  }
+  .white {
+    padding-inline: clamp(20px, 5vw, 72px);
+  }
+</style>

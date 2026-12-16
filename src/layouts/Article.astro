@@ -1,0 +1,143 @@
+---
+import Base from "./Base.astro";
+const { frontmatter: data } = Astro.props;
+const published = new Date(data.date).toLocaleDateString("en-US", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+---
+
+<Base {...data}>
+  <article class="block wrap">
+    <h1 id={data.headline.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+      {data.headline}
+    </h1>
+    <p>
+      Written with <strong>{data.author}</strong>, EstimateSync’s co-founder and
+      a painter with 15 years of estimating.
+    </p>
+    <div class="byline">
+      <time datetime={data.date}>{published}</time>
+      {data.updated && (
+        <span>
+          Updated{" "}
+          <time datetime={data.updated}>
+            {new Date(data.updated).toLocaleDateString("en-US", {
+              dateStyle: "long",
+              timeZone: "UTC",
+            })}
+          </time>
+        </span>
+      )}
+      {data.jump && <a href={data.jump}>{data.jumpLabel}</a>}
+    </div>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>
+<style is:global>
+  .byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    font-size: 1rem;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .prose > p:first-child {
+    font-size: 1.12em;
+    color: var(--ink);
+  }
+  #calculator {
+    scroll-margin-top: 56px;
+  }
+  article.wrap {
+    max-width: 860px;
+  }
+  article h1 {
+    font-size: clamp(2.7rem, 5.4vw, 4.8rem);
+  }
+  .prose {
+    max-width: 64ch;
+    margin: 48px auto 0;
+    font-size: clamp(1.125rem, 1.42vw, 1.25rem);
+    line-height: 1.68;
+  }
+  .prose h2 {
+    margin-top: 64px;
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+  .prose h3 {
+    margin-top: 36px;
+  }
+  .prose li + li {
+    margin-top: 10px;
+  }
+  .prose ul {
+    padding-left: 1.3em;
+  }
+  .prose li::marker {
+    color: var(--teal);
+  }
+  .prose blockquote {
+    margin: 36px 0;
+    padding-left: 24px;
+    border-left: 6px solid var(--gold);
+  }
+  .prose blockquote p {
+    font:
+      700 1.8rem/1.25 Archivo,
+      sans-serif;
+    color: var(--ink);
+  }
+  .prose .drawing {
+    max-width: 540px;
+    margin: 32px auto;
+  }
+  .calculator {
+    background: white;
+    padding: clamp(18px, 3vw, 36px);
+    border-top: 6px solid var(--teal);
+    margin: 32px 0;
+    font-size: 1.08rem;
+  }
+  .calculator h3 {
+    margin: 0;
+  }
+  .calculator fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+    gap: 16px;
+    border: none;
+    padding: 0;
+    margin: 16px 0 24px;
+  }
+  .calculator legend {
+    margin-bottom: 16px;
+  }
+  .calculator label {
+    font-weight: 600;
+  }
+  .calculator input {
+    font: inherit;
+    display: block;
+    width: 100%;
+    border: 1px solid var(--muted);
+    border-radius: 4px;
+    padding: 10px;
+    color: inherit;
+  }
+  .calculator button {
+    font: inherit;
+    cursor: pointer;
+    color: var(--ink);
+    text-decoration: underline;
+    background: none;
+    border: 0;
+    padding: 10px 0;
+  }
+  .calculator [aria-invalid="true"] {
+    border: 3px dashed var(--ink);
+  }
+</style>

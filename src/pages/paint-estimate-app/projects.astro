@@ -1,0 +1,83 @@
+---
+import Product from "../../layouts/Product.astro";
+import Step from "../../components/Step.astro";
+import Sketch from "../../components/Sketch.astro";
+import Capture from "../../components/Capture.astro";
+import { job, money } from "../../config/job.mjs";
+import { sample, home } from "../../config/site.mjs";
+import { captures } from "../../config/captures.mjs";
+---
+
+<Product
+  title="Painting Bid App for Proposals & Work Orders"
+  headline="“Can we leave that ceiling alone?”"
+  description="Send a painting proposal with your logo, revise the bid when the scope changes and give your crew a work order that matches the approved job."
+  intro="Alex changes the plan after you send the bid. Revise the proposal in EstimateSync so the crew gets the scope Alex approved."
+  action="Read Alex’s proposal"
+  href={sample + "#proposal"}
+>
+  <div slot="job">
+    <Sketch kind="proposal" />
+    <h2>Dining room</h2>
+    <p>{job.contractor} · Revision 2</p>
+    <dl class="ledger">
+      <div>
+        <dt>Walls, crown and trim</dt>
+        <dd>Included</dd>
+      </div>
+      <div>
+        <dt>Ceiling</dt>
+        <dd>Not Included</dd>
+      </div>
+      <div>
+        <dt>Four-room total</dt>
+        <dd>{money(job.price)}</dd>
+      </div>
+    </dl>
+  </div>
+  <Step kind="book" title="Keep the first bid on file">
+    Open the project’s version history and start a revision from the sent
+    estimate. Mark the dining room ceiling <strong>Not Included</strong>. You
+    can still pull up the original if Alex asks what changed.
+  </Step>
+  <Step kind="proposal" title="Send the revised price under your name">
+    Preview your <a href={home + "/account-settings"}>logo and terms</a>, then
+    send the new link. Alex can check the room breakdown, download a PDF and
+    select Confirm Proposal in the browser. Confirmation applies to that version
+    and moves the project to Sold.
+  </Step>
+  <Step kind="crew" title="Give the crew a stopping point">
+    The work-order email links to the job and calendar. Under Dining room, the
+    ceiling appears as an exclusion. In the living room, the nail holes still
+    need to be filled before the first coat.
+  </Step>
+  <div slot="next">
+    <h2>Same job, different instructions.</h2>
+    <p>
+      <a href={sample + "#work-order"}>Read the crew work order</a>, then see
+      how to <a href={home + "/teams"}>hand off the job</a> and{" "}
+      <a href={home + "/payments"}>record the deposit</a>.
+    </p>
+    <div class="pair">
+      <Capture
+        takeaway="Alex sees the exclusion before confirming."
+        image={captures.customerProposal}
+      />
+      <Capture
+        takeaway="The crew sees prep and quantities."
+        image={captures.crewWorkOrder}
+      />
+    </div>
+  </div>
+</Product>
+<style>
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 16px 32px;
+  }
+  .pair :global(figure) {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+</style>

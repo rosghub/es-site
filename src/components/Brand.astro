@@ -1,0 +1,20 @@
+---
+import { cleanPath } from "../config/site.mjs";
+import { brand, home } from "../config/site.mjs";
+---
+
+<a
+  class="brand"
+  href={home}
+  aria-current={cleanPath(Astro.url.pathname) === home ? "page" : undefined}
+>
+  <img src="/estimatesync.png" alt={brand} width="1252" height="321" />
+</a>
+<style>
+  img {
+    display: block;
+    width: clamp(138px, 17vw, 196px);
+    height: auto;
+    max-width: 100%;
+  }
+</style>

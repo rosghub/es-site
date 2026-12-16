@@ -1,12 +1,10 @@
 ---
 title: "Integrations"
 description: "Send contacts and sold-project updates to EstimateSync, or receive estimate and project events in another system."
-"source packet": "account-settings-portal-packet.md"
 audience: "signed-up users; account admins; integration developers"
 "intended URL": "/docs/guide/integrations"
 "review status": "needs copy review"
 "publish status": "ready for staging"
-"source file": "../docs/publish/guide/integrations.md"
 ---
 
 # Integrations
@@ -19,7 +17,7 @@ service. It can receive data from those systems and send data to them:
 - Outbound webhooks notify another system when an estimate is sent or a
   project is marked sold.
 
-Open [Webhooks in the account console](https://estimatesync.com/console/webhooks)
+Open [Webhooks in the account console](/console/webhooks)
 to copy your inbound URLs and secret keys, or to save the URL that receives
 outbound events.
 

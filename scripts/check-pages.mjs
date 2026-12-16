@@ -3,13 +3,22 @@
 import fs from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
-import { lintPage } from "./page-rules.mjs";
+import { EDITOR_GUIDES, lintPage } from "./page-rules.mjs";
 
-const contentRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SKIPPED_DIRECTORIES = new Set([".git", ".vitepress", "node_modules", "public", "scripts"]);
-const SKIPPED_FILES = new Set(["CLAUDE.md"]);
-// landing/ holds the web app's landing page and its preview, not site pages.
-const SKIPPED_ROOT_DIRECTORIES = new Set(["landing"]);
+const contentRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
+const SKIPPED_DIRECTORIES = new Set([
+  ".git",
+  ".vitepress",
+  "node_modules",
+  "public",
+  "scripts",
+  ".agents",
+  ".astro",
+  "dist",
+]);
 
 async function listPages(directory) {
   const entries = await fs.readdir(directory, { withFileTypes: true });
@@ -17,12 +26,12 @@ async function listPages(directory) {
     entries.map(async (entry) => {
       const entryPath = path.join(directory, entry.name);
       if (entry.isDirectory()) {
-        const skipped =
-          SKIPPED_DIRECTORIES.has(entry.name) ||
-          (directory === contentRoot && SKIPPED_ROOT_DIRECTORIES.has(entry.name));
+        const skipped = SKIPPED_DIRECTORIES.has(entry.name);
         return skipped ? [] : listPages(entryPath);
       }
-      return entry.isFile() && entry.name.endsWith(".md") && !SKIPPED_FILES.has(entry.name)
+      return entry.isFile() &&
+        entry.name.endsWith(".md") &&
+        !EDITOR_GUIDES.has(path.relative(contentRoot, entryPath))
         ? [entryPath]
         : [];
     }),
@@ -33,7 +42,10 @@ async function listPages(directory) {
 const pages = await listPages(contentRoot);
 const violations = [];
 for (const page of pages) {
-  const relativePath = path.relative(contentRoot, page).split(path.sep).join("/");
+  const relativePath = path
+    .relative(contentRoot, page)
+    .split(path.sep)
+    .join("/");
   violations.push(...lintPage(await fs.readFile(page, "utf8"), relativePath));
 }
 
@@ -42,7 +54,9 @@ for (const { sourcePath, line, label, message } of violations) {
 }
 
 if (violations.length > 0) {
-  console.error(`\n${violations.length} problem(s) in ${pages.length} page(s).`);
+  console.error(
+    `\n${violations.length} problem(s) in ${pages.length} page(s).`,
+  );
   process.exitCode = 1;
 } else {
   console.log(`Checked ${pages.length} page(s). No problems found.`);

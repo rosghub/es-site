@@ -1,0 +1,197 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("help"))
+    .filter((e) => !e.data.draft)
+    .sort((a, b) => a.id.localeCompare(b.id));
+  const index = entries.map((e) => ({
+    href: "/docs/" + e.id,
+    title: e.data.title,
+    text: e.body,
+  }));
+  return entries.map((entry) => ({
+    params: { id: entry.id },
+    props: { entry, index },
+  }));
+}
+const { entry, index } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+<Base
+  title={entry.data.title + " | EstimateSync Help"}
+  description={entry.data.description}
+>
+  <div class="wrap help block">
+    <aside>
+      <label for="query">Search Help Center</label>
+      <input
+        type="search"
+        id="query"
+        autocomplete="off"
+        placeholder="Try “deposit”"
+      />
+      <div
+        id="results"
+        data-index={JSON.stringify(index)}
+        aria-live="polite"
+      ></div>
+      <details id="browse" open>
+        <summary>Browse help</summary>
+        {["guide", "reference"].map((group) => (
+          <nav aria-label={group}>
+            <strong>{group === "guide" ? "Guides" : "Reference"}</strong>
+            {index
+              .filter((e) => e.href.startsWith("/docs/" + group + "/"))
+              .map((e) => (
+                <a
+                  href={e.href}
+                  aria-current={
+                    e.href === "/docs/" + entry.id ? "page" : undefined
+                  }
+                >
+                  {e.title}
+                </a>
+              ))}
+          </nav>
+        ))}
+      </details>
+    </aside>
+    <article id="help-article" tabindex="-1">
+      {headings.length > 1 && (
+        <details class="contents">
+          <summary>On this page</summary>
+          {headings
+            .filter((h) => h.depth === 2)
+            .map((h) => (
+              <a href={"#" + h.slug}>{h.text}</a>
+            ))}
+        </details>
+      )}
+      <Content />
+    </article>
+  </div>
+  <div id="help-assistant"></div>
+</Base>
+<script>
+  const query = document.querySelector<HTMLInputElement>("#query")!;
+  const results = document.querySelector("#results")!;
+  const entries = JSON.parse(results.getAttribute("data-index")!);
+  const browse = document.querySelector<HTMLDetailsElement>("#browse")!;
+  const small = matchMedia("(max-width:52rem)");
+  function adjust() {
+    browse.open = !small.matches;
+  }
+  adjust();
+  small.addEventListener("change", adjust);
+  query.addEventListener("input", () => {
+    results.replaceChildren();
+    const words = query.value.trim().toLowerCase().split(/\s+/);
+    if (!words[0]) return;
+    for (const { title, href, text } of entries) {
+      if (
+        !words.every((word) =>
+          (title + " " + text).toLowerCase().includes(word),
+        )
+      )
+        continue;
+      const link = document.createElement("a");
+      link.textContent = title;
+      link.href = href;
+      results.append(link);
+    }
+    if (!results.childElementCount)
+      results.textContent = "No matches. Try a shorter search or browse below.";
+  });
+</script>
+<style is:global>
+  .help {
+    display: grid;
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: start;
+  }
+  .help aside,
+  .contents {
+    font-size: 1rem;
+  }
+  .help aside a,
+  .contents a {
+    display: block;
+    padding: 8px 0;
+    color: var(--muted);
+  }
+  .help aside nav a {
+    text-decoration: none;
+  }
+  .help aside nav a:hover,
+  .help aside nav [aria-current] {
+    text-decoration: underline;
+    color: var(--ink);
+  }
+  .help aside strong,
+  .help label {
+    display: block;
+    font-weight: 700;
+  }
+  .help input {
+    font: inherit;
+    color: inherit;
+    background: white;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--muted);
+    border-radius: 6px;
+    margin: 8px 0;
+  }
+  .help nav {
+    margin-top: 24px;
+  }
+  .help summary {
+    padding-block: 12px;
+    font-weight: 600;
+  }
+  .contents {
+    border-block: 1px solid var(--rule);
+    margin-bottom: 32px;
+  }
+  .help article {
+    max-width: 68ch;
+  }
+  .help h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+  .help h2 {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    margin-top: 56px;
+  }
+  .help h3 {
+    margin-top: 36px;
+  }
+  .help li + li {
+    margin-top: 10px;
+  }
+  .help pre {
+    overflow: auto;
+    padding: 16px;
+    font-size: 1rem;
+  }
+  .help code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .help :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+  @media (max-width: 52rem) {
+    .help {
+      display: block;
+      padding-top: 32px;
+    }
+    .help aside {
+      margin-bottom: 32px;
+    }
+  }
+</style>

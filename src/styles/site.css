@@ -1,0 +1,231 @@
+@font-face {
+  font-family: Archivo;
+  src: url("@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Commissioner;
+  src: url("@fontsource-variable/commissioner/files/commissioner-latin-wght-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #1e2d4a;
+  --muted: #4e5f7a;
+  --gold: #f5a623;
+  --teal: #1a9e8f;
+  --paper: #faf8f4;
+  --rule: #1e2d4a38;
+  --space: clamp(56px, 7vw, 104px);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  font:
+    1.125rem/1.56 Commissioner,
+    sans-serif;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+a:hover {
+  text-decoration-thickness: 3px;
+}
+summary,
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 5px white;
+}
+.wrap {
+  width: min(1200px, 100% - 40px);
+  margin-inline: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 32px 24px;
+  align-items: center;
+}
+h1,
+h2,
+h3,
+.brand,
+.display {
+  font-family: Archivo, sans-serif;
+  font-weight: 820;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  font-variation-settings: "wdth" 82;
+}
+h1 {
+  font-size: clamp(2.85rem, 6.1vw, 5.6rem);
+}
+h2 {
+  font-size: clamp(2.15rem, 4vw, 3.75rem);
+}
+h3 {
+  font-size: clamp(1.5rem, 2.1vw, 2rem);
+  font-weight: 750;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 1.65rem;
+  font-variation-settings: "wdth" 91;
+}
+p,
+li {
+  max-width: 65ch;
+}
+p {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+* + p,
+p + *,
+ul + *,
+.actions {
+  margin-top: 20px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 14px 24px;
+  text-decoration: none;
+  min-height: 48px;
+}
+.button:hover {
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.block,
+footer {
+  padding-block: var(--space);
+}
+.white {
+  background: white;
+}
+.dark {
+  background: var(--ink);
+  color: white;
+}
+.dark p {
+  color: var(--paper);
+}
+.ledger {
+  font-variant-numeric: tabular-nums;
+}
+.ledger > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+}
+dd {
+  text-align: right;
+  font-weight: 650;
+}
+svg {
+  max-width: 100%;
+}
+@media (max-width: 52rem) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+@media (max-width: 30rem) {
+  .actions {
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+  .button {
+    padding: 12px 16px;
+  }
+}
+.profit-chart {
+  background: white;
+  margin: 32px 0;
+  padding: 24px;
+}
+.profit-chart div {
+  height: 28px;
+  background: linear-gradient(to right, var(--ink) 80%, var(--gold) 80%);
+  margin-bottom: 16px;
+}
+.profit-chart figcaption {
+  font-weight: 650;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  line-height: 1.45;
+  font-size: 1rem;
+}
+td,
+th {
+  padding: 12px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: var(--ink);
+  color: white;
+}
+@media (max-width: 40rem) {
+  td,
+  th {
+    padding: 8px;
+  }
+  table {
+    table-layout: fixed;
+  }
+}

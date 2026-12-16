@@ -5,3 +5,6 @@ node_modules/
 # The web app's build writes this from each page's frontmatter. It isn't
 # committed, so a page title change can't leave a stale copy behind.
 .public-docs-manifest.json
+
+.astro/
+dist/

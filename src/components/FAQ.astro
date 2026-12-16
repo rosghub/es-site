@@ -1,0 +1,92 @@
+---
+import { estimating, home } from "../config/site.mjs";
+const questions = [
+  [
+    "What does EstimateSync cost?",
+    "EstimateSync is free to use for a limited time.",
+    "Pricing",
+    "/pricing",
+  ],
+  [
+    "Can I use my own rates?",
+    "Yes. Set your labor cost, how much your crew paints in an hour and how far a gallon goes. Adjust those numbers for the job.",
+    "See the calculation",
+    estimating,
+  ],
+  [
+    "What if I don’t use production rates?",
+    "Enter hours and materials or set a flat price. You can price the walls by area and charge a flat amount for a patch in the same room.",
+    "Compare pricing methods",
+    estimating + "#methods",
+  ],
+  [
+    "Which devices can I use?",
+    "Use the app on iPhone or Android. Type in measurements on either. Camera measurement is available on supported Android devices.",
+    "Room setup",
+    "/docs/guide/project-editor",
+  ],
+  [
+    "Can my employees use it?",
+    "Yes. Invite employees to your team and choose roles that give each person the access they need.",
+    "Team roles",
+    "/docs/reference/roles-and-permissions",
+  ],
+  [
+    "Can I keep my CRM?",
+    "Yes. You can work alongside it or use webhooks to connect compatible tools, for example to bring in a new contact.",
+    "Integration guide",
+    "/docs/guide/integrations",
+  ],
+  [
+    "Does the customer need the app?",
+    "No. They open the proposal link in a browser, where they can review the scope, download a PDF and confirm the proposal.",
+    "Proposals and work orders",
+    home + "/projects",
+  ],
+];
+---
+
+<section class="block wrap grid" id="homepage-faq-title">
+  <h2>Before your first bid</h2>
+  <div>
+    {questions.map(([title, answer, label, href]) => (
+      <details>
+        <summary>{title}</summary>
+        <p>
+          {answer} <a href={href}>{label}</a>
+        </p>
+      </details>
+    ))}
+  </div>
+</section>
+<style>
+  section {
+    align-items: start;
+  }
+  h2 {
+    grid-column: span 4;
+  }
+  div {
+    grid-column: 6/-1;
+  }
+  details {
+    border-top: 1px solid var(--rule);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 22px;
+    font-size: 1.225rem;
+    font-weight: 650;
+  }
+  summary::after {
+    content: "+";
+  }
+  [open] summary::after {
+    content: "−";
+  }
+  p {
+    margin: 0 0 24px;
+  }
+</style>

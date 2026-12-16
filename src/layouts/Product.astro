@@ -1,0 +1,70 @@
+---
+import Base from "./Base.astro";
+const { title, description, intro, headline, action, href } = Astro.props;
+---
+
+<Base title={title + " | EstimateSync"} description={description}>
+  <div class="product">
+    <section class="wrap block grid">
+      <div>
+        <h1>{headline}</h1>
+        <p>{intro}</p>
+        <div class="actions">
+          <a class="button" href="#download">
+            Get the App
+          </a>
+          <a href={href}>{action}</a>
+        </div>
+      </div>
+      <div class="artifact">
+        <slot name="job" />
+      </div>
+    </section>
+    <section class="white block">
+      <div class="wrap">
+        <slot />
+      </div>
+    </section>
+    <section class="wrap block next">
+      <slot name="next" />
+    </section>
+  </div>
+</Base>
+<style is:global>
+  .product h1 {
+    font-size: clamp(2.7rem, 5vw, 4.8rem);
+  }
+  .product .grid > div:first-child {
+    grid-column: span 6;
+  }
+  .artifact {
+    grid-column: 8/-1;
+    background: white;
+    padding: clamp(20px, 3vw, 44px);
+    border-top: 6px solid var(--gold);
+    box-shadow: 0 8px 0 var(--rule);
+  }
+  .artifact svg {
+    max-width: 100px;
+    margin-bottom: 16px;
+  }
+  .artifact h2 {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+  .artifact strong {
+    display: block;
+  }
+  .artifact .ledger {
+    margin-top: 24px;
+  }
+  .artifact .ledger > div:last-child {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+  .product .next {
+    max-width: 900px;
+  }
+  .product .next .capture {
+    margin-top: 32px;
+  }
+</style>

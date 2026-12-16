@@ -1,0 +1,351 @@
+---
+import Base from "../../layouts/Base.astro";
+import FAQ from "../../components/FAQ.astro";
+import Capture from "../../components/Capture.astro";
+import Profit from "../../components/Profit.astro";
+import Sketch from "../../components/Sketch.astro";
+import { job as j, rooms, money } from "../../config/job.mjs";
+import { captures } from "../../config/captures.mjs";
+import { home, estimating, sample } from "../../config/site.mjs";
+const steps = [
+  [
+    "room",
+    "Price the room",
+    "Count the prep along with the paint.",
+    estimating,
+  ],
+  [
+    "proposal",
+    "Send the proposal",
+    "Show Alex exactly what the price covers.",
+    home + "/projects",
+  ],
+  [
+    "crew",
+    "Brief the crew",
+    "Put the patch on the work order.",
+    home + "/projects",
+  ],
+  [
+    "check",
+    "Record the check",
+    "See what’s left after the deposit.",
+    home + "/payments",
+  ],
+];
+---
+
+<Base
+  title="Paint Estimate App for Painting Contractors | EstimateSync"
+  description="EstimateSync is a paint estimate app for painting contractors. Price jobs room by room, send branded proposals and track payments on iPhone and Android."
+>
+  <section class="wrap grid hero" id="hero">
+    <div>
+      <h1>Price the job while you’re in the room.</h1>
+      <p>
+        A paint estimate app for contractors. Enter room measurements on
+        your phone, price the prep at your rates and send a proposal on site.
+      </p>
+      <div class="actions">
+        <a class="button" href="#download">
+          Get the App
+        </a>
+        <a href={sample}>View sample estimate</a>
+      </div>
+    </div>
+    <div>
+      <img
+        src="/maple-room.svg"
+        width="660"
+        height="540"
+        alt="Living room, 23 by 10 feet with a 9-foot ceiling. Two nail holes need filling beside the door."
+      />
+    </div>
+  </section>
+  <section class="wrap grid hero-capture">
+    <div>
+      <h2>Did you count the nail holes?</h2>
+      <p>
+        The two holes beside the door take an hour to fill and sand.
+        Add that hour under Repairs so you get paid for the prep as well
+        as the painting.
+      </p>
+      <p><a href={estimating}>See how to price the room</a></p>
+    </div>
+    <Capture
+      takeaway="One hour of labor plus $3 in materials adds $43 to the bid."
+      image={captures.livingRoomRepair}
+    />
+  </section>
+  <section class="white origin" id="founder-title">
+    <div class="wrap grid">
+      <Sketch kind="book" />
+      <div>
+        <h2>It started in Ryan’s notebook.</h2>
+        <p>
+          Our co-founder Ryan wrote down rooms and window counts as he walked.
+          But a repair scribbled in the margin was easy to leave out of the
+          price. He built a spreadsheet to stop underbidding, then teamed up
+          with a local developer to take it into the field.
+        </p>
+        <p>
+          <a href="/our-story">Meet the people behind EstimateSync</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block" id="app-features">
+    <h2 id="app-features-title">
+      <span id="features-title">
+        From the first measurement to the last check.
+      </span>
+    </h2>
+    <div class="steps" id="features">
+      {steps.map(([kind, label, copy, href]) => (
+        <a href={href}>
+          <Sketch kind={kind} />
+          <h3>{label}</h3>
+          <p>{copy}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="block math" id="estimating-app">
+    <div class="wrap grid">
+      <div>
+        <h2 id="estimating-app-title">What goes into a $3,000 repaint?</h2>
+        <p>
+          Start with the living room on Maple Street. The walls look ready for
+          paint until Alex takes down the pictures.
+        </p>
+        <h3 id="your-numbers-title">Measure the surfaces</h3>
+        <p>
+          At 23 × 10 ft, the room has 66 ft of baseboard before deductions.
+          Multiply by the 9 ft height for {j.living.walls} ft² of walls. The
+          ceiling adds {j.living.ceiling} ft².
+        </p>
+        <h3>Count coats and cans</h3>
+        <p>
+          Two coats at 350 ft² per gallon take {j.living.wallPaint} gallons for
+          the walls and {j.living.ceilingPaint} for the ceiling. Round each
+          paint up separately.
+        </p>
+        <h3 id="keep-more-title">Pay yourself for the prep</h3>
+        <p>
+          Add setup and filling the holes to your painting time. Here that
+          brings the living room to {rooms[0].hours} hours. Across four rooms, a{" "}
+          {j.markup}% markup leaves {money(j.profit)} in gross profit.
+        </p>
+        <p>
+          <a href={estimating}>See how to use your own rates</a>
+        </p>
+      </div>
+      <Profit />
+    </div>
+  </section>
+  <section class="wrap block" id="sample">
+    <h2 id="how-it-works-title">Where do the nail holes show up?</h2>
+    <p>Three views of the same job on Maple Street.</p>
+    <div class="views">
+      <div>
+        <h3>Your estimate</h3>
+        <p>
+          Living room labor includes filling and sanding. At {money(j.rate)} an
+          hour, that room costs {money(rooms[0].hours * j.rate)} in labor plus{" "}
+          {money(rooms[0].materials)} for materials.
+        </p>
+      </div>
+      <div>
+        <h3>Alex’s proposal</h3>
+        <p>
+          Fill nail holes and paint living room walls, ceiling and baseboards.{" "}
+          {j.excluded} excluded. Total for all four rooms, {money(j.price)}.
+        </p>
+      </div>
+      <div>
+        <h3>Crew work order</h3>
+        <p>
+          Fill and sand the holes beside the door before coating. Bring four
+          gallons of wall paint and two of ceiling paint. Skip the dining room
+          ceiling.
+        </p>
+      </div>
+    </div>
+    <a href={sample}>View the full sample estimate</a>
+  </section>
+  <section class="white block">
+    <div class="wrap grid payment">
+      <div>
+        <h2>Alex hands you a check.</h2>
+        <p>
+          Record the {money(j.deposit)} deposit against the invoice. When it’s
+          time to collect, you can see exactly what Alex still owes.
+        </p>
+        <p>
+          <a href={home + "/payments"}>Explore invoices and payments</a>
+        </p>
+      </div>
+      <dl class="ledger">
+        <div>
+          <dt>Invoice</dt>
+          <dd>{money(j.price)}</dd>
+        </div>
+        <div>
+          <dt>Check received</dt>
+          <dd>−{money(j.deposit)}</dd>
+        </div>
+        <div>
+          <dt>Balance</dt>
+          <dd>{money(j.balance)}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <FAQ />
+</Base>
+<style>
+  .hero {
+    padding-block: clamp(40px, 5vw, 80px);
+    gap: 32px 0;
+  }
+  .hero > div:first-child {
+    grid-column: span 5;
+  }
+  .hero > div + div {
+    grid-column: 6/-1;
+  }
+  .hero img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .hero-capture {
+    border-top: 1px solid var(--rule);
+    padding-block: clamp(40px, 5vw, 80px);
+  }
+  .hero-capture > div {
+    grid-column: 2/7;
+  }
+  .hero-capture :global(.capture) {
+    grid-column: 7/12;
+  }
+  .hero p {
+    font-size: clamp(1.125rem, 1.5vw, 1.32rem);
+    max-width: 40ch;
+  }
+  .actions {
+    margin-top: 32px;
+  }
+  .origin {
+    padding-block: 56px;
+  }
+  .origin :global(svg) {
+    grid-column: 2/5;
+    max-width: 220px;
+  }
+  .origin .grid div {
+    grid-column: 5/12;
+  }
+  .origin h2 {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+  .steps,
+  .views {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .steps a {
+    text-decoration: none;
+  }
+  .steps h3 {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1.5px;
+  }
+  .steps a:hover h3 {
+    text-decoration-thickness: 3px;
+  }
+  .steps :global(svg) {
+    width: 112px;
+    margin-bottom: 20px;
+  }
+  .math {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .math .grid > div:first-child,
+  .payment > div {
+    grid-column: span 6;
+  }
+  .math :global(.sheet),
+  .payment dl {
+    grid-column: 8/-1;
+  }
+  .math h3 {
+    margin-top: 32px;
+  }
+  h3 + p {
+    margin-top: 12px;
+  }
+  .views {
+    grid-template-columns: repeat(3, 1fr);
+    margin-block: 40px;
+  }
+  .views div {
+    border-top: 4px solid var(--gold);
+    padding-top: 24px;
+  }
+  .payment .ledger > div:last-child {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  @media (width > 52rem) and (height <= 52rem) {
+    .hero {
+      padding-block: 4svh;
+    }
+    .hero img {
+      max-height: 76svh;
+      object-fit: contain;
+    }
+  }
+  @media (max-width: 65rem) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 52rem) {
+    .hero {
+      max-width: 640px;
+    }
+    .hero h1 {
+      font-size: clamp(2.7rem, 9vw, 4.8rem);
+    }
+    .origin :global(svg) {
+      width: 120px;
+    }
+    .views {
+      grid-template-columns: 1fr;
+    }
+    .actions {
+      margin-top: 24px;
+    }
+  }
+  @media (max-width: 36rem) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps a {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 4px 16px;
+    }
+    .steps :global(svg) {
+      grid-row: span 2;
+      margin: 0;
+    }
+    .steps p {
+      margin: 6px 0 0;
+    }
+  }
+</style>

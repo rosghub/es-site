@@ -3,6 +3,16 @@
 // so a page that passes here also passes the monorepo build.
 import * as yaml from "js-yaml";
 
+// Only repository-level guides are exempt. Help pages with the same names
+// still need frontmatter and route checks.
+export const EDITOR_GUIDES = new Set([
+  "AGENTS.md",
+  "CLAUDE.md",
+  "CONTENT.md",
+  "DESIGN.md",
+  "README.md",
+]);
+
 export const REQUIRED_FRONTMATTER_FIELDS = ["title", "intended URL"];
 
 // Routes the EstimateSync web app serves. In production a built page wins over
@@ -10,7 +20,7 @@ export const REQUIRED_FRONTMATTER_FIELDS = ["title", "intended URL"];
 // "prefix" entry also covers every route below it.
 export const RESERVED_ROUTES = [
   { path: "/", match: "exact", owner: "the web app's entry page" },
-  { path: "/paint-estimate-app", match: "exact", owner: "the landing page" },
+  { path: "/index", match: "exact", owner: "the application entry" },
   { path: "/landing", match: "prefix", owner: "the landing page redirect" },
   { path: "/work", match: "prefix", owner: "work orders" },
   { path: "/invoice", match: "prefix", owner: "invoices" },
@@ -26,7 +36,7 @@ export const RESERVED_ROUTES = [
 ];
 
 function normalizeRoute(route) {
-  return (route.replace(/\/+$/, "") || "/").toLowerCase();
+  return decodeURIComponent(route).toLowerCase().replace(/\/+/g,"/").replace(/\/+$/,"").replace(/\.html$/,"").replace(/\/index$/,"") || "/";
 }
 
 // Returns the reserved route that covers `route`, or undefined. Matching

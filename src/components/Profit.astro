@@ -1,0 +1,93 @@
+---
+import { job as j, rooms, money } from "../config/job.mjs";
+const { full = false } = Astro.props;
+---
+
+<div class="sheet">
+  <h3>{j.name}</h3>
+  <p>
+    Sample estimate for {j.customer} by {j.contractor}
+  </p>
+  {full && (
+    <dl class="ledger">
+      {rooms.map((room) => (
+        <div>
+          <dt>
+            <strong>{room.name}</strong>
+            <br />
+            {room.scope}
+          </dt>
+          <dd>
+            {room.hours} h<br />
+            {money(room.materials)} materials
+          </dd>
+        </div>
+      ))}
+    </dl>
+  )}
+  <dl class="ledger">
+    <div>
+      <dt>
+        Labor at {money(j.rate)}/hr × {j.hours} h
+      </dt>
+      <dd>{money(j.labor)}</dd>
+    </div>
+    <div>
+      <dt>Materials</dt>
+      <dd>{money(j.materials)}</dd>
+    </div>
+    <div>
+      <dt>Job cost</dt>
+      <dd>{money(j.cost)}</dd>
+    </div>
+    <div>
+      <dt>Profit at {j.markup}% markup</dt>
+      <dd>{money(j.profit)}</dd>
+    </div>
+    <div class="total">
+      <dt>Price</dt>
+      <dd>{money(j.price)}</dd>
+    </div>
+  </dl>
+  <div class="bar" aria-hidden="true">
+    <span style={"width:" + j.margin + "%"}></span>
+  </div>
+  <strong>{j.margin}% gross margin</strong>
+  <p>{j.excluded} excluded. No added taxes or fees in this example.</p>
+</div>
+<style>
+  .sheet {
+    background: white;
+    color: var(--ink);
+    padding: clamp(20px, 3vw, 44px);
+    box-shadow: 0 8px 0 #1e2d4a15;
+    border: 1px solid var(--rule);
+  }
+  p {
+    font-size: 1rem;
+    margin-top: 12px;
+  }
+  .ledger + .ledger {
+    margin-top: 24px;
+  }
+  dt {
+    flex: 1.7;
+  }
+  dd {
+    flex: 1;
+  }
+  .total {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+  .bar {
+    display: flex;
+    justify-content: end;
+    background: var(--ink);
+    height: 16px;
+    margin: 12px 0;
+  }
+  .bar span {
+    background: var(--gold);
+  }
+</style>

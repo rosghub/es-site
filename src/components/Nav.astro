@@ -1,0 +1,216 @@
+---
+import { cleanPath } from "../config/site.mjs";
+import { groups, direct } from "../config/site.mjs";
+import Brand from "./Brand.astro";
+const current = (href) =>
+  cleanPath(Astro.url.pathname) === href ? "page" : undefined;
+---
+
+<a class="skip" href="#main">
+  Skip to content
+</a>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <Brand />
+    <a class="console" aria-label="Open Console" href="/console">
+      <span>Open </span>Console
+    </a>
+    <button hidden aria-expanded="false" aria-controls="links">
+      Menu
+    </button>
+    <div id="links">
+      {Object.entries(groups).map(([name, items]) => (
+        <details name="navigation">
+          <summary>{name}</summary>
+          <div>
+            {items.map(([label, href]) => (
+              <a href={href} aria-current={current(href)}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </details>
+      ))}
+      {direct.map(([label, href]) => (
+        <a href={href} aria-current={current(href)}>
+          {label}
+        </a>
+      ))}
+      <a class="button" href="#download">
+        Get the App
+      </a>
+    </div>
+  </nav>
+</header>
+<script>
+  const nav = document.querySelector("header nav")!;
+  const toggle = nav.querySelector("button")!;
+  const links = nav.querySelector<HTMLElement>("#links")!;
+  const consoleLink = nav.querySelector(".console")!;
+  const small = matchMedia("(max-width: 64rem)");
+  function setMenu(open: boolean) {
+    if (small.matches && consoleLink.nextElementSibling !== toggle)
+      toggle.before(consoleLink);
+    else if (!small.matches && consoleLink.nextElementSibling)
+      nav.append(consoleLink);
+    toggle.hidden = !small.matches;
+    toggle.setAttribute("aria-expanded", String(open));
+    links.hidden = small.matches && !open;
+    nav.querySelectorAll("details").forEach((item) => (item.open = false));
+  }
+  setMenu(false);
+  small.addEventListener("change", () => setMenu(false));
+  toggle.onclick = () => setMenu(links.hidden);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const group = nav.querySelector<HTMLDetailsElement>("details[open]");
+    if (group) {
+      group.open = false;
+      group.querySelector("summary")!.focus();
+    } else if (small.matches && !links.hidden) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    if (!nav.contains(target) || target.closest("a")) setMenu(false);
+  });
+  nav.querySelectorAll("details").forEach((group) =>
+    group.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !group.contains(event.relatedTarget as Node))
+        group.open = false;
+    }),
+  );
+  nav.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !nav.contains(event.relatedTarget as Node))
+      setMenu(false);
+  });
+</script>
+<style>
+  header {
+    position: relative;
+    z-index: 2;
+    border-bottom: 1px solid var(--rule);
+  }
+  nav,
+  #links {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 36px);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  nav {
+    padding-block: 20px;
+    flex-wrap: wrap;
+  }
+  #links {
+    flex: 1;
+  }
+  .console {
+    order: 1;
+  }
+  a,
+  summary,
+  button {
+    display: block;
+    text-decoration: none;
+    padding-block: 10px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border: 2px solid;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-3px) rotate(45deg);
+    margin-left: 10px;
+  }
+  [open] summary::after {
+    transform: rotate(225deg);
+  }
+  details {
+    position: relative;
+  }
+  details div {
+    position: absolute;
+    top: 100%;
+    left: -20px;
+    width: 21rem;
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 12px 24px;
+    box-shadow: 0 12px 30px #1e2d4a14;
+  }
+  a:hover,
+  summary:hover,
+  [aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+  .button {
+    margin-left: auto;
+  }
+  button {
+    border: 1px solid;
+    border-radius: 6px;
+    padding: 9px 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+  .skip {
+    position: absolute;
+    top: -10rem;
+    z-index: 4;
+    background: white;
+    padding: 16px;
+  }
+  .skip:focus {
+    top: 0;
+  }
+  @media (max-width: 64rem) {
+    nav {
+      gap: 8px 16px;
+      padding-block: 12px;
+    }
+    .console {
+      order: 0;
+      margin-left: auto;
+    }
+    #links {
+      flex-basis: 100%;
+      display: block;
+      padding: 8px 0 16px;
+    }
+    details div {
+      position: static;
+      width: auto;
+      box-shadow: none;
+    }
+    .button {
+      margin-top: 12px;
+    }
+  }
+  @media (max-width: 30rem) {
+    .console span {
+      display: none;
+    }
+    .console {
+      padding-inline: 4px;
+    }
+    nav {
+      font-size: 0.875rem;
+      gap: 6px;
+    }
+    button {
+      padding: 10px 6px;
+    }
+  }
+</style>

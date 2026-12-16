@@ -1,0 +1,67 @@
+---
+import Product from "../../layouts/Product.astro";
+import Step from "../../components/Step.astro";
+import Sketch from "../../components/Sketch.astro";
+import Capture from "../../components/Capture.astro";
+import { job } from "../../config/job.mjs";
+---
+
+<Product
+  title="Estimating App for Painting Teams"
+  headline="Hand off the job without retelling the walkthrough."
+  description="Share painting estimates and customer details with your team. Choose who can access projects and send the approved work order to your crew."
+  intro="You measured Maple Street. A teammate is taking the next call. Give them the project, the customer’s details and the latest scope in one shared workspace."
+  action="See team roles"
+  href="/docs/reference/roles-and-permissions"
+>
+  <div slot="job">
+    <Sketch kind="crew" />
+    <h2>{job.name}</h2>
+    <p>{job.contractor} · Sample handoff</p>
+    <p>
+      <strong>Customer</strong>
+      {job.customer}
+    </p>
+    <p>
+      <strong>Approved scope</strong>Revision 2 · Skip the dining room ceiling.
+    </p>
+    <p>
+      <strong>First job on site</strong>Fill the living room nail holes.
+    </p>
+  </div>
+  <Step kind="book" title="Start from Alex’s contact">
+    Save Alex as an app contact in the active organization. A teammate with
+    access can find the same record.{" "}
+    <a href="/paint-estimate-app/contacts-appointments">
+      Start the project from the appointment
+    </a>{" "}
+    so the address goes with it.
+  </Step>
+  <Step kind="proposal" title="Choose who gets access">
+    Owners control the organization and can transfer ownership. Admins can
+    invite teammates and manage eligible members. Members use the shared work
+    available to them. Check the{" "}
+    <a href="/docs/guide/account-team-access">team access guide</a> before
+    changing roles.
+  </Step>
+  <Step kind="crew" title="Send the crew the approved scope">
+    Check the internal work-order recipients in Account Settings. Once the
+    project is sold, the crew can follow the room notes and quantities. The
+    homeowner’s invoice goes separately.
+  </Step>
+  <div slot="next">
+    <h2>See what goes to the job site.</h2>
+    <p>
+      <a href="/sample-estimate#work-order">Open the sample work order</a>
+    </p>
+    <Capture
+      format="inset"
+      takeaway="Verify the project before handing it off."
+    >
+      Portrait phone on the sold Maple Street project in the Alder Painting
+      team. Crop the invoice header around Alder Painting, Alex Rivera and the
+      project name so the estimator can check the right job. Omit email
+      addresses, IDs and invitation tokens.
+    </Capture>
+  </div>
+</Product>

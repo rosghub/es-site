@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 540" fill="none" stroke="#1e2d4a" stroke-linejoin="round" stroke-linecap="round">
+<title>Living room on Maple Street</title>
+<defs>
+  <pattern id="wood" width="108" height="34" patternUnits="userSpaceOnUse">
+    <path d="M0 0H108M0 17H108M15 0v17m63 0v17" stroke="#1e2d4a" opacity=".35"/>
+    <path d="M35 6h40m-66 4h27m-8 14h35m22 5h15" stroke="#fff" opacity=".6"/>
+  </pattern>
+  <g id="pane" stroke-width="2">
+    <rect width="72" height="122" fill="white"/>
+    <path d="M7 7H65V115H7Z" fill="#1a9e8f" fill-opacity=".13"/>
+    <path d="M7 89Q20 48 32 85Q50 27 65 63V115H7Z" fill="#1a9e8f" fill-opacity=".45" stroke="none"/>
+    <path d="M7 100Q30 75 40 99Q54 83 65 94V115H7Z" fill="#1a9e8f" stroke="none"/>
+    <path d="M35 8v107M7 61h58" stroke="white" stroke-width="5"/>
+    <path d="M-4 122H77v7H-4Z" fill="white"/>
+  </g>
+  <g id="tin" stroke-width="2">
+    <path d="M-20 0v37a20 7 0 0 0 40 0V0Z" fill="white"/>
+    <path d="M-20 10a20 7 0 0 0 40 0v19a20 7 0 0 1-40 0Z" fill="#1a9e8f"/>
+    <ellipse rx="20" ry="7" fill="#faf8f4"/>
+    <ellipse rx="16" ry="4" fill="#1e2d4a"/>
+    <path d="M-19 8Q-9 53 19 8"/>
+  </g>
+</defs>
+<path d="M30 368L263 271L634 390L376 508Z" fill="#1e2d4a" stroke="none" opacity=".10"/>
+<path d="M42 354L380 476L598 380V391L380 488L42 366Z" fill="#1e2d4a" stroke-width="3"/>
+<g transform="matrix(1 .361 -.99 .436 260 258)">
+  <rect width="338" height="220" fill="#f5a623" fill-opacity=".35" stroke-width="3"/>
+  <rect width="338" height="220" fill="url(#wood)"/>
+  <path d="M22 23L271 67v142L22 165Z" fill="white" opacity=".6" stroke="none"/>
+</g>
+<g transform="translate(42 130) skewY(-23.77)" stroke-width="3">
+  <rect width="218" height="224" fill="#fff"/>
+  <rect width="218" height="224" fill="#1a9e8f" fill-opacity=".28"/>
+  <path d="M0 8H218M0 211H218V224H0Z" fill="white" stroke-width="2"/>
+  <use href="#pane" x="30" y="38"/><use href="#pane" x="110" y="38"/>
+</g>
+<g transform="translate(260 34) skewY(19.85)" stroke-width="3">
+  <rect width="338" height="224" fill="#fff"/>
+  <rect width="338" height="224" fill="#1a9e8f" fill-opacity=".115"/>
+  <path d="M0 8H338M0 211H338V224H0Z" fill="white" stroke-width="2"/>
+  <path d="M4 12H134v164h-8v10h-13v-8h-8v7H82v-9H67v5H4Z" fill="#1a9e8f" opacity=".63" stroke="none"/>
+  <path d="M22 18v146m70-80v89m37-150v124" stroke="white" opacity=".18" stroke-width="6"/>
+  <path d="M242 56h70v154h-70Z" fill="#fff"/>
+  <path d="M250 64h54v146h-54Z" fill="#faf8f4" stroke-width="2"/>
+  <path d="M257 72h40v57h-40zM257 139h40v62h-40z" stroke-width="1.4"/>
+  <circle cx="259" cy="134" r="4" fill="#f5a623" stroke-width="2"/>
+  <path d="M189 177h12v20h-12z" fill="white" stroke-width="1.5"/>
+  <path d="M193 182v2m4-2v2m-4 5v2m4-2v2" stroke-width="1.4"/>
+</g>
+<g stroke-width="2.6">
+  <path d="M42 130L260 34L598 156" stroke-width="6"/>
+  <path d="M42 130V355M598 156V382" stroke-width="5"/>
+  <path d="M424 170l10-4 9 6-2 11-10 3-8-6Z" fill="white" stroke="none"/>
+  <circle cx="428" cy="174" r="2"/><circle cx="438" cy="178" r="2"/>
+  <circle cx="433" cy="176" r="23" stroke="#f5a623" stroke-width="5"/>
+  <path d="M441 154L467 74H637"/>
+  <path d="M94 345l86-32 110 33 97-8 96 50-100 48-117-31-37 4Z" fill="#fff"/>
+  <path d="M208 325l-44 18 80 29m84 23 59 18 40-19" stroke-width="1.4"/>
+  <ellipse cx="301" cy="333" rx="97" ry="16" fill="#1e2d4a" opacity=".13" stroke="none"/>
+  <path d="M244 182l58 21 50 139 11-4-48-143-65-21Z" fill="#f5a623"/>
+  <path d="M247 180l39 140 11-4-38-137Z" fill="#f5a623"/>
+  <path d="M290 262l49 15m-42 14 52 16" stroke-width="5"/>
+  <path d="M246 179l-49 146 11 4 50-146Z" fill="#f5a623"/>
+  <path d="M300 198l-48 148 11 5 50-151Z" fill="#f5a623"/>
+  <path d="M239 208l55 20m-64 8 55 20m-65 8 55 20m-64 9 55 20" stroke-width="8"/>
+  <path d="M236 175l11-6 74 25-14 8-71-24Z" fill="#f5a623"/>
+  <path d="M310 189l18-105 26 5 4-15"/>
+  <path d="M329 58l63 22-4 15-64-22Z" fill="#1a9e8f"/>
+  <path d="M313 174l5-30" stroke-width="8"/>
+  <use href="#tin" x="370" y="344"/>
+  <use href="#tin" x="419" y="359"/>
+  <path d="M409 358l-10-32 8-3 10 35" fill="#f5a623"/>
+  <path d="M390 311l19-5 5 17-19 6Z" fill="white"/>
+</g>
+<g stroke-width="1.6">
+  <path d="M40 395l338 122m-337-130v16m337 106v16M405 513l199-89m-199 81v16m199-105v16M17 132v219m-8-219h16M9 351h16"/>
+</g>
+<g font-family="sans-serif" font-size="24" font-weight="bold" fill="#1e2d4a" stroke="none" text-anchor="middle">
+  <text x="552" y="65">Fix nail holes</text>
+  <g transform="translate(205 455) rotate(19.85)"><rect x="-37" y="-17" width="74" height="34" fill="#faf8f4"/><text y="8">23 ft</text></g>
+  <g transform="translate(502 470) rotate(-24)"><rect x="-37" y="-17" width="74" height="34" fill="#faf8f4"/><text y="8">10 ft</text></g>
+  <g transform="translate(17 240) rotate(-90)"><rect x="-30" y="-16" width="60" height="32" fill="#faf8f4"/><text y="8">9 ft</text></g>
+</g>
+</svg>

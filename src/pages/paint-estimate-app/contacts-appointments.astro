@@ -1,0 +1,44 @@
+---
+import Product from "../../layouts/Product.astro";
+import Step from "../../components/Step.astro";
+import Sketch from "../../components/Sketch.astro";
+---
+
+<Product
+  title="Contacts & Appointments for Painters"
+  headline="Turn the first call into a walkthrough."
+  description="Schedule a painting estimate, check your calendar and start the project from the appointment with the customer’s details already filled in."
+  intro="When Alex calls back, find the address, appointment and project together instead of piecing them together from texts."
+  action="Read the scheduling guide"
+  href="/docs/guide/contacts-appointments"
+>
+  <div slot="job">
+    <Sketch kind="book" />
+    <h2>Alex Rivera</h2>
+    <p>Maple Street · Sample appointment</p>
+    <p>
+      <strong>Estimate visit</strong>Check the holes behind the living room
+      pictures. Ask which ceilings to include.
+    </p>
+  </div>
+  <Step kind="book" title="Save the customer once">
+    Add an app contact or import a device contact with permission. The record
+    stays with the active organization.
+  </Step>
+  <Step kind="room" title="Find a time that works">
+    Schedule an estimate, consultation or production visit. Link a writable
+    calendar to see busy periods and keep rescheduled appointments in step.
+  </Step>
+  <Step kind="proposal" title="Start the estimate">
+    Choose Start Project from the appointment. The visit is marked complete and
+    the project opens with the contact details already filled in.
+  </Step>
+  <div slot="next">
+    <h2>At the front door?</h2>
+    <p>
+      <a href="/paint-estimate-app/estimating">
+        Start measuring the first room
+      </a>
+    </p>
+  </div>
+</Product>

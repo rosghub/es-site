@@ -1,0 +1,194 @@
+---
+import Stores from "../components/Stores.astro";
+import { cleanPath } from "../config/site.mjs";
+import "../styles/site.css";
+import Nav from "../components/Nav.astro";
+import Brand from "../components/Brand.astro";
+import {
+  brand,
+  home,
+  groups,
+  support,
+  direct,
+  origin,
+  share,
+} from "../config/site.mjs";
+const {
+  title,
+  description,
+  headline,
+  shareTitle = title,
+  image = share,
+  author,
+  date,
+  updated,
+} = Astro.props;
+const canonical = new URL(
+  cleanPath(Astro.url.pathname).replace(/\/$/, ""),
+  origin,
+).href;
+const url = new URL(image.path, origin).href;
+const homepage = origin + home;
+const publisher = {
+  "@type": "Organization",
+  "@id": homepage + "#organization",
+  name: brand,
+  url: homepage,
+};
+const schema = {
+  "@context": "https://schema.org",
+  "@type": author ? "Article" : "WebPage",
+  name: title,
+  description,
+  url: canonical,
+  image: url,
+  isPartOf: {
+    "@type": "WebSite",
+    "@id": homepage + "#website",
+    name: brand,
+    url: homepage,
+    publisher,
+  },
+  mainEntity: canonical === homepage
+    ? {
+        "@type": "SoftwareApplication",
+        "@id": homepage + "#app",
+        name: brand,
+        url: homepage,
+        description,
+        publisher: { "@id": publisher["@id"] },
+        applicationCategory: "BusinessApplication",
+        operatingSystem: ["iOS", "Android"],
+        offers: {
+          "@type": "Offer",
+          url: origin + "/pricing",
+          price: 0,
+          priceCurrency: "USD",
+          description: "EstimateSync is free to use for a limited time.",
+        },
+      }
+    : undefined,
+  ...(author
+    ? {
+        headline,
+        author: { "@type": "Person", name: author },
+        datePublished: date,
+        dateModified: updated,
+        publisher: { "@id": publisher["@id"] },
+      }
+    : {}),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {__SITE_MODE__ !== "production" && (
+      <meta name="robots" content="noindex, nofollow" />
+    )}
+    <meta property="og:site_name" content={brand} />
+    <meta property="og:type" content={author ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {Object.entries({
+      title: shareTitle,
+      description,
+      image: url,
+      "image:alt": image.alt,
+    }).map(([name, value]) => (
+      <>
+        <meta property={"og:" + name} content={value} />
+        <meta name={"twitter:" + name} content={value} />
+      </>
+    ))}
+    {author && (
+      <>
+        <meta name="author" content={author} />
+        <meta property="article:author" content={author} />
+        <meta property="article:published_time" content={date} />
+      </>
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(schema).replaceAll("<", "\\u003c")}
+    />
+  </head>
+  <body>
+    <Nav />
+    <main id="main" tabindex="-1">
+      <slot />
+      {!Astro.props.customDownload && (
+        <section id="download" class="dark block" tabindex="-1">
+          <div class="wrap">
+            <div>
+              <h2>Take the next job room by room.</h2>
+              <p>EstimateSync is free to use for a limited time.</p>
+            </div>
+            <Stores />
+          </div>
+        </section>
+      )}
+    </main>
+    <footer class="white">
+      <div class="wrap">
+        <Brand />
+        {Object.entries({ ...groups, Company: [...direct, ...support] }).map(
+          ([name, items]) => (
+            <nav aria-label={name}>
+              <strong>{name}</strong>
+              {items.map(([label, href]) => (
+                <a
+                  href={href}
+                  aria-current={
+                    cleanPath(Astro.url.pathname) === href ? "page" : undefined
+                  }
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          ),
+        )}
+      </div>
+    </footer>
+  </body>
+</html>
+<style>
+  #download .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  #download h2 {
+    max-width: 36rem;
+  }
+  footer .wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    align-items: start;
+    gap: 32px;
+  }
+  footer nav {
+    display: grid;
+    font-size: 1rem;
+  }
+  footer nav a {
+    padding-block: 9px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  footer nav a:hover,
+  footer [aria-current] {
+    text-decoration: underline;
+  }
+  strong {
+    margin-bottom: 12px;
+  }
+</style>

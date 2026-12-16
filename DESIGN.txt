@@ -1,0 +1,290 @@
+Pilot direction • first pass
+
+Ink #1e2d4a, copy #4e5f7a, action #f5a623, diagram #1a9e8f,
+paper #faf8f4 and white #ffffff. Use tints as layers of paint.
+Archivo's narrow heavy cut fits a job sign. Commissioner keeps longer
+reading open at 18px. Space in eights on twelve columns up to 1200px,
+with 20px phone edges. Use a roller mark and line drawings. Price right.
+
+Shared frame and gallery
+[logo | all links | stores] vs [mark | groups | console | action]
+Use groups to keep account access obvious. On phones leave console outside
+the menu. Compare [phone silhouette] with [caption / capture notes]. The
+silhouette wastes room and suggests a working screen. Use an expandable
+text figure with portrait and document formats and a compact inset.
+
+Home
+     [centered pitch]       vs [site bid | cutaway + repair]
+     [four feature tiles]      [notebook and origin          ]
+A contractor should spot the nail holes before reading a feature list.
+Put the repair on a wall, then follow its hours, scope and crew instruction.
+On phones move the drawing directly under the paired actions. Alternate
+drawing, prose and ledger so cost and payment feel like different decisions.
+
+Estimating
+[repeat home | phone] vs [missing height | measured elevation]
+Use the elevation. Separate the two capture states from the calculation,
+then show pricing choices alongside a four-room cost sheet.
+
+Article
+[story | sticky tools] vs [byline / story / diagram / live calculation]
+Keep the example in reading order. A sticky calculator would compete with
+the instructions and obscure them under zoom. Keep labels above inputs
+and units in the results. Use the same measured space as the home drawing.
+
+Second pass • internal review
+
+Compare the standalone Cloudflare preview with the local static build.
+Repeat from home and the article at 320, 390, 768 and 1440 CSS pixels.
+This is an internal walkthrough, without external participants.
+
+Frame and gallery. A full console label wrapped the menu onto a second
+row at 320. Keep its accessible name and shorten the visible text there.
+Keep the button order consistent with Tab order. Escape returns from
+a group to its summary, then to the mobile toggle. Close a group on
+keyboard exit. Inspect the long open figure at 280px inside the 320px
+gallery. Use concise expandable captions where full frames interrupt
+the job narrative. Keep the store choices together on wide screens.
+
+Home. The first production CSS combined the display width with the font
+shorthand and lost the intended type. Set the width axis separately.
+Check the two actions together, the repair in view, and the FAQ by keyboard.
+The in-page comparison gives visitors a path to the three roles before the
+full sample is available. The drawing, roller, notebook, process sketches
+and social artwork are new. The founder account follows Ryan’s spreadsheet
+article. Pricing methods and customer access follow the product editor,
+projects and integration guides. Only the palette carries over visually.
+
+Estimating. The short side of the diagram crowded its dimension line.
+Move the label away and extend the viewBox. Keep the two states open by
+default and stack them when narrow. Link straight to the calculator.
+Compare the six hours rolling plus six other hours with the 12-hour row
+and read the 25% markup against the 20% margin.
+
+Article. The title initially touched the navigation rule. Apply the same
+section spacing to articles. Restore the full contributor credit, add a
+jump to the calculator for return readers, and preserve the original
+apostrophe fragment. Check 23 to 15 ft, clear the field and restore the
+example without losing the rest of the page. Test increased text at
+150% and 200% and inspect the disclosure content with reduced motion.
+
+Launch pass • composition
+
+Use the approved palette, Archivo and Commissioner, twelve columns and
+eight-pixel rhythm. Restore the original banner at its natural ratio in
+place of the roller and typeset wordmark. Keep the phone menu intact.
+
+Sample: [three narrow pages] vs [room list beneath one role selector].
+Use the latter so the exclusion lines up across views. Keep full documents
+when scripting is unavailable. Use white paper against the warm ground.
+
+Products: [repeat the drawing] vs [scope revision | check stub | handoff].
+Give each page one distinctive piece of the same job and pair the quieter
+explanations with small ink drawings. Keep the price on the invoice side.
+Pricing: [plans] vs [one offer with stores]. Use one offer. Story: choose
+notebook, spreadsheet and developer scenes over a generic company timeline.
+Articles: keep each worked calculation beside its explanatory text instead
+of using a sidebar. Help: a searchable index beside a single reading column,
+collapsed above it on phones, preserves space for technical examples.
+
+Review and capture inventory
+
+Home uses the original brand asset and a compact living-room editor caption.
+Estimating has before and after height figures and the job summary. Projects
+has the mobile proposal and crew scope. Payments uses the check receipt and
+Teams the shared project. Measuring shows the room state, pricing the labor
+calculation and spreadsheet the matching row and phone item. All are text
+figures, with device, orientation, state, values, crop, emphasis and lesson.
+The gallery shows phone, tablet and inset variants only in preview. The
+other pages use text, diagrams or actual fictional documents. Legacy image
+URLs stay available to inbound links. No screenshots appear in the artwork,
+social image, page markup or styles.
+
+Checked the banner at 320 and 390 with console and menu on one line. At
+1440 it leaves space for both groups and actions. The narrow sample stacks
+labeled values rather than squeezing the three views into columns. Tested
+arrow switching, direct links and all three documents without scripts.
+Restored the feature heading fragment. Help collapses the index on phones
+and keeps search visible. Read the scope change and crew exclusion, then
+followed the deposit to the remaining amount and the two pending stores.
+
+Store badges • composition
+
+[offer | App Store  Google Play] above [footer links] keeps the painter's
+next step beside the offer. Repeating both badges below the footer would
+show the Apple badge twice. Give the footer one text link back to the pair.
+Keep the orange Get the App action and the room illustration unchanged.
+
+Use the original black artwork on ink #1e2d4a and paper #faf8f4. Reserve
+gold #f5a623 for the existing action and white #ffffff for dark-section
+copy. Keep Archivo for the offer and Commissioner for pending labels below
+the art. Align the badges at equal height, Apple first, with a quarter of
+their height clear on every side. Scale the pair down to 40 px on phones.
+
+Refresh ios-badge.svg from Apple Developer and android-badge.png from
+Google's Partner Marketing Hub (US English, digital, full color). Use the
+originals as supplied, including borders and lettering.
+
+Store badges • review
+
+The duplicate footer pair competed with the main download action. A link
+under Company now returns to the single pair. The US English badges stay
+on one line at 320 and 390 px. At 768 px the pair follows the offer. At
+1440 px it sits beside the offer. Checked enlarged text at 200%, keyboard
+focus in store order, and each pending label outside the artwork. The
+active and mixed examples used temporary URLs in an isolated build.
+
+Official sources
+https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg
+https://partnermarketinghub.withgoogle.com/brands/google-play/google-play/lockups-icons-badges/
+Google file: Badge_GetItOnGP_enus_Digital_Fullcolor_GooglePlay.png
+
+App captures • composition
+
+The living room editor, wall item, phone rates and check receipt now
+exist as reviewed app captures of the fictional job. Compare
+[phone silhouette around the screen] with [full-height screen in place of
+the text] and [cropped screen strip | caption]. The silhouette was already
+rejected because it invents device chrome. A full screen would compete
+with the room drawing. Use the crop each description names, beside its
+takeaway, with the caption wrapping below on phones.
+
+Keep the hero drawing, ruler, ladder and nail holes as the main artwork.
+Only the inset under it becomes a screen, at 15rem so it stays secondary.
+Other screens use 18rem, about the smallest width where app labels stay
+readable. Use white paper, a rule-colored hairline and a 12px corner, with
+no shadow. Crop the receipt to the app's own dark summary card and follow
+its corners instead of drawing a second frame. Keep the takeaway copy as
+written. Slots without a matching capture keep their text descriptions.
+The spreadsheet comparison shows the phone and describes the missing sheet.
+
+App captures • review
+
+Inspected every figure at 320, 390, 768 and 1440 CSS pixels, plus the
+gallery at 280. No page scrolls sideways. At 1440 the 18rem screen beside
+the home caption made the hero inset dominate, so the hero uses 15rem.
+The first receipt crop kept the app's light margin, which read as a card
+in a card. Re-cropped it to the dark card. Images add no focus stops, and
+alt text gives each frame's values. Captions stay figure captions and the
+remaining descriptions keep their keyboard disclosure. At 200% zoom the
+screens shrink to the column and captions wrap below them. No motion.
+The home caption's 12 hours and $300 come from the simplified site
+example, while the app frame shows its own computed totals. Flagged
+rather than retouched.
+
+Retake captures • composition and review
+
+Estimating now pairs the missing 0 ft height with the measured room, and
+the pricing screen sits beside the cost sheet. Projects pairs the customer
+proposal with the crew work order. [stacked tall screens] vs [side by side
+on wide screens, stacked on phones]. Stacking two full-height phone frames
+pushed the next section far down, so use the existing pair pattern.
+Mark only crops of a single app card, like the receipt, to follow its own
+corners. The landscape height crop keeps the normal hairline and corner.
+
+Inspected at 320, 390, 768 and 1440 CSS pixels. The shorter height crop
+floated to the middle of its pair because the placeholder centering applied
+to images. Start image figures at the top. No page scrolls sideways.
+The pricing screen shows the app's real numbers beside the site's simplified
+cost sheet. Flagged for a copy decision rather than changed. Teams keeps
+its description, now for a portrait phone, until a clean capture exists.
+
+Search and first impressions • composition
+
+[Category heading | room drawing] vs [job question + short lead | drawing]
+The first repeats the search title and pushes the painter’s problem down.
+Keep the left-aligned Archivo headlines and Commissioner leads, ink #1e2d4a
+and muted #4e5f7a on paper #faf8f4, gold #f5a623 and teal #1a9e8f accents.
+Keep the existing section spacing and stacked mobile order. Name the app in
+the lead where it clarifies the task. Give the sample reader a price and a
+specific exclusion to follow before the tabs. Keep Alex in the page copy
+and explain the task independently in search results.
+
+Search and first impressions • review
+
+Checked the changed leads, guides and capture disclosures at 320, 390, 768
+and 1440 CSS pixels, plus 720 for the layout at 200% zoom on a 1440 window.
+The sample lead now tells the reader to look for Not Included in all three
+documents. The first render joined “marked” to the bold label. Added an
+explicit space and rechecked the built text. No horizontal overflow. Article
+links accept focus and the sample tabs still respond to the arrow keys.
+
+Maple Street screenshot placement • composition
+
+[Headline | room over phone] makes the phone set the height of the hero.
+[Headline | room] followed by [prep example | phone and caption] keeps the
+actions in reach and connects the drawing’s nail holes to a billable hour.
+A phone alone between sections would leave the painter guessing what to
+look for. Keep the left-aligned Archivo headings and Commissioner copy in
+ink #1e2d4a and slate #4e5f7a on paper #faf8f4 and white #ffffff. Reserve
+gold #f5a623 for the existing actions. Use the site grid, a 16px caption
+gap and centered figures. Label the two height states above their crops
+so they start together without padding the shorter screen. Keep the
+single-image takeaway below the evidence.
+
+Maple Street screenshot placement • review
+
+Checked 320, 390, 768 and 1440 CSS pixels, plus 720 for the reflow at
+200% zoom on a 1440 window. The pricing phone looked isolated below the
+whole cost sheet. Centered it under the links on desktop and kept it
+below the sheet in the stacked layout. The project captions differed by
+10px, so they now share a grid row. On shorter desktops, reduced hero
+padding and limited the drawing height. At 1280 × 730 the full drawing,
+headline and actions fit above the fold. Retested all capture pages.
+Paired captions line up, single figures stay centered and there is no
+horizontal overflow. Checked keyboard focus and toggled the spreadsheet
+description with Enter.
+
+Home repair detail • composition
+
+[Full editor with paint items] vs [room name through Fill nail holes].
+The room name and the one-hour repair connect the illustration to the
+estimate. Stop before the paint list and use the wider landscape size to
+make the repair legible. Keep the same ink, type and spacing. Use the
+actual repair total in the caption. The article still needs the paint
+lines. On estimating, extending the shorter crop would add an empty photo
+panel. Keep both labels level and the full setup visible.
+
+Home repair detail • review
+
+At 1440 the room name and repair fit beside the short explanation. At
+768, 390 and 320 the caption wraps to two centered lines below the image.
+Rechecked the 720px zoom layout and keyboard focus. No horizontal scroll.
+The master matches the source crop pixel for pixel. Both PNGs passed
+size and metadata checks.
+
+iOS launch notice
+Pass 1. A disabled badge still suggests a download. Use plain text in the
+existing store row, centered vertically beside Google Play. Keep the site
+type and colors and let the two items wrap on narrow phones.
+Pass 2. Gallery and pricing fit at 320, 390, 768 and 1440 CSS pixels and
+at the 720px zoom-equivalent width. At 320 the badge wraps below the
+notice. Keyboard navigation reaches Google Play and skips the notice.
+
+Our Story • Ryan’s walkthrough • pass 1
+
+[Founder bio | notebook] followed by a timeline would put credentials
+first and add date labels to the drawings. Choose [room estimate in
+Ryan’s words | notebook] instead. A painter can recognize the guess
+before learning what it cost him. Keep his name and shop directly under
+the quote, before the sketch on phones. Follow with the same three
+left-aligned rows, 48px breaks and 20px phone gutters. Close with how he
+walks a job today and a repair the reader can trace in the sample.
+Keep Archivo headings and Commissioner prose in ink #1e2d4a and muted
+ink #4e5f7a on paper #faf8f4 and white #ffffff. Leave teal #1a9e8f in
+the sketches and gold #f5a623 on the drawings and sample button.
+
+Our Story • Ryan’s walkthrough • pass 2
+
+Automatic wrapping split the first guess across lines and ran it into
+the next one. Start the second guess on a new line. The two longer row
+headings competed with the story on phones. Shorten them and keep the
+old app name in the paragraph so it stays together on desktop.
+Rechecked the sketches and copy at 320, 390, 768 and 1440 CSS pixels.
+The quote now takes four lines at 320 and two at 768. The story and
+gallery fit without sideways scrolling at all four widths, at 720 for
+zoom reflow and with 200% text. In Chrome with reduced motion, Tab
+moved from the gold button to the guide with a visible 3px ink outline.
+A simulated tap opened the sample at every width. Contrast uses the
+existing ink on gold and muted ink on paper and white. Physical phones
+and other browsers were not tested.

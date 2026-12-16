@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Stores from "../components/Stores.astro";
+---
+
+<Base
+  customDownload
+  title="EstimateSync Pricing | Limited-Time Free Access"
+  description="EstimateSync is free to use for a limited time. See a sample painting estimate and choose your app store."
+>
+  <section id="download" tabindex="-1" class="wrap block">
+    <h1>EstimateSync is free to use for a limited time.</h1>
+    <p>
+      During this free period, you can use EstimateSync to price a room, send a
+      proposal and share the scope of work with your crew at no cost.
+    </p>
+    <Stores placement="pricing" />
+    <div class="actions">
+      <a href="/sample-estimate">View sample estimate</a>
+      <a href="mailto:support@estimatesync.com">Contact us</a>
+    </div>
+  </section>
+</Base>
+<style>
+  section {
+    padding-block: clamp(64px, 10vw, 160px);
+  }
+  h1 {
+    max-width: 21ch;
+  }
+  p {
+    max-width: 55ch;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    margin-block: 32px 40px;
+  }
+</style>

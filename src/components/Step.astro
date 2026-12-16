@@ -1,0 +1,45 @@
+---
+import Sketch from "./Sketch.astro";
+const { kind, title } = Astro.props;
+---
+
+<div class="step">
+  <Sketch kind={kind} />
+  <div>
+    <h2>{title}</h2>
+    <p>
+      <slot />
+    </p>
+  </div>
+</div>
+<style>
+  .step {
+    display: grid;
+    grid-template-columns: 20% 1fr;
+    align-items: center;
+    gap: clamp(16px, 5vw, 80px);
+    max-width: 920px;
+    margin: auto;
+  }
+  .step + .step {
+    margin-top: 48px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+  .step h2 {
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+  }
+  .step :global(svg) {
+    width: 140px;
+    justify-self: center;
+  }
+  @media (max-width: 36rem) {
+    .step {
+      display: block;
+    }
+    .step :global(svg) {
+      width: 88px;
+      margin-bottom: 16px;
+    }
+  }
+</style>

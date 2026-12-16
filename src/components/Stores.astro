@@ -1,0 +1,130 @@
+---
+import { stores, listing, iosAvailable } from "../config/stores.mjs";
+const { config = stores, placement = "downloads" } = Astro.props;
+const badges = [
+  {
+    platform: "apple",
+    src: "/ios-badge.svg",
+    alt: "Download on the App Store",
+    width: 120,
+    height: 40,
+  },
+  {
+    platform: "google",
+    src: "/android-badge.png",
+    alt: "Get it on Google Play",
+    width: 478,
+    height: 142,
+  },
+];
+---
+
+<div class="stores">
+  {badges.map(({ platform, src, alt, width, height }) => {
+    if (platform === "apple" && !iosAvailable) return (
+      <form id="ios-signup" method="post">
+        <div class="fields">
+          <label for="ios-email">Join iOS waitlist</label>
+          <div class="entry">
+            <input
+              id="ios-email"
+              type="email"
+              autocomplete="email"
+              placeholder="Email address"
+              required
+              maxlength="254"
+              pattern=".+@.+[.].+"
+            />
+            <button class="button" type="submit" disabled>Join</button>
+          </div>
+        </div>
+        <span role="status">{__SITE_MODE__ === "preview" && "Signup unavailable in preview."}</span>
+        <noscript>Enable JavaScript to join.</noscript>
+      </form>
+    );
+    const href = listing(platform, config[platform]);
+    if (!href) throw Error("Missing store link for " + platform);
+    return (
+      <a
+        class="store"
+        {href}
+        target="_blank"
+        rel="noopener"
+        data-platform={platform}
+        data-placement={placement}
+      >
+        <img {src} {alt} {width} {height} />
+      </a>
+    );
+  })}
+</div>
+<style>
+  .stores {
+    --badge-height: clamp(40px, 12vw, 56px);
+    --clearance: calc(var(--badge-height) / 4);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--clearance));
+  }
+  form {
+    width: 20rem;
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  label {
+    font-weight: 650;
+  }
+  .entry {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (min-width: 38rem) {
+    .entry {
+      min-height: var(--badge-height);
+    }
+    .stores:has(.fields:not([hidden])) {
+      flex-wrap: nowrap;
+      align-items: flex-start;
+    }
+    form:has(.fields:not([hidden])) + .store {
+      flex: none;
+      font-size: 1rem;
+      margin-top: calc(1lh + 8px);
+    }
+  }
+  input {
+    flex: 1;
+    width: 0;
+    border: 1px solid var(--muted);
+    border-radius: 7px;
+    padding: 0 12px;
+    font: inherit;
+    color: var(--ink);
+  }
+  input::placeholder {
+    color: var(--muted);
+  }
+  button.button {
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 8px 18px;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  .fields:not([hidden]) + [role="status"]:not(:empty) {
+    display: block;
+    margin-top: 8px;
+  }
+  .store {
+    display: block;
+  }
+  img {
+    display: block;
+    height: var(--badge-height);
+    width: auto;
+  }
+</style>

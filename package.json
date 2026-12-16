@@ -3,18 +3,26 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
-    "preview": "vitepress preview",
-    "check": "node scripts/check-pages.mjs"
+    "dev": "astro dev",
+    "check": "node scripts/check-pages.mjs",
+    "build": "npm run build:site && node scripts/cloudflare.mjs",
+    "build:site": "npm run check && astro build && node scripts/inventory.mjs --write",
+    "build:staging": "SITE_MODE=staging npm run build:site",
+    "build:production": "SITE_MODE=production npm run build:site",
+    "preview": "astro preview",
+    "test": "node --test tests/*.check.mjs",
+    "verify": "node scripts/inventory.mjs",
+    "release": "node scripts/check-stores.mjs"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.1.0",
+    "@astrojs/mdx": "8.2.0",
+    "@astrojs/react": "7.1.10",
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/commissioner": "5.3.1",
+    "astro": "7.5.1",
     "js-yaml": "^5.5.0",
+    "parse5": "8.1.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "vite": "^5.4.14",
-    "vitepress": "^1.6.4",
-    "vue": "^3.5.13"
+    "react-dom": "^19.3.1"
   }
 }

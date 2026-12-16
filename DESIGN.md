@@ -1,0 +1,77 @@
+# Designing for a painter on site
+
+A painter standing in a living room should be able to spot the repair,
+understand its cost and see who needs to know about it. Choose a similarly
+specific task for each section. Use [CONTENT.md](CONTENT.md) for the story
+and [DESIGN.txt](DESIGN.txt) for past decisions and review notes.
+
+## Start with the work
+
+- Give the strongest position to the evidence. On home, pair the estimate
+  and sample actions with a measured room. On a phone, put the drawing
+  directly after the actions. Keep estimating the most detailed walkthrough.
+- Match the composition to the question. A dimensioned elevation explains
+  missing measurements. A ledger explains a balance. A marked scope line
+  shows what changed between a proposal and a work order. Avoid repeating
+  equal feature cards or inserting decorative counters and carousels.
+- Keep the original EstimateSync banner. Use the shared header, navigation,
+  footer and store actions in `src/layouts/Base.astro`. Keep console access
+  visible on phones. Reuse `src/components` and check states in `/gallery`.
+  Add gallery examples for new reusable patterns.
+- Use consistent line drawings, labeled dimensions and restrained color.
+  Pair a diagram with its explanation or calculation in reading order.
+  Keep essential information readable without the illustration.
+
+## Type, color and space
+
+Use [site.css](src/styles/site.css) as the source of shared styles.
+
+| Role | Color | Use |
+| --- | --- | --- |
+| Ink | `#1e2d4a` | Headings, structure and primary text |
+| Muted ink | `#4e5f7a` | Supporting copy |
+| Gold | `#f5a623` | Primary action with ink text |
+| Teal | `#1a9e8f` | Diagram details with labels |
+| Paper | `#faf8f4` | Page background |
+| White | `#ffffff` | Documents and working surfaces |
+
+Use condensed, heavy Archivo for display and Commissioner for reading.
+Start body copy at 1.125rem with 1.56 line height. Aim for 60–70 characters
+per line in prose. Align copy left and amounts right with tabular figures.
+
+Use an 8px spacing rhythm, 20px phone gutters and a 12-column grid up to
+1200px. Leave more room between ideas than between rows of one document.
+On narrow screens, stack rows with their labels. Reflow and edit copy
+before shrinking type. Keep totals, units and exclusions together.
+
+## App captures
+
+Use `src/components/Capture.astro`. Give each slot a takeaway and describe
+the device, orientation, screen, state, fictional values, crop and focal
+detail. The reader should understand the outcome even before an image is
+available. Keep the description for anything a partial capture omits.
+
+Use only a reviewed capture of that exact scene. Crop and resize only.
+Never retouch, splice or simulate app UI. Keep real people, customer data,
+emails, IDs and private links out of frame. Save a metadata-free PNG and
+a 288px-wide copy in `public/captures`. Register the dimensions, paths and
+descriptive alt text in `src/config/captures.mjs` and pass the entry as
+`image`. Leave `public/screenshots` for existing inbound links.
+
+## Review every visual edit twice
+
+Use [the frontend design skill](.agents/skills/frontend-design/SKILL.md).
+Append both passes to [DESIGN.txt](DESIGN.txt), including the page and
+task. Keep review notes suitable for a public repository.
+
+1. **Before coding**, compare at least two approaches to the task. Consider
+   hierarchy, type, color, spacing, copy and mobile reading order. Record
+   the tradeoff and what you changed in the proposed design.
+2. **After building**, inspect the changed pages and affected shared states
+   at 320, 390, 768 and 1440 CSS pixels and with enlarged text. Check for
+   clipping, sideways page scrolling and unreadable labels. Try touch,
+   keyboard, visible focus, contrast and reduced motion. Exercise relevant
+   menus, FAQ, search, calculator and sample tabs, including error states.
+   Check that controls expose their state and work without color alone.
+   Record observations, fixes and retest results. Identify any untested
+   conditions explicitly.

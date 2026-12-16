@@ -1,0 +1,59 @@
+---
+import Base from "./layouts/Base.astro";
+import Capture from "./components/Capture.astro";
+import { captures } from "./config/captures.mjs";
+---
+
+<Base
+  title="Component gallery"
+  description="Review capture sizes, menu and store states."
+>
+  <section class="block wrap">
+    <h1>Component gallery</h1>
+    <h2>Phone at 280 pixels</h2>
+    <div style="max-width:280px">
+      <Capture takeaway="One missed height leaves the wall area unknown." open>
+        Portrait phone in the Maple Street living room before the height is
+        entered. Crop around the 23 by 10 ft measurements and the warning next
+        to the empty height field. Keep the two wall coats visible to show what
+        still needs measuring before the crew can order paint.
+      </Capture>
+    </div>
+    <h2>Document</h2>
+    <Capture format="document" takeaway="The markup and margin differ." open>
+      Landscape tablet with all four rooms on the Maple Street pricing screen.
+      Frame $1,600 labor and $800 materials through the $3,000 price. Focus on
+      $600 profit to explain why 25% markup gives a 20% margin.
+    </Capture>
+    <h2>Compact caption</h2>
+    <Capture format="inset" takeaway="Check the coats.">
+      Portrait phone with Maple Street walls selected. Crop to 594 ft² beside
+      two coats so the reader sees why coverage doubles.
+    </Capture>
+    <h2>Reviewed phone capture at 280 pixels</h2>
+    <div style="max-width:280px">
+      <Capture
+        takeaway="Keep the measurements and repair together."
+        image={captures.livingRoom}
+      />
+    </div>
+    <h2>Reviewed wide capture</h2>
+    <Capture
+      takeaway="Check the balance after recording a payment."
+      image={captures.checkReceipt}
+    />
+    <h2>Capture with a missing half</h2>
+    <Capture
+      takeaway="Compare the same job in both places."
+      image={captures.wallRates}
+      open
+    >
+      Landscape desktop spreadsheet shown beside this phone.
+    </Capture>
+  </section>
+</Base>
+<style>
+  h2 {
+    margin: 48px 0 20px;
+  }
+</style>

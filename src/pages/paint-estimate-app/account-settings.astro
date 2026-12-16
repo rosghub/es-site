@@ -1,0 +1,42 @@
+---
+import Product from "../../layouts/Product.astro";
+import Step from "../../components/Step.astro";
+import Sketch from "../../components/Sketch.astro";
+---
+
+<Product
+  title="Branded Painting Proposals & Invoices"
+  headline="Make the proposal sound like you."
+  description="Add your logo, choose which prices customers see and save terms for your painting proposals and invoices. Set who gets a copy of each work order."
+  intro="Alex knows your company by name. Carry that name, your usual terms and a familiar reply address from the estimate to the invoice."
+  action="Read the settings guide"
+  href="/docs/guide/account-settings"
+>
+  <div slot="job">
+    <Sketch kind="proposal" />
+    <h2>Alder Painting</h2>
+    <p>Sample introduction</p>
+    <p>
+      Hi Alex, here’s the updated Maple Street proposal. We’ve left the dining
+      room ceiling out and kept the crown and trim in.
+    </p>
+  </div>
+  <Step kind="proposal" title="Put your name on the page">
+    Upload your PNG or JPG logo, add a caption and preview the document. Choose
+    whether to show room prices, individual prices and coat labels.
+  </Step>
+  <Step kind="book" title="Keep the language you use often">
+    Save project note templates and invoice disclaimers. Set email introductions
+    and choose where customer replies go.
+  </Step>
+  <Step kind="crew" title="Check who gets a copy">
+    Set internal recipients for work orders separately from customer emails.
+    Choose which time details the crew should see.
+  </Step>
+  <div slot="next">
+    <h2>Check the customer’s view.</h2>
+    <p>
+      <a href="/sample-estimate#proposal">Read the sample proposal</a>
+    </p>
+  </div>
+</Product>

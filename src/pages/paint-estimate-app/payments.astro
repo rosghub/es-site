@@ -1,0 +1,66 @@
+---
+import Product from "../../layouts/Product.astro";
+import Step from "../../components/Step.astro";
+import Sketch from "../../components/Sketch.astro";
+import Capture from "../../components/Capture.astro";
+import { job, money } from "../../config/job.mjs";
+import { captures } from "../../config/captures.mjs";
+---
+
+<Product
+  title="Painting Invoices, Deposits & Payments"
+  headline="A check in your pocket. How much is still due?"
+  description="Request a deposit, record cash or check payments and send a receipt. See the balance on each painting invoice before you follow up."
+  intro="Alex already handed you the deposit. Record it on the invoice before the next payment request goes out."
+  action="Check payment settings"
+  href="/docs/reference/payment-settings"
+>
+  <div slot="job">
+    <Sketch kind="check" />
+    <h2>{job.customer}</h2>
+    <p>{job.name} · Sample invoice</p>
+    <dl class="ledger">
+      <div>
+        <dt>Invoice</dt>
+        <dd>{money(job.price)}</dd>
+      </div>
+      <div>
+        <dt>Check received</dt>
+        <dd>−{money(job.deposit)}</dd>
+      </div>
+      <div>
+        <dt>Balance</dt>
+        <dd>{money(job.balance)}</dd>
+      </div>
+    </dl>
+  </div>
+  <Step kind="proposal" title="Request the right amount">
+    Set a default deposit as a dollar amount or percentage. For Maple Street,
+    25% of {money(job.price)} comes to {money(job.deposit)}. When you mark the
+    job sold you can adjust or clear an unpaid request.
+  </Step>
+  <Step kind="check" title="Record the check and send a receipt">
+    Enter a cash or check payment by hand. Recording it updates Payment Progress
+    and lets you send a receipt. You still deposit the check yourself. For
+    online payment, add your own external link, such as PayPal or Venmo.
+  </Step>
+  <Step kind="book" title="Follow up on the balance">
+    Check Open Balances before sending a reminder. Request part or all of the{" "}
+    {money(job.balance)} still due. If you return money, record the refund so
+    the history reflects what changed.
+  </Step>
+  <div slot="next">
+    <h2>Start with what Alex approved.</h2>
+    <p>
+      <a href="/sample-estimate#proposal">Read the sample proposal</a> or{" "}
+      <a href="/docs/guide/projects-estimates-invoices#track-payment-progress">
+        follow payments in the project guide
+      </a>
+      .
+    </p>
+    <Capture
+      takeaway="Check the balance after recording a payment."
+      image={captures.checkReceipt}
+    />
+  </div>
+</Product>

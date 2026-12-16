@@ -1,0 +1,196 @@
+---
+import Base from "../../layouts/Base.astro";
+import Diagram from "../../components/Diagram.astro";
+import Capture from "../../components/Capture.astro";
+import Profit from "../../components/Profit.astro";
+import { sample, guide, home } from "../../config/site.mjs";
+import { job as j } from "../../config/job.mjs";
+import { captures } from "../../config/captures.mjs";
+---
+
+<Base
+  title="Painting Estimate Calculator App for Contractors | EstimateSync"
+  description="EstimateSync is a painting quote app that calculates labor hours and gallons room by room. Price prep at your rates and check profit before you send a bid."
+>
+  <section class="wrap block grid">
+    <div>
+      <h1>Catch a missing height before it costs you.</h1>
+      <p>
+        You wrote down 23 by 10 feet. That’s enough to price the ceiling. But
+        how long will the walls take? EstimateSync’s calculator flags the
+        missing height while you’re still on site.
+      </p>
+      <div class="actions">
+        <a class="button" href="#download">
+          Get the App
+        </a>
+        <a href="#cost">Check the estimate</a>
+      </div>
+    </div>
+    <Diagram />
+  </section>
+  <section class="white block">
+    <div class="wrap grid">
+      <div>
+        <h2>One measurement brings four walls into the bid.</h2>
+        <p>
+          In the Maple Street living room, enter the 9 ft height by hand or
+          measure with the camera on supported Android devices. Now you have 66
+          ft of perimeter for trim and {j.living.walls} ft² of walls.
+        </p>
+        <p>
+          Set your usual items, coats and setup time in Room Defaults. If Alex
+          asks for another coat throughout, select{" "}
+          <strong>Modify existing rooms</strong> when changing the default.
+          Adjust individual items where the scope differs.
+        </p>
+        <p>
+          <a href={guide + "#calculator"}>Try the room calculator</a>
+        </p>
+      </div>
+      <div class="pair">
+        <Capture takeaway="Before measuring" image={captures.missingHeight} />
+        <Capture takeaway="After entering 9 ft" image={captures.measuredRoom} />
+      </div>
+    </div>
+  </section>
+  <section id="methods" class="block wrap grid">
+    <div>
+      <h2>What can your crew cover in an hour?</h2>
+      <p>
+        Use a production rate for labor and a spread rate for paint. Say your
+        crew covers 198 ft² per hour on these walls. Two coats mean 1,188 ft² to
+        roll. That’s six hours before setup and repairs.
+      </p>
+      <h3>Price the exceptions separately</h3>
+      <p>
+        Enter time and materials for moving furniture, masking and filling nail
+        holes. Know what you charge for a patch? Use a flat price for that item.
+        Mix methods in the same room.
+      </p>
+    </div>
+    <div class="example">
+      <h3>Two coats in the living room</h3>
+      <p>At an example spread rate of 350 ft² per gallon</p>
+      {[
+        [j.living.wallPaint, "Walls", "594 × 2 ÷ 350"],
+        [j.living.ceilingPaint, "Ceiling", "230 × 2 ÷ 350"],
+      ].map(([n, label, formula]) => (
+        <div>
+          <strong>
+            {label} • {n} gallons
+          </strong>
+          <div class="cans">
+            {Array.from({ length: n }, () => (
+              <svg
+                width="56"
+                height="64"
+                viewBox="0 0 56 64"
+                aria-hidden="true"
+                stroke="#1e2d4a"
+                stroke-width="2"
+              >
+                <path d="M5 10v42a23 8 0 0 0 46 0V10Z" fill="white" />
+                <path
+                  d="M5 21a23 8 0 0 0 46 0v22a23 8 0 0 1-46 0Z"
+                  fill={n === 4 ? "#1a9e8f" : "#f5a623"}
+                />
+                <ellipse cx="28" cy="10" rx="23" ry="8" fill="white" />
+                <path d="M7 17q21 51 42 0" fill="none" />
+              </svg>
+            ))}
+          </div>
+          {formula}, rounded up
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="block cost" id="cost">
+    <div class="wrap grid">
+      <div>
+        <h2>How much of the bid is profit?</h2>
+        <p>
+          Allow six more hours for setup, repairs, ceiling and baseboards. The
+          living room now takes 12 hours. Add three more rooms for a 40-hour
+          job.
+        </p>
+        <p>
+          Review labor and materials on the pricing screen. Add 25% of your
+          $2,400 cost and you earn $600 in gross profit. Divide by the $3,000
+          selling price to get a {j.margin}% margin.
+        </p>
+        <p>
+          Preview the quote before you send it. Alex should see the dining
+          room ceiling marked <strong>Not Included</strong>.
+        </p>
+        <div class="actions">
+          <a class="button" href={sample}>
+            View sample estimate
+          </a>
+          <a href={home + "#sample"}>Compare the three views</a>
+        </div>
+      </div>
+      <Profit full />
+      <div class="pricing-capture">
+        <Capture
+          takeaway="Read the margin beside the price."
+          image={captures.pricingSummary}
+        />
+      </div>
+    </div>
+  </section>
+  <section class="block wrap">
+    <h2>Ready to show Alex?</h2>
+    <p>
+      <a href={home + "/projects"}>
+        See how the proposal becomes a crew work order.
+      </a>
+    </p>
+  </section>
+</Base>
+<style>
+  .grid > div:first-child {
+    grid-column: span 5;
+  }
+  .grid > :global(:nth-child(2)) {
+    grid-column: 7/-1;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 5.1vw, 4.7rem);
+  }
+  .pair,
+  .cans {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .pair :global(figure) {
+    flex: 1 1 14rem;
+  }
+  .pair :global(figcaption) {
+    grid-row: 1;
+  }
+  .cans {
+    margin: 12px 0;
+  }
+  .example {
+    background: white;
+    padding: clamp(20px, 4vw, 56px);
+  }
+  .example > div,
+  h3 {
+    margin-top: 32px;
+  }
+  .example h3 {
+    margin-top: 0;
+  }
+  .cost {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .cost :global(.sheet) {
+    grid-row: 1 / span 2;
+  }
+  .pricing-capture {
+    grid-column: span 5;
+  }
+</style>
