@@ -288,3 +288,43 @@ moved from the gold button to the guide with a visible 3px ink outline.
 A simulated tap opened the sample at every width. Contrast uses the
 existing ink on gold and muted ink on paper and white. Physical phones
 and other browsers were not tested.
+
+2026-12-16 — Room illustration
+
+Pass 1. Extending the two rear rungs preserves the ladder's perspective
+better than moving the legs. Shift the knob toward the latch edge while
+keeping it clear of the frame. Keep the composition, ink outlines, gold
+accents, bold type and wording so painters can still spot the repair first.
+
+Pass 2. Checked the standalone image in Chrome at 320, 390, 768 and
+1440 CSS pixels, plus 720 for the equivalent of 200% zoom at 1440.
+Both rear rungs reach the legs and the knob clears the frame. No overflow
+or extra Tab stop appeared. No further fixes were needed.
+
+Knob refinement, pass 1. Moving the full-size knob farther left would
+crowd the frame. Reduce the radius and outline together to keep the gold
+center visible. Keep the ladder, composition, type and copy unchanged.
+
+Pass 2. Rechecked the image at 320, 390, 768 and 1440 CSS pixels and
+720 for zoom reflow. The smaller knob clears the frame and panel corners.
+No overflow or keyboard focus changes appeared.
+
+Full-size knob, pass 1. Place the original gold knob farther left so its
+outline meets the latch edge. Keep the frame, panels, ladder, type and
+copy in place to preserve the room proportions and repair callout.
+
+Pass 2. Checked the standalone SVG at 320, 390, 768 and 1440 CSS pixels
+and 720 for zoom reflow. The outline touches the door edge while the
+gold center stays inside. No overflow or extra Tab stop appeared.
+
+Price the room — interior view
+
+Pass 1. Shading the existing walls would leave a reversible cube outline.
+Use a wide foreground and a smaller back wall so a painter sees the room
+from inside. Keep the gold floor, teal window, ink strokes, type, spacing
+and copy consistent with the neighboring steps.
+
+Pass 2. Checked the built homepage at 320, 390, 768 and 1440 CSS pixels
+and at 720 for 200% zoom reflow from 1440. The window panes and door
+remain distinct beside the mobile heading. No horizontal overflow.
+Tab and Shift+Tab returned to the link with a visible 3px outline.

@@ -43,7 +43,7 @@
   <path d="M242 56h70v154h-70Z" fill="#fff"/>
   <path d="M250 64h54v146h-54Z" fill="#faf8f4" stroke-width="2"/>
   <path d="M257 72h40v57h-40zM257 139h40v62h-40z" stroke-width="1.4"/>
-  <circle cx="259" cy="134" r="4" fill="#f5a623" stroke-width="2"/>
+  <circle cx="255" cy="134" r="4" fill="#f5a623" stroke-width="2"/>
   <path d="M189 177h12v20h-12z" fill="white" stroke-width="1.5"/>
   <path d="M193 182v2m4-2v2m-4 5v2m4-2v2" stroke-width="1.4"/>
 </g>
@@ -59,7 +59,7 @@
   <ellipse cx="301" cy="333" rx="97" ry="16" fill="#1e2d4a" opacity=".13" stroke="none"/>
   <path d="M244 182l58 21 50 139 11-4-48-143-65-21Z" fill="#f5a623"/>
   <path d="M247 180l39 140 11-4-38-137Z" fill="#f5a623"/>
-  <path d="M290 262l49 15m-42 14 52 16" stroke-width="5"/>
+  <path d="M275 257.4L339 277M283 286.7L349 307" stroke-width="5"/>
   <path d="M246 179l-49 146 11 4 50-146Z" fill="#f5a623"/>
   <path d="M300 198l-48 148 11 5 50-151Z" fill="#f5a623"/>
   <path d="M239 208l55 20m-64 8 55 20m-65 8 55 20m-64 9 55 20" stroke-width="8"/>
