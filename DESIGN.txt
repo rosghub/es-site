@@ -434,3 +434,19 @@ side. Retested in Chrome at 320, 390, 768 and 1440px. The armrests
 meet the cushions and the feet sit under the rails. No overflow with
 doubled text or at 720px. Keyboard focus remained visible and an
 emulated tap opened Estimating. Physical devices were not tested.
+
+Home — expanded living room settings
+
+Pass 1. Compare [room totals through repairs] with [room name through
+Done]. The second keeps the measurements and room controls large
+enough to compare with the drawing. Keep the existing left-aligned
+Archivo heading, Commissioner copy and 23rem portrait below the link
+on phones. Retain the app’s blue panel on paper #faf8f4 with ink
+#1e2d4a text. Replace the finishes caption with the selected counts.
+
+Pass 2. Checked Chrome at 320, 390, 768 and 1440px. Removing the status
+bar and totals left the room selector intact. The lower crop clears Done
+and excludes Repairs. The small labels are also covered in the copy.
+No overflow at 720px or with doubled text. The pricing link showed a
+keyboard outline and opened Estimating on an emulated tap. Physical
+phones and other browsers were not tested.

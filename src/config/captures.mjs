@@ -16,8 +16,8 @@ export const captures = {
   roomSetup: shot(
     "maple-room-setup",
     1080,
-    1792,
-    "Living Room, 23 by 10 feet with a 9-foot ceiling. Setup is 2 hours ($150). Fix drywall crack is 1 hour plus $8 in materials ($83). Painting includes two coats each on the walls, baseboards, two windows and one door.",
+    1596,
+    "Living Room dimensions are 23 by 10 feet with a 9-foot ceiling. Setup is 2 hours ($150). The room has two standard windows, no closets and one interior door. Baseboards are selected.",
   ),
   livingRoomRepair: shot(
     "maple-living-room-repair",
