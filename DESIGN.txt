@@ -328,3 +328,93 @@ Pass 2. Checked the built homepage at 320, 390, 768 and 1440 CSS pixels
 and at 720 for 200% zoom reflow from 1440. The window panes and door
 remain distinct beside the mobile heading. No horizontal overflow.
 Tab and Shift+Tab returned to the link with a visible 3px outline.
+
+Home — diagonal view of setup and prep
+
+Pass 1. A front elevation puts the seating against the back wall. An open
+corner shows the aisle around the group and both runs of baseboard.
+
+  windows | crack | door       windows / corner \ crack, door
+       table sofa chair             table  \ sofa / chair
+
+Use the diagonal view with horizontal labels around the perimeter and
+measurements parallel to the floor edges. Keep ink #1e2d4a, gold #f5a623,
+teal #1a9e8f, paper #faf8f4 and white #ffffff. Pair bold sans labels with
+the left-aligned Archivo heading and Commissioner copy. Mention setup and
+prep together. Keep the actions above the drawing on phones and move the
+notebook story directly below the room.
+
+Pass 2. The baseboard callout crowded the 10 ft dimension. Moved it
+below the windows, parallel to the trim, and shifted the furniture away
+from the wall. Retested in Chrome at 320, 390, 768 and 1440 CSS pixels
+with reduced motion. Dark labels remained distinct and clear of the
+measurements. No overflow with doubled text or at 720px for zoom reflow.
+Tab and Shift+Tab showed a 3px outline. An emulated tap on Get the App
+reached the download section. Physical devices and other browsers were
+not tested.
+
+Home — from the room drawing to the room editor
+
+Pass 1. Compare [drawing] / [single repair] with [drawing] / [room
+summary | editor]. The second lets a painter check the whole room while
+keeping setup and repair time separate. Use a left-aligned Archivo
+question, Commissioner copy and the existing estimating link in ink
+#1e2d4a on paper #faf8f4. Leave gold #f5a623 and teal #1a9e8f in the
+drawing. Restore the divider and hero spacing. Stack the portrait brief
+below the link on phones. The existing nail-hole image would show a
+different repair, so keep the room editor description visible.
+
+Pass 2. Shortened the question to name setup and repairs. At 320px the
+last line of the expanded description touched the border, so let its
+height follow the text. Retested in Chrome at 320, 390, 768 and 1440px
+and 720px for zoom reflow. The description now keeps its padding and
+there was no sideways scroll with doubled text. With reduced motion on,
+Tab and Shift+Tab showed a 3px outline on the link and summary. Enter
+and emulated touch toggled the description. Physical phones and other
+browsers were not tested.
+
+Home — living room editor crop
+
+Pass 1. Compare [copy | full phone] with [copy | room name through door].
+The full phone repeats totals and pushes the repair away from its
+explanation. Crop the first portrait from the blue room selector through
+the last paint row. Keep the real controls and the gap under the door
+price. Use the app’s own gold #f5a623 and white #ffffff against paper
+#faf8f4. Keep the left-aligned Archivo question and Commissioner copy in
+ink #1e2d4a. Name the finishes in the caption and keep the rate in the
+example. Allow more width than the usual 18rem so the numbers stay legible
+beside the copy, then center the crop below the link on phones.
+
+Pass 2. The floating toolbar covered the lower card border. Ended the
+crop below the door price and above that toolbar, preserving every row.
+The caption ties the product names to the surfaces. Checked the built
+page in Chrome at 320, 390, 720, 768, 850 and 1440px with reduced motion.
+The 288px copy loaded at 320px and the larger asset at 390px and above.
+The smallest labels are small on narrow phones, so the copy also names
+the paint items and explains the setup and repair costs. No overflow at
+200% text. Tab and Shift+Tab showed the link outline and a simulated tap
+opened Estimating. Physical phones and other browsers were not tested.
+
+Home — door hardware
+
+Pass 1. A smaller gold knob would still read as another annotation.
+Use a short ink lever with a narrow backplate, parallel to the door
+panels. Reserve gold for the callout here. Keep the labels, copy,
+type and spacing unchanged.
+
+Pass 2. Checked the lever at 320, 390, 768 and 1440px in Chrome.
+Only the door callout reads as a gold dot. The lever fits between
+the panels. No overflow at 720px or with doubled text. Keyboard
+focus remained visible and an emulated tap reached Estimating.
+
+Home — shorter door lever
+
+Pass 1. The straight bar read as another panel line. Compare a shorter
+bar with a bent neck and a small rounded mounting plate. Choose the
+latter with a steel highlight to show depth. Keep the callout, type,
+copy and spacing fixed.
+
+Pass 2. Reviewed the shorter grip and highlight in Chrome at 320, 390,
+768 and 1440px. The bend reads best on desktop. At phone size the dark
+silhouette stays separate from the gold marker. No overflow with doubled
+text or at 720px. Keyboard focus and the estimating link still work.

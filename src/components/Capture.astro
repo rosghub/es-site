@@ -7,6 +7,7 @@ const {
   format = "portrait",
   open = false,
   image,
+  sizes,
 } = Astro.props;
 const described = Astro.slots.has("default");
 const wide = image && image.width > image.height;
@@ -21,7 +22,7 @@ const card = image?.card;
       <img
         src={image.src}
         srcset={image.small + " 288w, " + image.src + " " + image.width + "w"}
-        sizes={wide ? "(max-width: 30rem) 100vw, 26rem" : "18rem"}
+        sizes={sizes ?? (wide ? "(max-width: 30rem) 100vw, 26rem" : "18rem")}
         width={image.width}
         height={image.height}
         alt={image.alt}

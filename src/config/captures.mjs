@@ -13,6 +13,12 @@ const shot = (name, width, height, alt, card = false) => ({
 });
 
 export const captures = {
+  roomSetup: shot(
+    "maple-room-setup",
+    1080,
+    1792,
+    "Living Room, 23 by 10 feet with a 9-foot ceiling. Setup is 2 hours ($150). Fix drywall crack is 1 hour plus $8 in materials ($83). Painting includes two coats each on the walls, baseboards, two windows and one door.",
+  ),
   livingRoomRepair: shot(
     "maple-living-room-repair",
     1080,

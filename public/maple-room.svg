@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 540" fill="none" stroke="#1e2d4a" stroke-linejoin="round" stroke-linecap="round">
-<title>Living room on Maple Street</title>
+<title>Living room setup and prep on Maple Street</title>
 <defs>
   <pattern id="wood" width="108" height="34" patternUnits="userSpaceOnUse">
     <path d="M0 0H108M0 17H108M15 0v17m63 0v17" stroke="#1e2d4a" opacity=".35"/>
@@ -13,12 +13,16 @@
     <path d="M35 8v107M7 61h58" stroke="white" stroke-width="5"/>
     <path d="M-4 122H77v7H-4Z" fill="white"/>
   </g>
-  <g id="tin" stroke-width="2">
-    <path d="M-20 0v37a20 7 0 0 0 40 0V0Z" fill="white"/>
-    <path d="M-20 10a20 7 0 0 0 40 0v19a20 7 0 0 1-40 0Z" fill="#1a9e8f"/>
-    <ellipse rx="20" ry="7" fill="#faf8f4"/>
-    <ellipse rx="16" ry="4" fill="#1e2d4a"/>
-    <path d="M-19 8Q-9 53 19 8"/>
+  <g id="pin" stroke-width="2.4" fill="#f5a623">
+    <circle r="5"/>
+  </g>
+  <g id="foot" fill="#1e2d4a">
+    <path d="M-4-13h9L3 0H-3Z"/>
+  </g>
+  <g id="arm" stroke-width="2.5">
+    <path d="M0 0v-34q0-6 6-9l49-22q9-4 15 3v36L15 0Z"/>
+    <path d="M0-34q0-7 7-5l5 2q4 2 4 8V5L0 0Z"/>
+    <path d="M14-35l51-23" stroke="white" opacity=".6"/>
   </g>
 </defs>
 <path d="M30 368L263 271L634 390L376 508Z" fill="#1e2d4a" stroke="none" opacity=".10"/>
@@ -26,57 +30,107 @@
 <g transform="matrix(1 .361 -.99 .436 260 258)">
   <rect width="338" height="220" fill="#f5a623" fill-opacity=".35" stroke-width="3"/>
   <rect width="338" height="220" fill="url(#wood)"/>
-  <path d="M22 23L271 67v142L22 165Z" fill="white" opacity=".6" stroke="none"/>
 </g>
 <g transform="translate(42 130) skewY(-23.77)" stroke-width="3">
   <rect width="218" height="224" fill="#fff"/>
   <rect width="218" height="224" fill="#1a9e8f" fill-opacity=".28"/>
   <path d="M0 8H218M0 211H218V224H0Z" fill="white" stroke-width="2"/>
-  <use href="#pane" x="30" y="38"/><use href="#pane" x="110" y="38"/>
+  <use href="#pane" x="30" y="31"/><use href="#pane" x="110" y="31"/>
 </g>
 <g transform="translate(260 34) skewY(19.85)" stroke-width="3">
   <rect width="338" height="224" fill="#fff"/>
   <rect width="338" height="224" fill="#1a9e8f" fill-opacity=".115"/>
   <path d="M0 8H338M0 211H338V224H0Z" fill="white" stroke-width="2"/>
-  <path d="M4 12H134v164h-8v10h-13v-8h-8v7H82v-9H67v5H4Z" fill="#1a9e8f" opacity=".63" stroke="none"/>
-  <path d="M22 18v146m70-80v89m37-150v124" stroke="white" opacity=".18" stroke-width="6"/>
-  <path d="M242 56h70v154h-70Z" fill="#fff"/>
-  <path d="M250 64h54v146h-54Z" fill="#faf8f4" stroke-width="2"/>
-  <path d="M257 72h40v57h-40zM257 139h40v62h-40z" stroke-width="1.4"/>
-  <circle cx="255" cy="134" r="4" fill="#f5a623" stroke-width="2"/>
+  <path d="M242 48h70v176h-70Z" fill="#fff"/>
+  <path d="M250 56h54v168h-54Z" fill="#faf8f4" stroke-width="2"/>
+  <path d="M257 66h40v63h-40zM257 142h40v71h-40z" stroke-width="1.4"/>
+  <g transform="translate(257 135)">
+    <rect x="-2.5" y="-4" width="5" height="8" rx="2" fill="#8294a6" stroke-width="1.5"/>
+    <path d="M0 0l-2 2q0 1 2 1h7" stroke-width="3.6"/>
+    <path d="M-1 2.3h8" stroke="#dce6ec" stroke-width="1.2"/>
+  </g>
   <path d="M189 177h12v20h-12z" fill="white" stroke-width="1.5"/>
   <path d="M193 182v2m4-2v2m-4 5v2m4-2v2" stroke-width="1.4"/>
 </g>
 <g stroke-width="2.6">
   <path d="M42 130L260 34L598 156" stroke-width="6"/>
   <path d="M42 130V355M598 156V382" stroke-width="5"/>
-  <path d="M424 170l10-4 9 6-2 11-10 3-8-6Z" fill="white" stroke="none"/>
-  <circle cx="428" cy="174" r="2"/><circle cx="438" cy="178" r="2"/>
-  <circle cx="433" cy="176" r="23" stroke="#f5a623" stroke-width="5"/>
-  <path d="M441 154L467 74H637"/>
-  <path d="M94 345l86-32 110 33 97-8 96 50-100 48-117-31-37 4Z" fill="#fff"/>
-  <path d="M208 325l-44 18 80 29m84 23 59 18 40-19" stroke-width="1.4"/>
-  <ellipse cx="301" cy="333" rx="97" ry="16" fill="#1e2d4a" opacity=".13" stroke="none"/>
-  <path d="M244 182l58 21 50 139 11-4-48-143-65-21Z" fill="#f5a623"/>
-  <path d="M247 180l39 140 11-4-38-137Z" fill="#f5a623"/>
-  <path d="M275 257.4L339 277M283 286.7L349 307" stroke-width="5"/>
-  <path d="M246 179l-49 146 11 4 50-146Z" fill="#f5a623"/>
-  <path d="M300 198l-48 148 11 5 50-151Z" fill="#f5a623"/>
-  <path d="M239 208l55 20m-64 8 55 20m-65 8 55 20m-64 9 55 20" stroke-width="8"/>
-  <path d="M236 175l11-6 74 25-14 8-71-24Z" fill="#f5a623"/>
-  <path d="M310 189l18-105 26 5 4-15"/>
-  <path d="M329 58l63 22-4 15-64-22Z" fill="#1a9e8f"/>
-  <path d="M313 174l5-30" stroke-width="8"/>
-  <use href="#tin" x="370" y="344"/>
-  <use href="#tin" x="419" y="359"/>
-  <path d="M409 358l-10-32 8-3 10 35" fill="#f5a623"/>
-  <path d="M390 311l19-5 5 17-19 6Z" fill="white"/>
+  <!-- Drywall crack on the long wall. -->
+  <path d="M437 107l-5 21 8 17-13 20 4 15-12 18 5 11-6 21 8 13-9 21
+    m14-84 12 6 4 14"/>
 </g>
-<g stroke-width="1.6">
+
+<!-- Gather the furniture in the middle, leaving a path along the trim. -->
+<g fill="#1e2d4a" opacity=".15" stroke="none">
+  <path d="M180 337l88-36 206 73-94 53z"/>
+  <ellipse cx="165" cy="359" rx="38" ry="13"/>
+</g>
+<g stroke-width="2.6">
+  <!-- Sofa. The back and front rails follow the 23-foot wall. -->
+  <g transform="translate(-15 9)">
+    <use href="#foot" x="211" y="344"/>
+    <use href="#foot" x="361" y="398"/>
+    <use href="#foot" x="410" y="376"/>
+    <path fill="#117870" d="M255 298v-66q0-14 14-11l149 54q8 3 8 14v70l-66 28-155-56z"/>
+    <g transform="translate(263 224) skewY(19.85)">
+      <rect width="76" height="60" rx="10" fill="#1a9e8f"/>
+      <rect x="76" width="76" height="60" rx="10" fill="#1a9e8f"/>
+      <path d="M9 13q0-5 5-5h50m21 5q0-5 5-5h50" stroke="white" opacity=".55"/>
+      <path d="M37 28v4m76-4v4" stroke="#117870" stroke-width="4"/>
+    </g>
+    <path fill="#10756f" d="M204 312l159 57v19l-159-57z"/>
+    <path fill="#87d6c8" d="M207 300l55-24 151 54-55 24z"/>
+    <path fill="#55bdaf" d="M207 300l151 54v16l-151-54z"/>
+    <path d="M338 303l-55 24v15"/>
+    <use href="#arm" x="354" y="383" fill="#1a9e8f"/>
+    <path fill="#f5a623" d="M267 239q15 15 36 16-12 16-12 39-15-12-39-15 15-22 15-40Z"/>
+    <path stroke="white" d="M272 251q-1 10-10 24m31-14-8 23"/>
+    <use href="#arm" x="202" y="330" fill="#1a9e8f"/>
+  </g>
+  <!-- Three-legged end table. -->
+  <g transform="translate(0 18)" fill="#f5a623">
+    <path d="M143 304l-6 39h6l9-39m30 0 6 39h-6l-9-39m-13 0v29h6v-29"/>
+    <path d="M132 294v7a31 12 0 0 0 62 0v-7z"/>
+    <ellipse cx="163" cy="294" rx="31" ry="12" fill="#ffda85"/>
+  </g>
+
+  <!-- Armchair. -->
+  <g transform="translate(6 8)">
+    <use href="#foot" x="337" y="414"/>
+    <use href="#foot" x="394" y="435"/>
+    <use href="#foot" x="454" y="409"/>
+    <path fill="#d8831f" d="M330 385l70-30 62 21v21l-67 29-65-23Z"/>
+    <path fill="#f5a623" d="M390 375v-58q0-10 10-8l55 20q8 3 8 12v55l-65 29-5-12z"/>
+    <path fill="#ffcd6c" d="M383 361v-41q0-12 12-9l48 18q9 3 9 13v39z"/>
+    <path d="M391 324q0-5 6-3l42 15" stroke="white" opacity=".75"/>
+    <use href="#arm" x="329" y="401" fill="#f5a623"/>
+    <path fill="#ffda85" d="M345 376l42-19 51 19-43 19z"/>
+    <path fill="#f5a623" d="M345 376l50 19v14l-50-18z"/>
+    <use href="#arm" x="389" y="423" fill="#f5a623"/>
+    <path d="M406 427l56-26v-50q0-10-9-12l-5 1v15l-42 19Z" fill="#e89222"/>
+    <path d="M407 390l49-22" stroke="#f5a623"/>
+  </g>
+</g>
+
+<!-- Align the trim label and dimensions with the room. -->
+<g stroke-width="2.2">
+  <path d="M115 55v16l32 22v60M441 46v24l27 15v47l-33 21M577 113v17l-39 27v91
+    M326 182v37l25 61M94 304v25"/>
+  <use href="#pin" x="147" y="153"/>
+  <use href="#pin" x="435" y="153"/>
+  <use href="#pin" x="538" y="248"/>
+  <use href="#pin" x="351" y="280"/>
+  <use href="#pin" x="94" y="325"/>
+</g>
+<g stroke-width="1.8">
   <path d="M40 395l338 122m-337-130v16m337 106v16M405 513l199-89m-199 81v16m199-105v16M17 132v219m-8-219h16M9 351h16"/>
 </g>
-<g font-family="sans-serif" font-size="24" font-weight="bold" fill="#1e2d4a" stroke="none" text-anchor="middle">
-  <text x="552" y="65">Fix nail holes</text>
+<g font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#1e2d4a" stroke="none" text-anchor="middle">
+  <text x="115" y="44">2 windows</text>
+  <text x="441" y="36">Fix drywall crack</text>
+  <text x="577" y="103">1 door</text>
+  <text x="326" y="171">Setup</text>
+  <text transform="translate(132 281) rotate(-23.77)">Baseboard</text>
   <g transform="translate(205 455) rotate(19.85)"><rect x="-37" y="-17" width="74" height="34" fill="#faf8f4"/><text y="8">23 ft</text></g>
   <g transform="translate(502 470) rotate(-24)"><rect x="-37" y="-17" width="74" height="34" fill="#faf8f4"/><text y="8">10 ft</text></g>
   <g transform="translate(17 240) rotate(-90)"><rect x="-30" y="-16" width="60" height="32" fill="#faf8f4"/><text y="8">9 ft</text></g>

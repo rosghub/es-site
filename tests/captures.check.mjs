@@ -33,20 +33,26 @@ test("reviewed captures are metadata-free PNGs at their stated sizes", () => {
   }
 });
 
-test("home introduces the room before showing the app below the hero", () => {
+test("home pairs the measured room with its editor before the founder story", () => {
   const html = page("paint-estimate-app");
-  const [hero, example] = html.split('id="hero"')[1].split("</section>");
+  const [hero, editor, story] = html.split('id="hero"')[1].split("</section>");
   assert.ok(hero.includes("/maple-room.svg"));
-  assert.ok(!hero.includes("/captures/"));
-  assert.ok(example.includes(captures.livingRoomRepair.src));
-  assert.ok(
-    example.indexOf("<figcaption") > example.indexOf(captures.livingRoomRepair.src),
-  );
+  assert.match(hero, /setup and prep/);
+  assert.match(editor, /href="\/paint-estimate-app\/estimating"/);
+  assert.ok(editor.includes(captures.roomSetup.src));
+  assert.match(editor, /\$233/);
+  assert.doesNotMatch(editor, /Screen description/);
+  assert.ok(story.includes('id="founder-title"'));
+  const room = readFileSync("dist/maple-room.svg", "utf8");
+  for (const label of [
+    "23 ft", "10 ft", "9 ft", "2 windows", "1 door",
+    "Baseboard", "Setup", "Fix drywall crack",
+  ]) assert.ok(room.includes(label), label);
 });
 
 // Slots without a reviewed capture keep their text description.
 const placements = {
-  "paint-estimate-app": [["livingRoomRepair"], 0],
+  "paint-estimate-app": [["roomSetup"], 0],
   "paint-estimate-app/estimating": [
     ["missingHeight", "measuredRoom", "pricingSummary"],
     0,

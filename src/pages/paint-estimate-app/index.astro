@@ -44,7 +44,7 @@ const steps = [
       <h1>Price the job while you’re in the room.</h1>
       <p>
         A paint estimate app for contractors. Enter room measurements on
-        your phone, price the prep at your rates and send a proposal on site.
+        your phone, price setup and prep at your rates and send a proposal on site.
       </p>
       <div class="actions">
         <a class="button" href="#download">
@@ -58,23 +58,28 @@ const steps = [
         src="/maple-room.svg"
         width="660"
         height="540"
-        alt="Living room, 23 by 10 feet with a 9-foot ceiling. Two nail holes need filling beside the door."
+        alt="Living room, 23 by 10 feet with a 9-foot ceiling. Count two windows, one door and the baseboard. Include moving the couch, chair and end table to the center and fixing the drywall crack."
       />
     </div>
   </section>
   <section class="wrap grid hero-capture">
     <div>
-      <h2>Did you count the nail holes?</h2>
+      <h2>Did you count setup and repairs?</h2>
       <p>
-        The two holes beside the door take an hour to fill and sand.
-        Add that hour under Repairs so you get paid for the prep as well
-        as the painting.
+        Enter the room dimensions, then add the walls, baseboards, two windows
+        and one door as paint items.
+      </p>
+      <p>
+        Moving the furniture takes two hours. Fixing the drywall crack takes
+        another hour and $8 in materials. At $75 an hour, that’s $233 to
+        include before the first coat.
       </p>
       <p><a href={estimating}>See how to price the room</a></p>
     </div>
     <Capture
-      takeaway="One hour of labor plus $3 in materials adds $43 to the bid."
-      image={captures.livingRoomRepair}
+      image={captures.roomSetup}
+      sizes="(max-width: 26rem) calc(100vw - 40px), 23rem"
+      takeaway="Eggshell for the walls, satin enamel for the baseboards."
     />
   </section>
   <section class="white origin" id="founder-title">
@@ -228,6 +233,10 @@ const steps = [
   }
   .hero-capture :global(.capture) {
     grid-column: 7/12;
+    place-self: center;
+  }
+  .hero-capture :global(.shot img) {
+    width: 23rem;
   }
   .hero p {
     font-size: clamp(1.125rem, 1.5vw, 1.32rem);
