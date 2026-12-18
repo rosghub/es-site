@@ -418,3 +418,19 @@ Pass 2. Reviewed the shorter grip and highlight in Chrome at 320, 390,
 768 and 1440px. The bend reads best on desktop. At phone size the dark
 silhouette stays separate from the gold marker. No overflow with doubled
 text or at 720px. Keyboard focus and the estimating link still work.
+
+Home — seating in the measured room
+
+Pass 1. Lowering the old arms alone leaves a triangular gap under the
+chair cushion and a step above the side panel. Instead, join each inner
+arm to the seat and give each outer arm one continuous side. Keep the
+teal and gold upholstery, navy outlines, horizontal labels, type, copy
+and spacing. Check the arm heights against the slope of each front rail.
+
+Pass 2. In the enlarged view, the far sofa arm crossed the cushion
+and the chair side rose above the grip. Matched the inner edges to
+the seat seams, placed the pillow in front and removed the stepped
+side. Retested in Chrome at 320, 390, 768 and 1440px. The armrests
+meet the cushions and the feet sit under the rails. No overflow with
+doubled text or at 720px. Keyboard focus remained visible and an
+emulated tap opened Estimating. Physical devices were not tested.

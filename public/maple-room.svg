@@ -19,10 +19,12 @@
   <g id="foot" fill="#1e2d4a">
     <path d="M-4-13h9L3 0H-3Z"/>
   </g>
-  <g id="arm" stroke-width="2.5">
-    <path d="M0 0v-34q0-6 6-9l49-22q9-4 15 3v36L15 0Z"/>
-    <path d="M0-34q0-7 7-5l5 2q4 2 4 8V5L0 0Z"/>
-    <path d="M14-35l51-23" stroke="white" opacity=".6"/>
+  <!-- Rounded front of each upholstered arm, anchored at the front foot. -->
+  <path id="arm-front" d="M0 0v-34q0-8 8-5t8 10V6Z"/>
+  <g id="outer-arm">
+    <path d="M0-34q0-6 7-9l48-21q17-6 17 9v36L16 6Z"/>
+    <path d="M14-35l51-22" stroke="white" opacity=".55"/>
+    <use href="#arm-front"/>
   </g>
 </defs>
 <path d="M30 368L263 271L634 390L376 508Z" fill="#1e2d4a" stroke="none" opacity=".10"/>
@@ -78,14 +80,18 @@
       <path d="M9 13q0-5 5-5h50m21 5q0-5 5-5h50" stroke="white" opacity=".55"/>
       <path d="M37 28v4m76-4v4" stroke="#117870" stroke-width="4"/>
     </g>
-    <path fill="#10756f" d="M204 312l159 57v19l-159-57z"/>
-    <path fill="#87d6c8" d="M207 300l55-24 151 54-55 24z"/>
-    <path fill="#55bdaf" d="M207 300l151 54v16l-151-54z"/>
-    <path d="M338 303l-55 24v15"/>
-    <use href="#arm" x="354" y="383" fill="#1a9e8f"/>
+    <path fill="#10756f" d="M218 319l136 49v17l-136-49z"/>
+    <path fill="#87d6c8" d="M218 304l55-24 136 49-55 24z"/>
+    <path fill="#55bdaf" d="M218 304l136 49v15l-136-49z"/>
+    <path d="M341 304.5l-55 24v15"/>
+    <g fill="#1a9e8f">
+      <path d="M202 296q0-6 7-9l48-21q16-6 16 7v7l-55 24Z"/>
+      <path d="M216 295l51-22" stroke="white" opacity=".55"/>
+      <use href="#arm-front" x="202" y="330"/>
+      <use href="#outer-arm" x="354" y="385"/>
+    </g>
     <path fill="#f5a623" d="M267 239q15 15 36 16-12 16-12 39-15-12-39-15 15-22 15-40Z"/>
     <path stroke="white" d="M272 251q-1 10-10 24m31-14-8 23"/>
-    <use href="#arm" x="202" y="330" fill="#1a9e8f"/>
   </g>
   <!-- Three-legged end table. -->
   <g transform="translate(0 18)" fill="#f5a623">
@@ -99,16 +105,18 @@
     <use href="#foot" x="337" y="414"/>
     <use href="#foot" x="394" y="435"/>
     <use href="#foot" x="454" y="409"/>
-    <path fill="#d8831f" d="M330 385l70-30 62 21v21l-67 29-65-23Z"/>
+    <path fill="#d8831f" d="M345 391l44 16v16l-44-16Z"/>
     <path fill="#f5a623" d="M390 375v-58q0-10 10-8l55 20q8 3 8 12v55l-65 29-5-12z"/>
     <path fill="#ffcd6c" d="M383 361v-41q0-12 12-9l48 18q9 3 9 13v39z"/>
     <path d="M391 324q0-5 6-3l42 15" stroke="white" opacity=".75"/>
-    <use href="#arm" x="329" y="401" fill="#f5a623"/>
-    <path fill="#ffda85" d="M345 376l42-19 51 19-43 19z"/>
-    <path fill="#f5a623" d="M345 376l50 19v14l-50-18z"/>
-    <use href="#arm" x="389" y="423" fill="#f5a623"/>
-    <path d="M406 427l56-26v-50q0-10-9-12l-5 1v15l-42 19Z" fill="#e89222"/>
-    <path d="M407 390l49-22" stroke="#f5a623"/>
+    <path fill="#ffda85" d="M345 376l42-19 44 16-42 19z"/>
+    <path fill="#f5a623" d="M345 376l44 16v15l-44-16z"/>
+    <g fill="#f5a623">
+      <path d="M329 367q0-6 7-9l35-15q16-6 16 7v7l-42 19Z"/>
+      <path d="M343 366l38-16" stroke="white" opacity=".55"/>
+      <use href="#arm-front" x="329" y="401"/>
+      <use href="#outer-arm" x="389" y="423"/>
+    </g>
   </g>
 </g>
 
