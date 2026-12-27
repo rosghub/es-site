@@ -57,6 +57,10 @@ const placements = {
     ["missingHeight", "measuredRoom", "pricingSummary"],
     0,
   ],
+  "paint-estimate-app/quick-estimates": [
+    ["livingRoom", "heightField", "livingRoomRepair"],
+    1,
+  ],
   "paint-estimate-app/projects": [["customerProposal", "crewWorkOrder"], 0],
   "paint-estimate-app/payments": [["checkReceipt"], 0],
   "paint-estimate-app/teams": [[], 1],

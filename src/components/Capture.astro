@@ -4,10 +4,12 @@
 // With both, the description covers the part that is still missing.
 const {
   takeaway,
+  note,
   format = "portrait",
   open = false,
   image,
   sizes,
+  priority = false,
 } = Astro.props;
 const described = Astro.slots.has("default");
 const wide = image && image.width > image.height;
@@ -26,13 +28,15 @@ const card = image?.card;
         width={image.width}
         height={image.height}
         alt={image.alt}
-        loading="lazy"
+        loading={priority ? "eager" : "lazy"}
+        fetchpriority={priority ? "high" : undefined}
         decoding="async"
       />
     )
   }
   <figcaption>
     <span>{takeaway}</span>
+    {note && <p>{note}</p>}
     {
       described && (
         <details open={open}>
@@ -109,6 +113,10 @@ const card = image?.card;
   }
   figcaption > span {
     font-weight: 650;
+  }
+  figcaption > p {
+    margin-top: 4px;
+    font-size: 1rem;
   }
   details {
     font-size: 1rem;

@@ -2,6 +2,9 @@
 import Base from "./layouts/Base.astro";
 import Capture from "./components/Capture.astro";
 import { captures } from "./config/captures.mjs";
+import ReviewNotes from "./components/ReviewNotes.astro";
+import Steps from "./components/Steps.astro";
+import Walkthrough from "./components/Walkthrough.astro";
 ---
 
 <Base
@@ -50,7 +53,22 @@ import { captures } from "./config/captures.mjs";
     >
       Landscape desktop spreadsheet shown beside this phone.
     </Capture>
+    <h2>Feature page steps</h2>
+    <Steps
+      steps={[
+        ["Measure the room", "Enter length, width and height."],
+        ["Add the repair", "Give the nail holes their own item."],
+      ]}
+    />
+    <h2>Feature page drawing</h2>
+    <div style="max-width:480px">
+      <Walkthrough pass="first" />
+      <Walkthrough pass="second" />
+    </div>
   </section>
+  <ReviewNotes
+    notes={[["VERIFY: example", "Questions for the owner stay out of production."]]}
+  />
 </Base>
 <style>
   h2 {

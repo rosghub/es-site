@@ -450,3 +450,46 @@ and excludes Repairs. The small labels are also covered in the copy.
 No overflow at 720px or with doubled text. The pricing link showed a
 keyboard outline and opened Estimating on an emulated tap. Physical
 phones and other browsers were not tested.
+
+Quick Estimates — first feature page and shared layout
+
+Pass 1. The task: a painter in a customer's house decides whether this app
+keeps up with a walkthrough. Five more feature pages will reuse the frame.
+Compare
+  A [centered pitch] / [six icon cards] / [screens in a row] / [questions]
+  B [H1 and actions | room editor] / [three short outcomes]
+    [the room, measured] / [first pass | second pass on one floor plan]
+    [numbered steps | height field] / [repair | its own line] / [questions]
+A is quick to fill but every feature would look alike and the cards say
+little about a room. Choose B. The floor plan is the one distinctive
+drawing here: the same four Maple Street rooms, walked once to listen and
+once to measure. Other features replace it with evidence of their own.
+
+Keep ink #1e2d4a, muted #4e5f7a, gold #f5a623, teal #1a9e8f, paper #faf8f4
+and white #ffffff. Gold marks the first route and repairs, teal the
+measured trim. Archivo headings and Commissioner copy stay left aligned on
+the 12 columns. Number only the steps, because they happen in order. Put
+the check, questions and related links on one shared 4 | 7 column split so
+the lower page scans as a list. On phones the actions come before the room
+editor, and each drawing sits above the pass it explains.
+
+Changed in review: three gold-topped cards under the hero repeated the
+home page's three document views, so the outcomes use plain columns. A
+second full phone beside the steps would repeat the hero, so crop the
+existing height capture to its three fields. Leave room defaults as a
+described slot until an unretouched capture exists.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for 200% zoom reflow from 1440, and with text at 200%.
+No page scrolls sideways. The 19rem placeholder at 320 was 4px wider than
+the column, so the visual slot now uses a single minmax track. At 768 the
+three outcomes squeezed into uneven columns, so they stay in three columns
+only above 44rem. The first-pass notes sat on the gold route, so they moved
+into the living room. Related links used the font shorthand and lost the
+narrow Archivo cut, so width is set separately. The breadcrumb wraps the
+feature name as a whole. Tab and Shift+Tab showed a 3px outline on every
+main-content stop. Enter opened the last question. Get the App reached the
+download section by click and by tap. The page and FAQ still work without
+JavaScript. The hub link opened the page and Back to the Paint Estimate App
+returned home at 390 and 1440. Physical phones and other browsers were not
+tested. Production builds omit the review list.

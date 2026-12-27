@@ -56,6 +56,12 @@ export const captures = {
     1600,
     "EstimateSync living room setup reading 23 by 10 by 0 feet. The Height field shows 0 ft with an amber underline. Below it are 2 hours of setup, Quick Add counts for windows, closets and doors, baseboard, chair rail and crown molding options, and a Done button.",
   ),
+  heightField: shot(
+    "maple-height-field",
+    1080,
+    604,
+    "EstimateSync living room dimensions reading 23 by 10 by 0 feet. Length is 23 ft and width is 10 ft. The Height field shows 0 ft with an amber underline.",
+  ),
   measuredRoom: shot(
     "maple-measured-room",
     1080,

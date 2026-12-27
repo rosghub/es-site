@@ -1,0 +1,43 @@
+---
+// Open questions for the owner, shown in preview and staging only.
+// Production builds leave them out.
+const { notes = [] } = Astro.props;
+---
+
+{
+  __SITE_MODE__ !== "production" && notes.length > 0 && (
+    <aside class="wrap" aria-labelledby="review-notes">
+      <h2 id="review-notes">To confirm before publishing</h2>
+      <p>This list appears in previews only.</p>
+      <ul>
+        {notes.map(([label, note]) => (
+          <li>
+            <strong>[{label}]</strong> {note}
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
+<style>
+  aside {
+    margin-block: 48px;
+    padding: clamp(20px, 3vw, 36px);
+    border: 2px dashed var(--ink);
+    background: white;
+    font-size: 1rem;
+  }
+  h2 {
+    font-size: 1.6rem;
+  }
+  p {
+    margin-top: 8px;
+  }
+  ul {
+    margin: 20px 0 0;
+    padding-left: 1.2em;
+  }
+  li + li {
+    margin-top: 12px;
+  }
+</style>

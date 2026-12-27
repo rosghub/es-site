@@ -1,0 +1,33 @@
+import { home, estimating } from "./site.mjs";
+
+// The six feature pages. Until a feature has its own page, `href` points to
+// the closest live page. When the page is ready, change `href` to it and add
+// a `summary`, which also lists the feature on the home page.
+export const features = {
+  quick: {
+    label: "Designed for Quick Estimates",
+    href: home + "/quick-estimates",
+    summary:
+      "Add rooms, surfaces, repairs and photos while the job is in front of you.",
+  },
+  mistakes: {
+    label: "Catch Mistakes Before You Send",
+    href: estimating,
+  },
+  calculations: {
+    label: "Industry-Trusted Calculations",
+    href: home + "/how-to-price-a-painting-job",
+  },
+  workspace: {
+    label: "CRM & Workspace Integration",
+    href: "/docs/guide/integrations",
+  },
+  documents: {
+    label: "Configurable Estimates and Invoices",
+    href: home + "/account-settings",
+  },
+  payments: {
+    label: "Payment Requests",
+    href: home + "/payments",
+  },
+};

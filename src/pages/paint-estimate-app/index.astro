@@ -6,6 +6,7 @@ import Profit from "../../components/Profit.astro";
 import Sketch from "../../components/Sketch.astro";
 import { job as j, rooms, money } from "../../config/job.mjs";
 import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
 import { home, estimating, sample } from "../../config/site.mjs";
 const steps = [
   [
@@ -114,6 +115,16 @@ const steps = [
         </a>
       ))}
     </div>
+    <ul class="features">
+      {Object.values(features)
+        .filter((feature) => feature.summary)
+        .map(({ label, href, summary }) => (
+          <li>
+            <a href={href}>{label}</a>
+            <p>{summary}</p>
+          </li>
+        ))}
+    </ul>
   </section>
   <section class="block math" id="estimating-app">
     <div class="wrap grid">
@@ -279,6 +290,29 @@ const steps = [
   .steps :global(svg) {
     width: 112px;
     margin-bottom: 20px;
+  }
+  .features {
+    list-style: none;
+    margin: 48px 0 0;
+    padding: 0;
+  }
+  .features li {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 4px 32px;
+    align-items: baseline;
+    max-width: none;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+  }
+  .features li + li {
+    margin-top: 24px;
+  }
+  .features a {
+    font-weight: 650;
+  }
+  .features p {
+    margin: 0;
   }
   .math {
     background: color-mix(in srgb, var(--teal) 10%, white);

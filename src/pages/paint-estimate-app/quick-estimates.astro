@@ -1,0 +1,246 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import Capture from "../../components/Capture.astro";
+import Diagram from "../../components/Diagram.astro";
+import Walkthrough from "../../components/Walkthrough.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { iosAvailable } from "../../config/stores.mjs";
+
+const page = {
+  feature: features.quick,
+  title: "Quick Room-by-Room Painting Estimates | EstimateSync",
+  description:
+    "Build a painting estimate room by room. Add surfaces, repairs and photos during the walkthrough, then review the scope.",
+  headline: "A room-by-room estimate app built for the walkthrough.",
+  intro:
+    "Add rooms, surfaces, repairs and photos while the job is in front of you. EstimateSync helps you turn the walkthrough into a clear painting estimate without rebuilding your notes at the end of the day.",
+  tagline: "Less retyping. More of the job captured.",
+  hero: {
+    image: captures.livingRoom,
+    takeaway:
+      "Real room editor: dimensions, repairs and painting stay together.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomes: [
+    [
+      "Keep the room together",
+      "Put the surfaces, repair scope and photos in the context of the room where the work happens.",
+    ],
+    [
+      "Make small extras visible",
+      "List the additional repair or trim item instead of trying to remember it after the visit.",
+    ],
+    [
+      "Review before you quote",
+      "Move from individual rooms to the job summary before a number goes to the customer.",
+    ],
+  ],
+  steps: [
+    [
+      "Start the project",
+      "Create the customer and project, then add the first room.",
+    ],
+    [
+      "Capture the work",
+      "Add painting surfaces, repairs, notes and photos as you walk.",
+    ],
+    [
+      "Measure and adjust",
+      "Enter dimensions and check the rates and scope against the actual conditions.",
+    ],
+    [
+      "Review the whole job",
+      "Look at each room and the summary, resolve missing inputs, then prepare the customer document.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.heightField,
+    takeaway: "The height is still missing.",
+  },
+  check: {
+    title: "The small-item test",
+    copy: "Before you leave a room, ask: did I capture every surface, the repairs and the exceptions? A quick estimate that omits one of those can be slower to fix than a careful estimate was to write.",
+  },
+  questions: [
+    [
+      "Does quick estimating mean the app chooses my price?",
+      "No. You supply the scope, measurements and pricing assumptions. EstimateSync helps organize and calculate them; it does not replace a site inspection or your judgment.",
+    ],
+    [
+      "Can I include repairs and photos with painting?",
+      "Yes. You can add repairs and photos alongside painting work so the room record reflects more than walls and ceilings.",
+    ],
+    [
+      "Is this useful for handymen and remodelers?",
+      "Yes, particularly when painting and repair work are part of the same visit. These pages focus on that workflow, not on full construction takeoff or trade-specific remodeling assemblies.",
+    ],
+    [
+      "How do I try the app?",
+      iosAvailable
+        ? "Get EstimateSync from the App Store or Google Play."
+        : "Get the Android app on Google Play. For iPhone, enter your email under Join iOS waitlist.",
+    ],
+  ],
+  related: [features.mistakes, features.calculations, features.documents],
+  closing: { title: "Try the workflow on a job you understand" },
+  notes: [
+    [
+      "VERIFY: call to action",
+      "The source copy asks for a private beta request at /beta/ and says iPhone availability is not confirmed. Neither /beta/ nor /beta/thanks/ is a page on the live site, and this site now offers Google Play and an iOS email list. This page uses the current offer in the hero, the last FAQ answer, the closing section and the search description. Confirm which offer is right.",
+    ],
+    [
+      "VERIFY: setup instructions",
+      "Confirm the current install instructions. The closing link opens the Project Editor guide because the source’s “invite and setup guide” does not exist yet. The page makes no promise about reply times.",
+    ],
+    [
+      "VERIFY: timing claims",
+      "Time how long it takes to add a room or a photo before using a number of seconds in ads. The page makes no such claim.",
+    ],
+    [
+      "RYAN: room defaults image",
+      "The supplied video frame has labels pasted over hidden values, which the site’s image rules do not allow, so the page shows a description in that slot. Provide a clean capture of Room Defaults and Add Your First Room from the fictional Maple Street job.",
+    ],
+    [
+      "RYAN: founder name",
+      "The closing section uses your full name, as supplied. The rest of the site says Ryan.",
+    ],
+    [
+      "RYAN: related links",
+      "The other five features link to the closest live page until each has its own.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <FeatureSection
+    title="An on-site painting estimate starts with the room, not the total"
+  >
+    <p>
+      A bedroom with walls only is not the same job as a bedroom with a ceiling,
+      baseboards, doors and repairs. Start by naming the room, then build the
+      work inside it. That keeps your price tied to the scope rather than to a
+      single number you have to defend later.
+    </p>
+    <p>
+      EstimateSync calculates ceiling area, wall area and perimeter from the
+      room dimensions. Add the surfaces you are painting and give prep or
+      repairs their own place in the estimate. A room name is a useful start;
+      measurements and a complete scope make it useful for pricing.
+    </p>
+    <Diagram slot="visual" />
+  </FeatureSection>
+  <section class="block passes">
+    <div class="wrap">
+      <h2>Use a two-pass walkthrough to stay in the conversation</h2>
+      <div class="pair">
+        <div>
+          <Walkthrough pass="first" />
+          <p>
+            <strong>On the first pass,</strong> listen to what the customer wants.
+            Capture room names, photos and notes about the work.
+          </p>
+        </div>
+        <div>
+          <Walkthrough pass="second" />
+          <p>
+            <strong>On the second pass,</strong> work through dimensions, doors,
+            windows, trim and repairs. You can collect the detail without asking
+            the customer to stand beside you for every measurement.
+          </p>
+        </div>
+      </div>
+      <p>
+        This is a workflow you can use with the app, not an automatic
+        inspection. You still decide what is included, what needs a closer look
+        and which assumptions belong in writing.
+      </p>
+    </div>
+  </section>
+  <Fragment slot="details">
+    <FeatureSection title="A quick estimate should still explain the work">
+      <p>
+        Add a repair as its own item rather than burying it in the wall-painting
+        price. If a customer asks for another door or a small patch, capture it
+        before you leave that room. Photos help preserve what you saw; clear
+        wording explains what you agreed to do.
+      </p>
+      <p>
+        Painters can keep walls, ceilings and trim organized. Remodelers who
+        paint can separate finishing work from repairs. Handymen can list a
+        small repair alongside the measured painting work without pretending the
+        whole project has one production rate.
+      </p>
+      <Capture
+        slot="visual"
+        image={captures.livingRoomRepair}
+        takeaway="Filling the nail holes is its own item."
+      />
+    </FeatureSection>
+    <div class="wrap"><hr /></div>
+    <FeatureSection
+      title="Saved room defaults give you a starting point, not a final answer"
+      flip
+    >
+      <p>
+        The room-defaults screen gives new rooms a consistent starting point.
+        Check those defaults against the actual job: a high ceiling, tight
+        furniture layout or damaged surface may need different assumptions.
+        Reusing your setup is helpful; reusing it without looking is not.
+      </p>
+      <p>
+        Follow the room entry with a dimension check and a rate review. Then
+        choose how to present the scope to the customer. Speed matters most when
+        it leaves you with a complete, reviewable estimate.
+      </p>
+      <Capture
+        slot="visual"
+        takeaway="New rooms start from these defaults."
+        open
+      >
+        Portrait phone on the Rooms tab of the Maple Street project before any
+        rooms are added. Crop from the Room Defaults card, with setup time and
+        two coats for ceiling, walls and trim, through the Add Your First Room
+        button so the painter sees what each new room starts with.
+      </Capture>
+    </FeatureSection>
+  </Fragment>
+  <Fragment slot="closing">
+    <p>
+      EstimateSync was shaped by Ryan Owsiany’s painting-estimating work and
+      built with a local developer. Check the{" "}
+      <a href="/docs/guide/project-editor">setup instructions</a> and use your first
+      estimate to test whether the workflow fits your business.
+    </p>
+    <p>
+      Start with a fictional customer while you learn the app. Confirm your
+      rates, document settings and payment workflow before sending real customer
+      documents.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .passes {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .passes h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+    max-width: 22ch;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 40px clamp(32px, 6vw, 88px);
+    margin-block: 40px;
+  }
+  .pair strong {
+    color: var(--ink);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+</style>

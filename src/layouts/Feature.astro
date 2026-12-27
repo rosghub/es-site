@@ -1,0 +1,299 @@
+---
+// The shared frame for feature pages. A page supplies its copy as props and
+// its illustrated sections as FeatureSection components. Sections in the
+// default slot sit above the steps and those in `details` sit below them.
+// See src/pages/paint-estimate-app/quick-estimates.astro for a full example.
+import Base from "./Base.astro";
+import Capture from "../components/Capture.astro";
+import FAQ from "../components/FAQ.astro";
+import ReviewNotes from "../components/ReviewNotes.astro";
+import Steps from "../components/Steps.astro";
+import Stores from "../components/Stores.astro";
+import { home, origin } from "../config/site.mjs";
+import { features } from "../config/features.mjs";
+
+const {
+  feature,
+  title,
+  description,
+  headline,
+  intro,
+  tagline,
+  hero,
+  outcomes,
+  steps,
+  stepsTitle = "How it works, one step at a time",
+  stepsCapture,
+  check,
+  questions,
+  related,
+  relatedTitle = "The next part of a better estimate",
+  closing,
+  notes,
+} = Astro.props;
+const hub = "Paint Estimate App";
+const others = Object.values(features).filter(
+  (item) => item !== feature && !related.includes(item),
+);
+const structuredData = {
+  "@type": ["WebPage", "FAQPage"],
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      [hub, home],
+      [feature.label, feature.href],
+    ].map(([name, path], i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name,
+      item: origin + path,
+    })),
+  },
+  mainEntity: questions.map(([name, text]) => ({
+    "@type": "Question",
+    name,
+    acceptedAnswer: { "@type": "Answer", text },
+  })),
+};
+---
+
+<Base {title} {description} {structuredData} customDownload>
+  <div class="feature">
+    <section class="wrap hero">
+      <nav aria-label="Breadcrumb">
+        <ol>
+          <li><a href={home}>{hub}</a></li>
+          <li aria-current="page">{feature.label}</li>
+        </ol>
+      </nav>
+      <div class="grid">
+        <div>
+          <h1>{headline}</h1>
+          <p class="lead">{intro}</p>
+          <p class="tagline">{tagline}</p>
+          <div class="actions">
+            <a class="button" href="#download">Get the App</a>
+            <a href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+        <Capture
+          {...hero}
+          priority
+          sizes="(max-width: 26rem) calc(100vw - 40px), 22rem"
+        />
+      </div>
+    </section>
+    <section class="white block">
+      <div class="wrap outcomes">
+        {
+          outcomes.map(([name, copy]) => (
+            <div>
+              <h2>{name}</h2>
+              <p>{copy}</p>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+    <slot />
+    <section class="white block" id="how-it-works">
+      <div class="wrap grid how">
+        <div>
+          <h2>{stepsTitle}</h2>
+          <Steps {steps} />
+        </div>
+        <Capture {...stepsCapture} />
+      </div>
+    </section>
+    <slot name="details" />
+    <section class="white block">
+      <div class="wrap grid index">
+        <h2>{check.title}</h2>
+        <p class="check">{check.copy}</p>
+      </div>
+    </section>
+    <FAQ id="faq" title="Frequently asked questions" {questions} />
+    <section class="white block">
+      <div class="wrap grid index">
+        <h2>{relatedTitle}</h2>
+        <nav aria-label="Related features">
+          <ul class="related">
+            {
+              related.map(({ label, href }) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+          <ul class="others">
+            {
+              others.map(({ label, href }) => (
+                <li>
+                  <a href={href}>{label}</a>
+                </li>
+              ))
+            }
+            <li><a href={home}>Back to the {hub}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+    <section id="download" class="dark block" tabindex="-1">
+      <div class="wrap grid closing">
+        <div>
+          <h2>{closing.title}</h2>
+          <slot name="closing" />
+        </div>
+        <Stores placement="feature" />
+      </div>
+    </section>
+    <ReviewNotes {notes} />
+  </div>
+</Base>
+<style>
+  .hero {
+    padding-block: 24px clamp(48px, 5vw, 80px);
+  }
+  .hero nav {
+    font-size: 1rem;
+    margin-bottom: clamp(24px, 3vw, 40px);
+  }
+  .hero ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hero li + li {
+    color: var(--muted);
+  }
+  .hero li:first-child::after {
+    content: "/";
+    margin-left: 12px;
+    color: var(--muted);
+  }
+  .hero .grid > div {
+    grid-column: 1/8;
+  }
+  .hero .grid > :global(.capture) {
+    grid-column: 8/-1;
+    justify-self: center;
+  }
+  .hero .grid > :global(.shot img) {
+    width: 22rem;
+  }
+  h1 {
+    font-size: clamp(2.7rem, 5.4vw, 5rem);
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.32rem);
+    max-width: 46ch;
+    margin-top: 24px;
+  }
+  .tagline {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero .actions {
+    margin-top: 32px;
+  }
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px clamp(24px, 5vw, 72px);
+  }
+  .outcomes h2 {
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    font-weight: 750;
+  }
+  .outcomes p {
+    margin-top: 12px;
+  }
+  .how > div {
+    grid-column: 1/8;
+  }
+  .how h2 {
+    margin-bottom: 32px;
+  }
+  .how > :global(.capture) {
+    grid-column: 8/-1;
+    justify-self: center;
+  }
+  .index {
+    align-items: start;
+  }
+  .index h2 {
+    grid-column: span 4;
+  }
+  .index > :not(h2) {
+    grid-column: 6/-1;
+    margin-top: 0;
+  }
+  .index h2,
+  .feature :global(#faq h2),
+  .how h2,
+  .closing h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .check {
+    color: var(--ink);
+    font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+    line-height: 1.45;
+  }
+  .related,
+  .others {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .related li {
+    border-top: 1px solid var(--rule);
+    max-width: none;
+  }
+  .related a {
+    display: block;
+    padding-block: 20px;
+    font-family: Archivo, sans-serif;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    font-weight: 750;
+    line-height: 1.1;
+    font-variation-settings: "wdth" 82;
+    letter-spacing: -0.04em;
+  }
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 1rem;
+  }
+  .others a {
+    display: block;
+    padding-block: 10px;
+  }
+  .closing > div:first-child {
+    grid-column: 1/7;
+  }
+  .closing > :global(.stores) {
+    grid-column: 7/-1;
+    justify-self: end;
+  }
+  @media (max-width: 44rem) {
+    .outcomes {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 52rem) {
+    .hero .grid > :global(.capture),
+    .how > :global(.capture) {
+      align-self: center;
+    }
+    .index {
+      gap: 24px;
+    }
+  }
+</style>
