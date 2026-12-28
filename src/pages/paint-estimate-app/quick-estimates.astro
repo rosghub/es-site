@@ -3,6 +3,7 @@ import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
 import Diagram from "../../components/Diagram.astro";
+import PhoneScreens from "../../components/PhoneScreens.astro";
 import Walkthrough from "../../components/Walkthrough.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
@@ -99,8 +100,8 @@ const page = {
       "Time how long it takes to add a room or a photo before using a number of seconds in ads. The page makes no such claim.",
     ],
     [
-      "RYAN: room defaults image",
-      "The supplied video frame has labels pasted over hidden values, which the site’s image rules do not allow, so the page shows a description in that slot. Provide a clean capture of Room Defaults and Add Your First Room from the fictional Maple Street job.",
+      "RYAN: room defaults captures",
+      "The three Room Defaults screens came from the owner’s phone. Private shop production rates were replaced with published slow-end figures before the captures were added. Confirm those published figures and the rest of the visible settings before publication.",
     ],
     [
       "RYAN: founder name",
@@ -180,33 +181,43 @@ const page = {
       />
     </FeatureSection>
     <div class="wrap"><hr /></div>
-    <FeatureSection
-      title="Saved room defaults give you a starting point, not a final answer"
-      flip
-    >
-      <p>
-        The room-defaults screen gives new rooms a consistent starting point.
-        Check those defaults against the actual job: a high ceiling, tight
-        furniture layout or damaged surface may need different assumptions.
-        Reusing your setup is helpful; reusing it without looking is not.
-      </p>
-      <p>
-        Follow the room entry with a dimension check and a rate review. Then
-        choose how to present the scope to the customer. Speed matters most when
-        it leaves you with a complete, reviewable estimate.
-      </p>
-      <Capture
-        slot="visual"
-        takeaway="New rooms start from these defaults."
-        open
-      >
-        Portrait phone on the Rooms tab of the Maple Street project before any
-        rooms are added. Crop from the Room Defaults card, with setup time and
-        two coats for ceiling, walls and trim, through the Add Your First Room
-        button so the painter sees what each new room starts with.
-      </Capture>
-    </FeatureSection>
+    <section class="block defaults">
+      <div class="wrap">
+        <h2>Saved room defaults give you a starting point, not a final answer</h2>
+        <p>
+          Saved room defaults fill each new room with your setup time, coats and
+          default items. Each item keeps its own production rate and spread
+          rate, so the estimate starts from those figures. Check them against
+          the actual job: a high ceiling, tight furniture or a damaged surface
+          may need different assumptions.
+        </p>
+        <p>
+          Follow the room entry with a dimension check and a rate review. Then
+          choose how to present the scope to the customer. Speed matters most
+          when it leaves you with a complete, reviewable estimate.
+        </p>
+      </div>
+    </section>
   </Fragment>
+  <PhoneScreens
+    slot="screens"
+    label="Room defaults screens"
+    note="Displayed rates are interface examples, not suggested production rates."
+    screens={[
+      {
+        image: captures.roomProperties,
+        takeaway: "New rooms start with this setup time and these coats.",
+      },
+      {
+        image: captures.defaultItems,
+        takeaway: "Each default item is already on the new room.",
+      },
+      {
+        image: captures.ceilingItem,
+        takeaway: "Each item keeps its own production rate and spread rate.",
+      },
+    ]}
+  />
   <Fragment slot="closing">
     <p>
       EstimateSync was shaped by Ryan Owsiany’s painting-estimating work and
@@ -242,5 +253,15 @@ const page = {
     border: 0;
     border-top: 1px solid var(--rule);
     margin: 0;
+  }
+  .defaults {
+    padding-bottom: 0;
+  }
+  .defaults h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+    max-width: 22ch;
+  }
+  .defaults p {
+    max-width: 62ch;
   }
 </style>

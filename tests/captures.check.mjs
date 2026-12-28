@@ -58,8 +58,15 @@ const placements = {
     0,
   ],
   "paint-estimate-app/quick-estimates": [
-    ["livingRoom", "heightField", "livingRoomRepair"],
-    1,
+    [
+      "livingRoom",
+      "heightField",
+      "livingRoomRepair",
+      "roomProperties",
+      "defaultItems",
+      "ceilingItem",
+    ],
+    0,
   ],
   "paint-estimate-app/projects": [["customerProposal", "crewWorkOrder"], 0],
   "paint-estimate-app/payments": [["checkReceipt"], 0],

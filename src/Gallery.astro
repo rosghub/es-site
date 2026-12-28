@@ -1,6 +1,7 @@
 ---
 import Base from "./layouts/Base.astro";
 import Capture from "./components/Capture.astro";
+import PhoneScreens from "./components/PhoneScreens.astro";
 import { captures } from "./config/captures.mjs";
 import ReviewNotes from "./components/ReviewNotes.astro";
 import Steps from "./components/Steps.astro";
@@ -66,6 +67,25 @@ import Walkthrough from "./components/Walkthrough.astro";
       <Walkthrough pass="second" />
     </div>
   </section>
+  <h2 class="wrap gallery-label">Feature page screens</h2>
+  <PhoneScreens
+    label="Room defaults screens"
+    note="Displayed rates are interface examples, not suggested production rates."
+    screens={[
+      {
+        image: captures.roomProperties,
+        takeaway: "New rooms start with this setup time and these coats.",
+      },
+      {
+        image: captures.defaultItems,
+        takeaway: "Each default item is already on the new room.",
+      },
+      {
+        image: captures.ceilingItem,
+        takeaway: "Each item keeps its own production rate and spread rate.",
+      },
+    ]}
+  />
   <ReviewNotes
     notes={[["VERIFY: example", "Questions for the owner stay out of production."]]}
   />
@@ -73,5 +93,8 @@ import Walkthrough from "./components/Walkthrough.astro";
 <style>
   h2 {
     margin: 48px 0 20px;
+  }
+  .gallery-label {
+    margin-bottom: 0;
   }
 </style>

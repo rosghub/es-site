@@ -52,8 +52,10 @@ detail. The reader should understand the outcome even before an image is
 available. Keep the description for anything a partial capture omits.
 
 Use only a reviewed capture of that exact scene. Crop and resize only.
-Never retouch, splice or simulate app UI. Keep real people, customer data,
-emails, IDs and private links out of frame. Save a metadata-free PNG and
+Never retouch, splice or simulate app UI, except when the owner asks to
+replace private shop rates with published figures before a capture goes
+public. Keep real people, customer data, emails, IDs and private links
+out of frame. Save a metadata-free PNG and
 a 288px-wide copy in `public/captures`. Register the dimensions, paths and
 descriptive alt text in `src/config/captures.mjs` and pass the entry as
 `image`. Leave `public/screenshots` for existing inbound links.

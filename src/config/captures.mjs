@@ -1,8 +1,10 @@
 // Reviewed EstimateSync app captures of the fictional Maple Street job.
-// Each master is a crop of an unaltered app screenshot, with a 288w
-// copy beside it in public/captures. Slots without an entry here keep their
-// Capture text description until a reviewed capture exists. Mark `card`
-// when the crop is exactly one of the app's own rounded cards.
+// Each master is a crop of an app screenshot, with a 288w copy beside it
+// in public/captures. The room-default captures replace private shop
+// production rates with published slow-end figures. Slots without an
+// entry here keep their Capture text description until a reviewed capture
+// exists. Mark `card` when the crop is exactly one of the app's own
+// rounded cards.
 const shot = (name, width, height, alt, card = false) => ({
   src: "/captures/" + name + ".png",
   small: "/captures/" + name + "_288w.png",
@@ -85,5 +87,23 @@ export const captures = {
     1080,
     2180,
     "EstimateSync work order without prices. Paint totals 2 gallons of ceiling, 15.8 of walls and 0.1 of trim. The living room lists Fill nail holes, fill and sand before the first coat, then ceiling, wall and trim paint at 2 coats. The dining room follows.",
+  ),
+  roomProperties: shot(
+    "maple-defaults-room-properties",
+    600,
+    1232,
+    "EstimateSync Room Defaults Properties screen. Setup time is 2 hours. Ceiling, walls and trim are each set to 2 coats, with Org Default and Modify existing rooms shown.",
+  ),
+  defaultItems: shot(
+    "maple-defaults-default-items",
+    600,
+    1232,
+    "EstimateSync Room Defaults Default Items list for an interior room. Window Frames show 20 minutes per coat and 25 square feet per gallon. Door and Frame show 45 minutes per coat and 25 square feet per gallon. Ceiling shows 150 square feet per hour and 350 square feet per gallon. Walls show 175 square feet per hour and 400 square feet per gallon.",
+  ),
+  ceilingItem: shot(
+    "maple-defaults-ceiling-item",
+    600,
+    1090,
+    "EstimateSync Edit Default Item screen for Ceiling. Production rate is 150 square feet per hour. Spread rate is 350 square feet per gallon. Round gallons is off. Paint rate is 40.",
   ),
 };

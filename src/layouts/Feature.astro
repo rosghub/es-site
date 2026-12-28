@@ -2,6 +2,7 @@
 // The shared frame for feature pages. A page supplies its copy as props and
 // its illustrated sections as FeatureSection components. Sections in the
 // default slot sit above the steps and those in `details` sit below them.
+// A PhoneScreens row can follow in the `screens` slot.
 // See src/pages/paint-estimate-app/quick-estimates.astro for a full example.
 import Base from "./Base.astro";
 import Capture from "../components/Capture.astro";
@@ -106,6 +107,7 @@ const structuredData = {
       </div>
     </section>
     <slot name="details" />
+    <slot name="screens" />
     <section class="white block">
       <div class="wrap grid index">
         <h2>{check.title}</h2>

@@ -493,3 +493,36 @@ download section by click and by tap. The page and FAQ still work without
 JavaScript. The hub link opened the page and Back to the Paint Estimate App
 returned home at 390 and 1440. Physical phones and other browsers were not
 tested. Production builds omit the review list.
+
+Quick Estimates — room default screens
+
+Pass 1. The task: a painter should see that a new room starts filled in,
+and that each default item carries its own production rate and spread
+rate. Compare
+  A three phones in a device bezel beside the room-defaults copy
+  B the properties screen in the side column, with the rate list left out
+  C a full-width row of rounded screen cards under the room-defaults copy
+A wastes room on chrome and suggests a working phone. B hides the items
+that make the estimate faster. Choose C. Reading order is properties
+(setup time and coats), default items, then the ceiling item with its
+production rate and spread rate. Each card uses the existing capture
+treatment: white screen, 12px radius, ink caption, no notch. On a narrow
+screen the row scrolls sideways and the next card peeks in, so the page
+itself does not scroll. Keep the copy left aligned on paper #faf8f4.
+The feature layout gets a screens slot so later pages can reuse the row.
+The owner asked to replace private shop production rates with slow-end
+published figures before these captures go public. Only those digits
+change. Status bars are cropped, and the ceiling editor stops above the
+floating action bar.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for reflow and text at 200%. The page does not scroll
+sideways. At 320, 390 and 768 the screen row scrolls and the next card
+peeks in. At 1440 the three cards sit in one row and the captions line
+up. The shorter ceiling screen left its caption high, so each card now
+stretches and the captions share a baseline. Tab reached the screen row
+with a 3px outline, and the right arrow scrolled it. The published
+captures show 150 ft²/hr, 175 ft²/hr and 45m/coat. Window Frames stays
+20m/coat. Status bars are gone, and the ceiling editor ends above the
+floating bar. Gallery uses the same row. Physical phones and other
+browsers were not tested.
