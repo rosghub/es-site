@@ -12,12 +12,13 @@ const {
   caption,
   note,
   heading,
+  inline = false,
 } = Astro.props;
+const frame = `${width} / ${height}`;
 ---
 
-<section class="demo block">
-  <div class="wrap">
-    {heading && <h2>{heading}</h2>}
+{
+  inline ? (
     <figure class="card">
       <video
         autoplay
@@ -30,15 +31,41 @@ const {
         height={height}
         aria-label={label}
         data-demo
+        style={`aspect-ratio: ${frame}`}
       >
         <source src={src} type="video/mp4" />
       </video>
       <button type="button" class="button play" data-demo-play hidden>Play demo</button>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
-    {note && <p class="note">{note}</p>}
-  </div>
-</section>
+  ) : (
+    <section class="demo block">
+      <div class="wrap">
+        {heading && <h2>{heading}</h2>}
+        <figure class="card">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={poster}
+            width={width}
+            height={height}
+            aria-label={label}
+            data-demo
+            style={`aspect-ratio: ${frame}`}
+          >
+            <source src={src} type="video/mp4" />
+          </video>
+          <button type="button" class="button play" data-demo-play hidden>Play demo</button>
+          {caption && <figcaption>{caption}</figcaption>}
+        </figure>
+        {note && <p class="note">{note}</p>}
+      </div>
+    </section>
+  )
+}
 <script>
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -131,7 +158,7 @@ const {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 540 / 1136;
+    aspect-ratio: 540 / 1140;
     border: 1px solid var(--rule);
     border-radius: 12px;
     background: white;

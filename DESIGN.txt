@@ -600,3 +600,32 @@ the labels, so the amounts now sit on the right on a wide screen and
 stack under the label at 320. Tab reached the screen row with a 3px
 outline. The hero capture shows the edited ceiling item at 150 ft²/hr
 and 350 ft²/gal. Physical phones and other browsers were not tested.
+
+Custom line items — clips and scope
+
+Pass 1. The task: a painter should see each line priced on its own, then
+see what is included and what is left out. Compare
+  A seven clips in one scrolling row under the hero
+  B one clip per section, copy first, phone beside it on a wide screen
+  C the two scope clips as a pair, and the other five beside their copy
+A stacks every phone in one band and separates the clip from the sentence
+it proves. B is clear, but the not-included clip and the photo-note clip
+belong to the same scope idea. Choose C. The hero keeps the edited ceiling
+screenshot. Scope sits right after the pricing methods, because a clear
+exclusion matters almost as much as a fast line item. Short clips for
+doors, wall area, default coats and the ceiling rate sit beside those
+sections. The two scope clips share one pair under that copy. On a phone
+the copy comes first and the clip follows. Each frame keeps 540 by 1140
+so the page does not jump. Reduced motion keeps the poster and a play
+control. Clips below the fold wait until they are near. Demo-account
+figures in the clips are not quoted as recommended rates.
+
+Pass 2. Checked the page in Chrome at 320, 390, 768 and 1440 CSS pixels,
+plus text at 200%. The page does not scroll sideways. Each clip keeps the
+540 by 1140 ratio. On a wide screen the copy sits beside its clip, and the
+two scope clips sit together under that section. On a phone the copy comes
+first. With reduced motion the scope clips stay on the poster and show
+Play demo. The method descriptions first sat on the right, because the
+site stylesheet right-aligns definition text. They now read from the left.
+Tab reached a play control with a 3px outline. Retested the methods
+section at 1440. Physical phones and other browsers were not tested.

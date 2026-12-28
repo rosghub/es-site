@@ -1,19 +1,25 @@
 ---
 import Feature from "../../layouts/Feature.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
 import PhoneScreens from "../../components/PhoneScreens.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { iosAvailable } from "../../config/stores.mjs";
 
+const clip = {
+  width: 540,
+  height: 1140,
+};
+
 const page = {
   feature: features.calculations,
   title: "Custom Line Items & Production Rates | EstimateSync",
   description:
-    "Price each painting line item your way. Use production rate estimating software to set coats, coverage and rates, or mix in a flat price.",
+    "Price each line item your way. Set production rates, mark what is not included, and add notes the invoice can show.",
   headline: "Every line item, priced your way.",
   intro:
-    "A wall, a door and a patch do not have to share one price. Change the item in front of you, save the items you reuse, and keep the rate, coats and coverage where you can check them.",
-  tagline: "Your items. Your rates. A price you can explain.",
+    "A wall, a door and a patch do not have to share one price. Change the item in front of you, save the items you reuse, and write down what is included and what is not.",
+  tagline: "Your items. Your rates. A scope the client can read.",
   hero: {
     image: captures.ceilingItem,
     takeaway: "This ceiling item keeps its own production rate and spread rate.",
@@ -22,33 +28,33 @@ const page = {
   outcomes: [
     [
       "Change one item",
-      "Edit the coats, rate or coverage on a single line without rewriting the rest of the room.",
+      "Edit the coats, rate, area or coverage on a single line without rewriting the rest of the room.",
     ],
     [
       "Mix the methods",
-      "Price the walls by production rate and the patch by time or a flat price in the same room.",
+      "Price the walls by area per hour and put setup or a repair on a flat-rate line in the same room.",
     ],
     [
-      "Keep the math visible",
-      "See the quantity, the rate and the coverage before the room total.",
+      "Spell out the scope",
+      "Mark what is not included and add the notes the invoice and the crew should see.",
     ],
   ],
   steps: [
     [
       "Add the item",
-      "Start from a saved item, a common item for the room, or a custom item with its own calculation.",
+      "Start from a saved catalog item, a common item for the room, or a custom item with its own calculation.",
     ],
     [
       "Choose the method",
-      "Use a production rate, a flat price, or time and materials for that line.",
+      "Use Area per hour, Length per hour, Time per coat, Quantity per hour, or Flat rate.",
     ],
     [
       "Set the item",
-      "Check coats, the rate and its unit, the quantity, and the paint coverage.",
+      "Check coats, the rate, the production area, and the paint coverage. Turn on both sides when a door needs it.",
     ],
     [
       "Check the room",
-      "Review labor, materials and the total, then change only the item that does not match the job.",
+      "Review labor, materials and the total, then mark anything the client is not buying.",
     ],
   ],
   stepsCapture: {
@@ -58,16 +64,20 @@ const page = {
   },
   check: {
     title: "The line-item check",
-    copy: "Before you leave the room, ask: can I say how this line was priced, which unit the rate uses, and whether the coats were counted once? If one item needs a different method, change that item.",
+    copy: "Before you leave the room, ask: can I say how this line was priced, and can the client see what is not included? If one item needs a different method, or a clear exclusion, change that item.",
   },
   questions: [
     [
       "Can I build a custom line item?",
-      "Yes. Add a custom item with the calculation that fits the work, then save it so you can use that setup again. Room Defaults can start a new room from the items you already use.",
+      "Yes. Add a custom item with the calculation that fits the work, then save it to the catalog so you can use that setup again. Room Defaults can start a new room from the items you already use.",
     ],
     [
       "Can I mix pricing methods in one room?",
-      "Yes. One item can use a production rate, another a flat price, and another time and materials. Changing one item does not reprice the rest of the room.",
+      "Yes. One item can use Area per hour, another Length per hour or Time per coat, and another Flat rate. Hours and materials for setup or a repair go on a flat-rate item. Changing one item does not reprice the rest of the room.",
+    ],
+    [
+      "What does Not Included mean?",
+      "The item or room stays on the estimate and the invoice, marked Not Included. Its values are kept, and it adds nothing to the total, so the client can see what was left out.",
     ],
     [
       "Are painting production rates and paint spread rates the same?",
@@ -100,20 +110,12 @@ const page = {
       "Confirm the current install instructions. The closing link opens the Project Editor guide because the source’s “invite and setup guide” does not exist yet. The page makes no promise about reply times.",
     ],
     [
-      "VERIFY: per square foot",
-      "The brief asks for a per-square-foot price on a line item. The Items reference lists Area per Hour, Length per Hour, Time per Coat, Quantity per Hour, Flat Rate, and Time and Materials. This page does not claim a dollar-per-square-foot method. Confirm whether that method exists.",
-    ],
-    [
-      "VERIFY: setup time",
-      "Setup time is documented and shown as a room default. Confirm whether a single line item can also carry its own setup time.",
-    ],
-    [
-      "VERIFY: door rate basis",
-      "The approved public example is 45 minutes per side. The reused Default Items capture labels Door and Frame as 45 minutes per coat. Confirm which basis the published example should use.",
-    ],
-    [
       "OWNER: room defaults captures",
       "The three Room Defaults screens are the edited captures from Quick Estimates. Private shop production rates were replaced with published slow-end figures. Confirm those figures and the rest of the visible settings before publication.",
+    ],
+    [
+      "OWNER: demo clips",
+      "The seven clips are the approved recordings, used without re-encoding. They show demo-account values. Confirm those screens before publication.",
     ],
     [
       "OWNER: related links",
@@ -125,79 +127,155 @@ const page = {
 
 <Feature {...page}>
   <section class="block build">
-    <div class="wrap">
-      <h2>Build the item, then keep the ones you use</h2>
-      <p>
-        Add a custom item when the room needs a line that is not already on your
-        list. Choose the calculation that fits the work, name the item, and set
-        the rate you actually use.
-      </p>
-      <p>
-        Save that setup to your item list. Room Defaults can start the next room
-        from those saved items, so a ceiling, a wall and a door do not have to be
-        rebuilt on every job.
-      </p>
-      <p>
-        <a href="/paint-estimate-app/quick-estimates">
-          See how a room, its dimensions and photos go in during the walkthrough.
-        </a>
-      </p>
+    <div class="wrap split">
+      <div>
+        <h2>Build the item, then keep the ones you use</h2>
+        <p>
+          Enter the room dimensions, then add the windows, closets and doors
+          that belong on that room. Add a custom item when the room needs a
+          line that is not already on your list.
+        </p>
+        <p>
+          Save that setup to the catalog. Room Defaults can start the next room
+          from those saved items, so a ceiling, a wall and a door do not have
+          to be rebuilt on every job. Catalog items such as spindles can use
+          Quantity per hour when a count fits better than a measurement.
+        </p>
+        <p>
+          <a href="/paint-estimate-app/quick-estimates">
+            See how a room, its dimensions and photos go in during the walkthrough.
+          </a>
+        </p>
+      </div>
+      <PhoneDemo
+        inline
+        {...clip}
+        src="/video/room-dimensions.mp4"
+        poster="/video/room-dimensions-poster.jpg"
+        label="EstimateSync demo. A Foyer is measured at 10 by 20 feet with an 18-foot ceiling, then windows, a closet and doors are added with Quick Add."
+        caption="Foyer dimensions, then windows, a closet and doors."
+      />
     </div>
   </section>
   <section class="block methods">
+    <div class="wrap split">
+      <div>
+        <h2>Choose the pricing method on the line item</h2>
+        <p>Each item uses one of five item types.</p>
+        <dl>
+          <div>
+            <dt>Area per hour</dt>
+            <dd>Walls, ceilings and other measured surfaces.</dd>
+          </div>
+          <div>
+            <dt>Length per hour</dt>
+            <dd>Baseboards, crown and other trim measured in linear feet.</dd>
+          </div>
+          <div>
+            <dt>Time per coat</dt>
+            <dd>
+              A door, a window or another counted item. A published example is
+              45 minutes per coat for one side of a door. Both Sides doubles
+              that item.
+            </dd>
+          </div>
+          <div>
+            <dt>Quantity per hour</dt>
+            <dd>Many similar pieces, such as spindles, priced by the count.</dd>
+          </div>
+          <div>
+            <dt>Flat rate</dt>
+            <dd>
+              A set price, or hours plus materials. Setup, prep and clean up
+              can be its own flat-rate line, for example 2 hours and $20 in
+              materials. A repair such as damaged drywall up to 4 by 4 feet
+              can be its own line at 8 hours.
+            </dd>
+          </div>
+        </dl>
+        <p>
+          Mix those methods in one room. Price the walls by area, time the
+          door, and put setup or a repair on a flat-rate line.
+        </p>
+      </div>
+      <PhoneDemo
+        inline
+        {...clip}
+        src="/video/door-both-sides.mp4"
+        poster="/video/door-both-sides-poster.jpg"
+        label="EstimateSync demo. The Door and Frame item turns on Both Sides, which doubles the item."
+        caption="Both Sides doubles the door item."
+      />
+    </div>
+  </section>
+  <section class="block scope">
     <div class="wrap">
-      <h2>Choose the pricing method on the line item</h2>
+      <h2>Spell out what is included, and what is not</h2>
       <p>
-        Each item keeps its own method. A production rate fits measured painting.
-        A flat price fits work you already know how to charge. Time and
-        materials fit prep or a repair you cannot measure as a surface.
+        A clear exclusion saves the argument at the walkthrough and the later
+        call that starts with “I thought that was included.” Mark any item, or
+        a whole room, Not Included. It stays on the estimate and the invoice,
+        marked not included. The items are kept and add nothing to the total,
+        so the client sees exactly what is out.
       </p>
-      <dl>
-        <div>
-          <dt>Production rate</dt>
-          <dd>
-            Square feet per hour for walls and ceilings. Linear feet per hour
-            for trim. Time per unit for a door, a window or another counted
-            item.
-          </dd>
-        </div>
-        <div>
-          <dt>Flat price</dt>
-          <dd>A set price for that item, when the number is already known.</dd>
-        </div>
-        <div>
-          <dt>Time and materials</dt>
-          <dd>
-            Entered hours and material cost for moving furniture, masking or
-            filling nail holes.
-          </dd>
-        </div>
-      </dl>
       <p>
-        Mix those methods in one room. Price the walls by area, time the
-        masking, and put a flat price on a small patch.
+        Project notes can show on the invoice. For example: “Cost of premium
+        paint and other materials are included, unless noted otherwise.” And:
+        “Standard prep includes light sanding of all surfaces.”
       </p>
+      <p>
+        A note on a photo can show on the invoice and on the project scope.
+        For example: “Remove the vanity and patch holes.”
+      </p>
+      <div class="pair">
+        <PhoneDemo
+          inline
+          {...clip}
+          src="/video/not-included.mp4"
+          poster="/video/not-included-poster.jpg"
+          label="EstimateSync demo. The Bathroom ceiling item is marked Not Included. The banner says the item will show up on the invoice as not included."
+          caption="The ceiling stays on the invoice, marked not included."
+        />
+        <PhoneDemo
+          inline
+          {...clip}
+          src="/video/photo-note.mp4"
+          poster="/video/photo-note-poster.jpg"
+          label="EstimateSync demo. A room photo gets the note Remove the vanity and patch holes, with Show on Invoice and Show on Scope turned on, then the note is saved."
+          caption="A photo note can show on the invoice and the scope."
+        />
+      </div>
     </div>
   </section>
   <section class="block rates">
-    <div class="wrap">
-      <h2>Production rate estimating software still needs units you can check</h2>
-      <p>
-        Production area is the quantity of work on that item. A production rate
-        is how quickly that work gets done, in the unit the rate names. A spread
-        rate is how far the coating goes.
-      </p>
-      <p>
-        For an area rate, labor hours start with area divided by square feet per
-        hour. Gallons start with coated area divided by square feet per gallon.
-        Those are different jobs. Square feet per hour is not square feet per
-        gallon.
-      </p>
-      <p>
-        On each paint item you can set the coats, the production rate and its
-        unit, the quantity used in the calculation, and the paint coverage.
-        Setup time for the room stays with the room defaults.
-      </p>
+    <div class="wrap split">
+      <div>
+        <h2>Production rate estimating software still needs units you can check</h2>
+        <p>
+          Production area is the quantity of work on that item. A production
+          rate is how quickly that work gets done, in the unit the rate names.
+          A spread rate is how far the coating goes.
+        </p>
+        <p>
+          For an area rate, labor hours start with area divided by square feet
+          per hour. Gallons start with coated area divided by square feet per
+          gallon. Those are different jobs.
+        </p>
+        <p>
+          On a paint item you can set coats to 1, 2 or 3, the production rate,
+          the production area, and the paint coverage. Tall or cut-up walls can
+          use a production area above 100 percent, such as 125 percent. Round
+          Gallons rounds paint usage when that is how you buy it.
+        </p>
+      </div>
+      <PhoneDemo
+        inline
+        {...clip}
+        src="/video/wall-area-125.mp4"
+        poster="/video/wall-area-125-poster.jpg"
+        label="EstimateSync demo. The Walls item production area changes from 100 percent to 125 percent, and the wall area updates with it."
+        caption="Production area can rise for tall or cut-up walls."
+      />
     </div>
   </section>
   <section class="block coats">
@@ -210,26 +288,59 @@ const page = {
       </p>
       <p>
         Keep the units matched. Square feet go with square feet per hour.
-        Linear feet go with linear feet per hour. A counted item goes with its
-        time per unit. The same caution applies when setup or prep is already
-        inside an item and also listed on its own line.
+        Linear feet go with linear feet per hour. A counted item goes with
+        time per coat. Setup and prep belong on their own flat-rate line, not
+        hidden inside a wall rate and listed again.
       </p>
     </div>
   </section>
   <Fragment slot="details">
     <section class="block defaults">
-      <div class="wrap">
-        <h2>Set the usual items once, then change the room in front of you</h2>
-        <p>
-          Room Defaults hold the setup time, coats and default items for a new
-          room. When a default changes, select <strong>Modify existing rooms</strong> if
-          the rooms already on the job should follow it.
-        </p>
-        <p>
-          One damaged wall can keep a different rate from the other walls. Edit
-          that item in that room. The saved default and the other rooms stay as
-          they are.
-        </p>
+      <div class="wrap split">
+        <div>
+          <h2>Set the usual items once, then change the room in front of you</h2>
+          <p>
+            Room Defaults hold the coats and default items for a new room. When
+            a default changes, select <strong>Modify existing rooms</strong> if
+            the rooms already on the job should follow it.
+          </p>
+          <p>
+            One damaged wall can keep a different rate from the other walls.
+            Edit that item in that room. The saved default and the other rooms
+            stay as they are. A sent estimate stays locked until you choose
+            Revise.
+          </p>
+          <p>
+            A cost discount, such as a 5 percent seasonal discount, comes off
+            the price after the lines are set.
+          </p>
+        </div>
+        <PhoneDemo
+          inline
+          {...clip}
+          src="/video/room-defaults-coats.mp4"
+          poster="/video/room-defaults-coats-poster.jpg"
+          label="EstimateSync demo. Room Defaults Properties changes ceiling paint coats from 0, Not Included, to 2 coats."
+          caption="Ceiling coats move from not included to 2."
+        />
+      </div>
+      <div class="wrap split follow">
+        <div>
+          <h2>Change the rate on the default item</h2>
+          <p>
+            Open a default item to change its production rate and coverage.
+            The next room starts from that saved item. A room already on the
+            job keeps its own item unless you choose to update existing rooms.
+          </p>
+        </div>
+        <PhoneDemo
+          inline
+          {...clip}
+          src="/video/edit-item-rate.mp4"
+          poster="/video/edit-item-rate-poster.jpg"
+          label="EstimateSync demo. In Room Defaults, Default Items, the Ceiling item production rate is edited."
+          caption="The ceiling default keeps its own production rate."
+        />
       </div>
     </section>
     <PhoneScreens
@@ -238,7 +349,7 @@ const page = {
       screens={[
         {
           image: captures.roomProperties,
-          takeaway: "New rooms start with this setup time and these coats.",
+          takeaway: "New rooms start with these coats. Modify existing rooms applies a change.",
         },
         {
           image: captures.defaultItems,
@@ -275,7 +386,11 @@ const page = {
           </div>
           <div>
             <dt>One door side</dt>
-            <dd>45 minutes</dd>
+            <dd>45 minutes per coat</dd>
+          </div>
+          <div>
+            <dt>Both sides</dt>
+            <dd>90 minutes per coat</dd>
           </div>
           <div>
             <dt>Wall paint</dt>
@@ -330,8 +445,8 @@ const page = {
         <h2>The same line items help when painting is only part of the visit</h2>
         <p>
           A remodeler finishing trim and walls can keep those items on
-          different units. A handyman can put a repair on its own line, with
-          time and materials or a flat price, beside the painting items.
+          different units. A handyman can put a repair on its own flat-rate
+          line beside the painting items.
         </p>
       </div>
     </section>
@@ -353,6 +468,7 @@ const page = {
 <style>
   .build h2,
   .methods h2,
+  .scope h2,
   .rates h2,
   .coats h2,
   .defaults h2,
@@ -365,6 +481,7 @@ const page = {
   }
   .build p,
   .methods p,
+  .scope p,
   .rates p,
   .coats p,
   .defaults p,
@@ -373,6 +490,21 @@ const page = {
   .coverage p,
   .others-work p {
     max-width: 62ch;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: 32px clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .follow {
+    margin-top: 48px;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 18rem));
+    gap: 32px 40px;
+    margin-top: 32px;
   }
   .methods dl,
   .ledger {
@@ -395,6 +527,10 @@ const page = {
   .ledger dd {
     margin: 0;
   }
+  .methods dd {
+    text-align: left;
+    font-weight: 400;
+  }
   .ledger div {
     grid-template-columns: 9rem 1fr;
     align-items: baseline;
@@ -406,11 +542,24 @@ const page = {
   .methods {
     background: color-mix(in srgb, var(--teal) 10%, white);
   }
+  .scope {
+    background: white;
+  }
   .defaults {
     padding-bottom: 0;
   }
   .checkcalc {
     background: white;
+  }
+  @media (max-width: 52rem) {
+    .split,
+    .pair {
+      grid-template-columns: 1fr;
+    }
+    .split :global(.card),
+    .pair :global(.card) {
+      justify-self: start;
+    }
   }
   @media (max-width: 32rem) {
     .ledger div {
