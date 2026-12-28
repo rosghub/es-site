@@ -526,3 +526,21 @@ captures show 150 ft²/hr, 175 ft²/hr and 45m/coat. Window Frames stays
 20m/coat. Status bars are gone, and the ceiling editor ends above the
 floating bar. Gallery uses the same row. Physical phones and other
 browsers were not tested.
+
+Quick Estimates — closing without a personal name
+
+Pass 1. The closing used to credit a person and a local developer. The
+owner does not want a personal name on this page, and the close should
+stay on the painter trying the workflow. Compare a generic credit,
+“built with a working painting contractor,” with dropping the credit
+and keeping the setup link plus the fictional-customer check. Choose
+the second. A credit line still turns the close toward who made the
+app. Keep the same heading, ink text, gold store actions and two short
+paragraphs.
+
+Pass 2. Checked the closing in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for reflow and text at 200%. The page does not scroll
+sideways. The setup link wraps with the sentence and keeps a 3px focus
+outline. The store actions stay together. No personal name appears in
+the closing, the hub link, the page schema or the preview notes.
+Physical phones and other browsers were not tested.
