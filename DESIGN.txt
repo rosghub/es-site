@@ -629,3 +629,33 @@ Play demo. The method descriptions first sat on the right, because the
 site stylesheet right-aligns definition text. They now read from the left.
 Tab reached a play control with a 3px outline. Retested the methods
 section at 1440. Physical phones and other browsers were not tested.
+
+Custom line items — shorter page
+
+Pass 1. The task: a painter on a phone should find the few line-item
+choices that change the bid, then download the app. Compare
+  A keep the long page and add a table of contents
+  B one scrolling gallery of every clip and still
+  C a jump list, then Room Not Included, Line Item Not Included, Round
+    Gallons, scope notes and pricing methods, with the rest in a still
+    gallery
+A still leaves about sixteen headings. B hides the exclusion and the
+gallon choice inside a wall of phones. Choose C. The three outcome cards,
+the four steps and the long calculation table come off this page so the
+core choices stay in order. Custom colors stay in the Round Gallons copy
+as the reason to round, with no separate color section. Each core section
+keeps one phone beside the copy, or under it on a narrow screen. The
+gallery uses stills only, two columns on a phone and three on a wide
+screen, so nine tiles fill evenly. Get the App stays the same gold button
+to #download, in the hero, after gallons, under pricing methods, and in
+the closing block.
+
+Pass 2. Checked the shorter page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. The page does not scroll sideways. The jump
+list wraps under the hero. Each core section puts the copy first and the
+phone under it on a narrow screen, and beside it at 1440. The gallery is
+two columns at 320, 390 and 768, and three columns at 1440. Gallery stills
+are lazy loaded. With reduced motion the four clips stay on the poster and
+show Play demo. Tab reached a jump link and a play control, each with a
+3px outline. The project-notes still keeps its own wide crop beside the
+photo-note clip. Physical phones and other browsers were not tested.

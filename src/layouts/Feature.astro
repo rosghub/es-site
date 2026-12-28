@@ -32,6 +32,7 @@ const {
   relatedTitle = "The next part of a better estimate",
   closing,
   notes,
+  howHref = "#how-it-works",
 } = Astro.props;
 const hub = "Paint Estimate App";
 const others = Object.values(features).filter(
@@ -75,7 +76,7 @@ const structuredData = {
           <p class="tagline">{tagline}</p>
           <div class="actions">
             <a class="button" href="#download">Get the App</a>
-            <a href="#how-it-works">See how it works</a>
+            <a href={howHref}>See how it works</a>
           </div>
         </div>
         <Capture
@@ -86,36 +87,46 @@ const structuredData = {
       </div>
     </section>
     <slot name="demo" />
-    <section class="white block">
-      <div class="wrap outcomes">
-        {
-          outcomes.map(([name, copy]) => (
-            <div>
-              <h2>{name}</h2>
-              <p>{copy}</p>
-            </div>
-          ))
-        }
-      </div>
-    </section>
+    {
+      outcomes && (
+        <section class="white block">
+          <div class="wrap outcomes">
+            {outcomes.map(([name, copy]) => (
+              <div>
+                <h2>{name}</h2>
+                <p>{copy}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )
+    }
     <slot />
-    <section class="white block" id="how-it-works">
-      <div class="wrap grid how">
-        <div>
-          <h2>{stepsTitle}</h2>
-          <Steps {steps} />
-        </div>
-        <Capture {...stepsCapture} />
-      </div>
-    </section>
+    {
+      steps && (
+        <section class="white block" id="how-it-works">
+          <div class="wrap grid how">
+            <div>
+              <h2>{stepsTitle}</h2>
+              <Steps {steps} />
+            </div>
+            <Capture {...stepsCapture} />
+          </div>
+        </section>
+      )
+    }
     <slot name="details" />
     <slot name="screens" />
-    <section class="white block">
-      <div class="wrap grid index">
-        <h2>{check.title}</h2>
-        <p class="check">{check.copy}</p>
-      </div>
-    </section>
+    {
+      check && (
+        <section class="white block">
+          <div class="wrap grid index">
+            <h2>{check.title}</h2>
+            <p class="check">{check.copy}</p>
+          </div>
+        </section>
+      )
+    }
     <FAQ id="faq" title="Frequently asked questions" {questions} />
     <section class="white block">
       <div class="wrap grid index">
