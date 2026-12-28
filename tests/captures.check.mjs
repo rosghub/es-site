@@ -68,6 +68,16 @@ const placements = {
     ],
     0,
   ],
+  "paint-estimate-app/production-rate-calculations": [
+    [
+      "ceilingItem",
+      "livingRoom",
+      "roomProperties",
+      "defaultItems",
+      "ceilingItem",
+    ],
+    0,
+  ],
   "paint-estimate-app/projects": [["customerProposal", "crewWorkOrder"], 0],
   "paint-estimate-app/payments": [["checkReceipt"], 0],
   "paint-estimate-app/teams": [[], 1],

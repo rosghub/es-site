@@ -16,7 +16,9 @@ export const features = {
   },
   calculations: {
     label: "Industry-Trusted Calculations",
-    href: home + "/how-to-price-a-painting-job",
+    href: home + "/production-rate-calculations",
+    summary:
+      "Price each line item your way, then check the production rate, coats and coverage behind it.",
   },
   workspace: {
     label: "CRM & Workspace Integration",

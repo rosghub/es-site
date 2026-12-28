@@ -1,0 +1,423 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import PhoneScreens from "../../components/PhoneScreens.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { iosAvailable } from "../../config/stores.mjs";
+
+const page = {
+  feature: features.calculations,
+  title: "Custom Line Items & Production Rates | EstimateSync",
+  description:
+    "Price each painting line item your way. Use production rate estimating software to set coats, coverage and rates, or mix in a flat price.",
+  headline: "Every line item, priced your way.",
+  intro:
+    "A wall, a door and a patch do not have to share one price. Change the item in front of you, save the items you reuse, and keep the rate, coats and coverage where you can check them.",
+  tagline: "Your items. Your rates. A price you can explain.",
+  hero: {
+    image: captures.ceilingItem,
+    takeaway: "This ceiling item keeps its own production rate and spread rate.",
+    note: "Displayed rates are published examples, not a shop price book.",
+  },
+  outcomes: [
+    [
+      "Change one item",
+      "Edit the coats, rate or coverage on a single line without rewriting the rest of the room.",
+    ],
+    [
+      "Mix the methods",
+      "Price the walls by production rate and the patch by time or a flat price in the same room.",
+    ],
+    [
+      "Keep the math visible",
+      "See the quantity, the rate and the coverage before the room total.",
+    ],
+  ],
+  steps: [
+    [
+      "Add the item",
+      "Start from a saved item, a common item for the room, or a custom item with its own calculation.",
+    ],
+    [
+      "Choose the method",
+      "Use a production rate, a flat price, or time and materials for that line.",
+    ],
+    [
+      "Set the item",
+      "Check coats, the rate and its unit, the quantity, and the paint coverage.",
+    ],
+    [
+      "Check the room",
+      "Review labor, materials and the total, then change only the item that does not match the job.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.livingRoom,
+    takeaway: "Walls, ceiling, trim and a repair can sit on separate lines.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  check: {
+    title: "The line-item check",
+    copy: "Before you leave the room, ask: can I say how this line was priced, which unit the rate uses, and whether the coats were counted once? If one item needs a different method, change that item.",
+  },
+  questions: [
+    [
+      "Can I build a custom line item?",
+      "Yes. Add a custom item with the calculation that fits the work, then save it so you can use that setup again. Room Defaults can start a new room from the items you already use.",
+    ],
+    [
+      "Can I mix pricing methods in one room?",
+      "Yes. One item can use a production rate, another a flat price, and another time and materials. Changing one item does not reprice the rest of the room.",
+    ],
+    [
+      "Are painting production rates and paint spread rates the same?",
+      "No. A production rate describes work speed, such as square feet per hour. A spread rate describes material coverage, such as square feet per gallon.",
+    ],
+    [
+      "Should I use the same rate for every room?",
+      "Not automatically. Surface condition, access, the coat basis and prep can change the rate. Review the item against the room in front of you.",
+    ],
+    [
+      "Are the rates certified or guaranteed?",
+      "No. EstimateSync applies the inputs you choose. You remain responsible for the scope and the price. The figures on this page are published examples, not a certified rate book.",
+    ],
+    [
+      "How do I try the app?",
+      iosAvailable
+        ? "Get EstimateSync from the App Store or Google Play."
+        : "Get the Android app on Google Play. For iPhone, enter your email under Join iOS waitlist.",
+    ],
+  ],
+  related: [features.quick, features.mistakes, features.documents],
+  closing: { title: "Try the workflow on a job you understand" },
+  notes: [
+    [
+      "VERIFY: call to action",
+      "The source copy asks for a private beta request at /beta/ and says iPhone availability is not confirmed. Neither /beta/ nor /beta/thanks/ is a page on the live site, and this site now offers Google Play and an iOS email list. This page uses the current offer in the hero, the last FAQ answer, the closing section and the search description. Confirm which offer is right.",
+    ],
+    [
+      "VERIFY: setup instructions",
+      "Confirm the current install instructions. The closing link opens the Project Editor guide because the source’s “invite and setup guide” does not exist yet. The page makes no promise about reply times.",
+    ],
+    [
+      "VERIFY: per square foot",
+      "The brief asks for a per-square-foot price on a line item. The Items reference lists Area per Hour, Length per Hour, Time per Coat, Quantity per Hour, Flat Rate, and Time and Materials. This page does not claim a dollar-per-square-foot method. Confirm whether that method exists.",
+    ],
+    [
+      "VERIFY: setup time",
+      "Setup time is documented and shown as a room default. Confirm whether a single line item can also carry its own setup time.",
+    ],
+    [
+      "VERIFY: door rate basis",
+      "The approved public example is 45 minutes per side. The reused Default Items capture labels Door and Frame as 45 minutes per coat. Confirm which basis the published example should use.",
+    ],
+    [
+      "OWNER: room defaults captures",
+      "The three Room Defaults screens are the edited captures from Quick Estimates. Private shop production rates were replaced with published slow-end figures. Confirm those figures and the rest of the visible settings before publication.",
+    ],
+    [
+      "OWNER: related links",
+      "Quick Estimates has its own page. The other unfinished features still point at the closest live page.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <section class="block build">
+    <div class="wrap">
+      <h2>Build the item, then keep the ones you use</h2>
+      <p>
+        Add a custom item when the room needs a line that is not already on your
+        list. Choose the calculation that fits the work, name the item, and set
+        the rate you actually use.
+      </p>
+      <p>
+        Save that setup to your item list. Room Defaults can start the next room
+        from those saved items, so a ceiling, a wall and a door do not have to be
+        rebuilt on every job.
+      </p>
+      <p>
+        <a href="/paint-estimate-app/quick-estimates">
+          See how a room, its dimensions and photos go in during the walkthrough.
+        </a>
+      </p>
+    </div>
+  </section>
+  <section class="block methods">
+    <div class="wrap">
+      <h2>Choose the pricing method on the line item</h2>
+      <p>
+        Each item keeps its own method. A production rate fits measured painting.
+        A flat price fits work you already know how to charge. Time and
+        materials fit prep or a repair you cannot measure as a surface.
+      </p>
+      <dl>
+        <div>
+          <dt>Production rate</dt>
+          <dd>
+            Square feet per hour for walls and ceilings. Linear feet per hour
+            for trim. Time per unit for a door, a window or another counted
+            item.
+          </dd>
+        </div>
+        <div>
+          <dt>Flat price</dt>
+          <dd>A set price for that item, when the number is already known.</dd>
+        </div>
+        <div>
+          <dt>Time and materials</dt>
+          <dd>
+            Entered hours and material cost for moving furniture, masking or
+            filling nail holes.
+          </dd>
+        </div>
+      </dl>
+      <p>
+        Mix those methods in one room. Price the walls by area, time the
+        masking, and put a flat price on a small patch.
+      </p>
+    </div>
+  </section>
+  <section class="block rates">
+    <div class="wrap">
+      <h2>Production rate estimating software still needs units you can check</h2>
+      <p>
+        Production area is the quantity of work on that item. A production rate
+        is how quickly that work gets done, in the unit the rate names. A spread
+        rate is how far the coating goes.
+      </p>
+      <p>
+        For an area rate, labor hours start with area divided by square feet per
+        hour. Gallons start with coated area divided by square feet per gallon.
+        Those are different jobs. Square feet per hour is not square feet per
+        gallon.
+      </p>
+      <p>
+        On each paint item you can set the coats, the production rate and its
+        unit, the quantity used in the calculation, and the paint coverage.
+        Setup time for the room stays with the room defaults.
+      </p>
+    </div>
+  </section>
+  <section class="block coats">
+    <div class="wrap">
+      <h2>Do not multiply the same coats twice</h2>
+      <p>
+        A rate measured for one coat is not a rate measured for a finished
+        two-coat job. Check what the saved rate already includes before you
+        apply the coat count again.
+      </p>
+      <p>
+        Keep the units matched. Square feet go with square feet per hour.
+        Linear feet go with linear feet per hour. A counted item goes with its
+        time per unit. The same caution applies when setup or prep is already
+        inside an item and also listed on its own line.
+      </p>
+    </div>
+  </section>
+  <Fragment slot="details">
+    <section class="block defaults">
+      <div class="wrap">
+        <h2>Set the usual items once, then change the room in front of you</h2>
+        <p>
+          Room Defaults hold the setup time, coats and default items for a new
+          room. When a default changes, select <strong>Modify existing rooms</strong> if
+          the rooms already on the job should follow it.
+        </p>
+        <p>
+          One damaged wall can keep a different rate from the other walls. Edit
+          that item in that room. The saved default and the other rooms stay as
+          they are.
+        </p>
+      </div>
+    </section>
+    <PhoneScreens
+      label="Room defaults and item screens"
+      note="Displayed rates are published examples, not a shop price book."
+      screens={[
+        {
+          image: captures.roomProperties,
+          takeaway: "New rooms start with this setup time and these coats.",
+        },
+        {
+          image: captures.defaultItems,
+          takeaway: "Each default item keeps its own rate and coverage.",
+        },
+        {
+          image: captures.ceilingItem,
+          takeaway: "Open one item to change its production rate and spread rate.",
+        },
+      ]}
+    />
+    <section class="block checkcalc">
+      <div class="wrap">
+        <h2>Calculation check: define the units first</h2>
+        <p>
+          These figures are published examples for one painter, one coat,
+          brush and roll, with cut-in included. They are not a recommended
+          price book. Use the Maple Street living room only as a measured
+          example: 594 ft² of walls, 230 ft² of ceiling and 66 ft of
+          baseboard.
+        </p>
+        <dl class="ledger">
+          <div>
+            <dt>Walls</dt>
+            <dd>594 ft² ÷ 175 ft²/hr = 3.4 hours</dd>
+          </div>
+          <div>
+            <dt>Ceiling</dt>
+            <dd>230 ft² ÷ 150 ft²/hr = 1.5 hours</dd>
+          </div>
+          <div>
+            <dt>Baseboard</dt>
+            <dd>66 ft ÷ 60 LF/hr = 1.1 hours</dd>
+          </div>
+          <div>
+            <dt>One door side</dt>
+            <dd>45 minutes</dd>
+          </div>
+          <div>
+            <dt>Wall paint</dt>
+            <dd>594 ft² ÷ 400 ft²/gal = 1.5 gallons</dd>
+          </div>
+          <div>
+            <dt>Ceiling paint</dt>
+            <dd>230 ft² ÷ 350 ft²/gal = 0.7 gallons</dd>
+          </div>
+        </dl>
+        <p>
+          Labor is quantity divided by the rate in that same unit. Materials
+          are coated area divided by coverage. Round gallons only after that
+          division, and only if that is how you buy paint.
+        </p>
+      </div>
+    </section>
+    <section class="block judgment">
+      <div class="wrap">
+        <h2>A labor calculator still needs your field judgment</h2>
+        <p>
+          Room dimensions can give you ceiling area, wall area and perimeter.
+          They cannot tell you whether the surface is hard to reach, heavily
+          damaged or blocked by furniture. Check the quantity and the rate
+          against what you see.
+        </p>
+        <p>
+          Keep setup and repairs on their own lines. A ceiling repair can take
+          more than one visit or a drying stage that a wall rate does not cover.
+        </p>
+      </div>
+    </section>
+    <section class="block coverage">
+      <div class="wrap">
+        <h2>Use coat and coverage assumptions you can explain</h2>
+        <p>
+          Check the surface, the product and the finish before you set coats
+          and coverage. About 350 ft² per gallon on a ceiling and about 400
+          ft² per gallon on walls are planning examples, not a promise that
+          every gallon covers the same surface.
+        </p>
+        <p>
+          After the work, compare the estimate with the hours and paint you
+          actually used. That is how a price book gets better. This page does
+          not claim automatic job costing, certified rates or a guaranteed
+          profit.
+        </p>
+      </div>
+    </section>
+    <section class="block others-work">
+      <div class="wrap">
+        <h2>The same line items help when painting is only part of the visit</h2>
+        <p>
+          A remodeler finishing trim and walls can keep those items on
+          different units. A handyman can put a repair on its own line, with
+          time and materials or a flat price, beside the painting items.
+        </p>
+      </div>
+    </section>
+  </Fragment>
+  <Fragment slot="closing">
+    <p>
+      Check the{" "}
+      <a href="/docs/guide/project-editor">setup instructions</a> and use your first
+      estimate to test whether each line item can be priced the way you price
+      the work.
+    </p>
+    <p>
+      Start with a fictional customer while you learn the app. Confirm your
+      rates, document settings and payment workflow before sending real customer
+      documents.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .build h2,
+  .methods h2,
+  .rates h2,
+  .coats h2,
+  .defaults h2,
+  .checkcalc h2,
+  .judgment h2,
+  .coverage h2,
+  .others-work h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+    max-width: 22ch;
+  }
+  .build p,
+  .methods p,
+  .rates p,
+  .coats p,
+  .defaults p,
+  .checkcalc p,
+  .judgment p,
+  .coverage p,
+  .others-work p {
+    max-width: 62ch;
+  }
+  .methods dl,
+  .ledger {
+    margin: 32px 0 0;
+    max-width: 40rem;
+  }
+  .methods dl div,
+  .ledger div {
+    display: grid;
+    gap: 4px 24px;
+    padding-block: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .methods dt,
+  .ledger dt {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .methods dd,
+  .ledger dd {
+    margin: 0;
+  }
+  .ledger div {
+    grid-template-columns: 9rem 1fr;
+    align-items: baseline;
+  }
+  .ledger dd {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .methods {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .defaults {
+    padding-bottom: 0;
+  }
+  .checkcalc {
+    background: white;
+  }
+  @media (max-width: 32rem) {
+    .ledger div {
+      grid-template-columns: 1fr;
+    }
+    .ledger dd {
+      text-align: left;
+    }
+  }
+</style>

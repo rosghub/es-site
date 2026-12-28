@@ -570,3 +570,33 @@ and Play demo starts the clip. Tab reached that control with a 3px
 outline. The play button first drew a browser border, so the border was
 removed to match the other gold actions. Retested at 390 and 1440.
 Physical phones and other browsers were not tested.
+
+Custom line items and production rates
+
+Pass 1. The task: a painter should see that each line item can be priced
+and changed on its own, then check the rate math. Compare
+  A lead with the production-rate calculator and leave custom items later
+  B a row of equal pricing-method cards under the hero
+  C the ceiling item editor in the hero, then the methods in a short list,
+    room defaults, and a worked check with the approved public rates
+A repeats the older calculations draft and hides the lead idea. B chops
+the methods into matching cards. Choose C. The hero capture is the edited
+ceiling item at 150 ft²/hr, because that is where one item is changed.
+The three edited Room Defaults screens follow the defaults copy in the
+same phone row as Quick Estimates. The calculation check is a left-aligned
+ledger: quantity, rate and hours, with amounts in tabular figures. No
+demo clip. Copy stays on paper, ink headings, gold only on Get the App.
+Handymen and remodelers wait until below the steps. Example rates are
+the approved public figures only: walls 175 ft²/hr, ceilings 150 ft²/hr,
+trim 60 LF/hr, doors 45 minutes per side, coverage about 350 ft²/gal on
+ceilings and 400 on walls. The Maple Street wall capture at 198 ft²/hr
+stays off this page.
+
+Pass 2. Checked the page in Chrome at 320, 390, 768 and 1440 CSS pixels,
+plus text at 200%. The page does not scroll sideways. At 320, 390 and 768
+the screen row scrolls and the next card peeks in. At 1440 the three
+cards sit in one row. The calculation rows first left the hours beside
+the labels, so the amounts now sit on the right on a wide screen and
+stack under the label at 320. Tab reached the screen row with a 3px
+outline. The hero capture shows the edited ceiling item at 150 ft²/hr
+and 350 ft²/gal. Physical phones and other browsers were not tested.
