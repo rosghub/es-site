@@ -3,6 +3,7 @@ import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
 import Diagram from "../../components/Diagram.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
 import PhoneScreens from "../../components/PhoneScreens.astro";
 import Walkthrough from "../../components/Walkthrough.astro";
 import { captures } from "../../config/captures.mjs";
@@ -112,6 +113,17 @@ const page = {
 ---
 
 <Feature {...page}>
+  <PhoneDemo
+    slot="demo"
+    heading="Add a room, dimensions and photos in a minute"
+    src="/video/add-room-demo.mp4"
+    poster="/video/add-room-demo-poster.jpg"
+    width={540}
+    height={1136}
+    label="EstimateSync demo. A Bathroom is added, then 6 by 8 by 8 foot dimensions, a window, a door, a closet and baseboards. Line items and totals fill in, a photo is attached, and the room list shows the new Bathroom."
+    caption="Bathroom added with dimensions, openings, baseboards and a photo."
+    note="Displayed amounts are interface examples, not suggested prices."
+  />
   <FeatureSection
     title="An on-site painting estimate starts with the room, not the total"
   >

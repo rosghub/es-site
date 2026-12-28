@@ -1,0 +1,154 @@
+---
+// A phone demo clip in the same rounded card as a capture. Pass src, poster,
+// width, height, label and caption. Autoplay stays muted. Reduced motion
+// keeps the poster up until the reader presses play. Below the fold, the
+// file waits until the card is near the viewport.
+const {
+  src,
+  poster,
+  width,
+  height,
+  label,
+  caption,
+  note,
+  heading,
+} = Astro.props;
+---
+
+<section class="demo block">
+  <div class="wrap">
+    {heading && <h2>{heading}</h2>}
+    <figure class="card">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        poster={poster}
+        width={width}
+        height={height}
+        aria-label={label}
+        data-demo
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      <button type="button" class="button play" data-demo-play hidden>Play demo</button>
+      {caption && <figcaption>{caption}</figcaption>}
+    </figure>
+    {note && <p class="note">{note}</p>}
+  </div>
+</section>
+<script>
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const video of document.querySelectorAll("video[data-demo]")) {
+    const button = video.parentElement?.querySelector("[data-demo-play]");
+    const source = video.querySelector("source");
+    const file = source?.getAttribute("src");
+    let loaded = false;
+
+    const showButton = (text) => {
+      if (!button) return;
+      button.hidden = false;
+      button.textContent = text;
+    };
+
+    const load = () => {
+      if (loaded || !file || !source) return;
+      loaded = true;
+      source.setAttribute("src", file);
+      video.load();
+    };
+
+    const start = () => {
+      load();
+      video.muted = true;
+      const play = video.play();
+      if (play) play.catch(() => showButton("Play demo"));
+      showButton("Pause demo");
+    };
+
+    const hold = () => {
+      video.pause();
+      video.removeAttribute("autoplay");
+      showButton("Play demo");
+    };
+
+    button?.addEventListener("click", () => {
+      if (video.paused) start();
+      else {
+        video.pause();
+        showButton("Play demo");
+      }
+    });
+
+    const arm = () => {
+      if (motionQuery.matches) hold();
+      else start();
+    };
+
+    const near = () => {
+      const box = video.getBoundingClientRect();
+      return box.top < window.innerHeight + 160 && box.bottom > -160;
+    };
+
+    if (near()) arm();
+    else {
+      hold();
+      if (source) source.removeAttribute("src");
+      video.removeAttribute("autoplay");
+      const watch = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          watch.disconnect();
+          arm();
+        },
+        { rootMargin: "160px" },
+      );
+      watch.observe(video);
+    }
+
+    motionQuery.addEventListener("change", () => {
+      if (motionQuery.matches) hold();
+    });
+  }
+</script>
+<style>
+  .demo h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+    max-width: 18ch;
+    margin-bottom: 32px;
+  }
+  .card {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    margin: 0;
+    max-width: 18rem;
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 540 / 1136;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: white;
+  }
+  .play {
+    justify-self: center;
+    border: 0;
+  }
+  figcaption {
+    max-width: 36ch;
+    text-align: center;
+    text-wrap: balance;
+    font-weight: 650;
+  }
+  .note {
+    margin-top: 16px;
+    max-width: 62ch;
+    color: var(--muted);
+  }
+</style>

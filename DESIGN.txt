@@ -544,3 +544,29 @@ sideways. The setup link wraps with the sentence and keeps a 3px focus
 outline. The store actions stay together. No personal name appears in
 the closing, the hub link, the page schema or the preview notes.
 Physical phones and other browsers were not tested.
+
+Quick Estimates — add-room demo clip
+
+Pass 1. The task: a painter should see a room, its dimensions and a photo
+go in before reading the longer walkthrough. Compare
+  A replace the hero room editor with the clip
+  B keep the hero and put the clip in the hero column under the actions
+  C keep the hero, then a short band with the heading and the clip
+A drops the still editor from the first screen. B puts two phones in the
+hero. Choose C. The clip sits right after the hero, in the same rounded
+card as the captures: 12px radius, 1px rule, 18rem wide, caption under
+the frame. The heading is the supplied line, “Add a room, dimensions and
+photos in a minute.” No other timing claim. The frame keeps the clip’s
+540 by 1136 ratio so the page does not jump. With reduced motion the
+poster stays up and a play control starts the clip. On a phone the band
+follows the hero capture, so the file waits until the band is near.
+
+Pass 2. Checked the band in Chrome at 320, 390, 768 and 1440 CSS pixels,
+plus text at 200%. The page does not scroll sideways. The frame keeps
+the 540 by 1136 ratio at each width. On desktop the clip autoplays muted
+and the pause control stops it. At 390 and below the file waits until
+the band is near, then plays. With reduced motion the poster stays up
+and Play demo starts the clip. Tab reached that control with a 3px
+outline. The play button first drew a browser border, so the border was
+removed to match the other gold actions. Retested at 390 and 1440.
+Physical phones and other browsers were not tested.
