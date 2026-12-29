@@ -65,7 +65,7 @@ You can attach room photos from your camera or photo gallery. Review your photo 
 
 The Pricing area is where you dial in rates and apply discounts. Your rate summary shows:
 
-- [Time and labor
+- Time and labor
 - Materials
 - Final price, gross profit, and margin
 
@@ -81,6 +81,6 @@ Use the Review area to preview your estimate and scope output. Keep in mind that
 
 ## Related Pages
 
-- Projects guide](/docs/guide/projects-estimates-invoices)
+- [Projects guide](/docs/guide/projects-estimates-invoices)
 - [Items reference](/docs/reference/items)
 - [Account settings guide](/docs/guide/account-settings)

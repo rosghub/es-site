@@ -15,28 +15,28 @@ Your account console is the central hub for configuring your organization and ma
 
 Upload a PNG or JPG logo and add a short caption to personalize your document
 previews and customer-facing output. You can replace or remove your logo at any
-time from the Branding page.
+time from the [Branding](/console/branding) page.
 
 It's worth previewing your final document output after making changes — your logo and caption may appear differently depending on the export format.
 
 ## Display Defaults
 
-Display Options let you set defaults for how new estimates, invoices, and work views are presented. There are two groups of settings here:
+[Display Options](/console/display-options) let you set defaults for how new estimates, invoices, and work views are presented. There are two groups of settings here:
 
 - **Invoice display defaults** — control room pricing, line item pricing, list-style item display, and coat labels.
 - **Work display defaults** — control whether line, room, section, or project time appears on work output.
 
-These defaults apply to new or newly rendered work. Changing them won't retroactively update existing projects.
+Each teammate sets their own defaults. Yours apply only to projects you create after setting them. Changing them won't retroactively update existing projects.
 
 ## Invoice Content
 
-Invoice Content is where you manage reusable project note templates and your invoice disclaimer text. Note templates help you standardize the language that gets added to new projects, and the disclaimer appears below customer document content.
+[Invoice Content](/console/invoice-content) is where you manage reusable project note templates and your invoice disclaimer text. Note templates help you standardize the language that gets added to new projects, and the disclaimer appears below customer document content.
 
 Because estimates and invoices can share page behavior, preview your output after editing to make sure your wording lands the way you expect.
 
 ## Messaging
 
-Messaging settings give you control over three things: which project emails are copied to your internal inbox, customer reply addresses, and the introductory text on estimate and invoice emails.
+[Messaging](/console/email) settings give you control over three things: which project emails are copied to your internal inbox, customer reply addresses, and the introductory text on estimate and invoice emails.
 
 Internal copy lists are validated before saving, so you'll know right away if an address is malformed. For reply routing, you can either use a shared support address or let replies go back to the project creator.
 
@@ -51,18 +51,18 @@ You can also update your introductions while sending: owners and admins who edit
 ## Webhooks
 
 Webhooks connect EstimateSync with a CRM, form service, spreadsheet, or
-automation tool. Use the console to copy the inbound contact and sold-project
-endpoints, manage their secret keys, or choose where EstimateSync sends
-outbound project events.
+automation tool. Use [Webhooks in the console](/console/webhooks) to copy the
+inbound contact and sold-project endpoints, manage their secret keys, or choose
+where EstimateSync sends outbound project events.
 
 The [Integrations guide](/docs/guide/integrations) explains the request headers,
 JSON bodies, responses, outbound event data, and webhook signature checks.
 
 ## Payments
 
-Payment Settings define your organization-level defaults for payment requests. You can configure:
+[Payment Settings](/console/payments) define your organization-level defaults for payment requests. You can configure:
 
-- [Email receipt behavior
+- Email receipt behavior
 - Default deposit
 - Cash and check instructions
 - Payment links
@@ -73,11 +73,11 @@ Payment links must use HTTPS URLs. They open outside of EstimateSync, so treat t
 
 ## Members and Organization
 
-Members and Organization controls live in the account console, but the details — roles, invites, ownership transfer, leaving, and rejoining — are covered in the team access guide.
+[Members](/console/members) and [Organization](/console/organization) controls live in the account console, but the details — roles, invites, ownership transfer, leaving, and rejoining — are covered in the team access guide.
 
 ## Related Pages
 
-- Account and team access guide](/docs/guide/account-team-access)
+- [Account and team access guide](/docs/guide/account-team-access)
 - [Integrations guide](/docs/guide/integrations)
 - [Payment settings reference](/docs/reference/payment-settings)
 - [Projects guide](/docs/guide/projects-estimates-invoices)

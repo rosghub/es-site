@@ -1,6 +1,5 @@
-// Rules every page in this folder follows. The es-site repo checks them with
-// `npm run check`, and the estimate-sync monorepo's docs pipeline imports them,
-// so a page that passes here also passes the monorepo build.
+// Rules every page in this folder follows. `npm run check` and every site build
+// apply them.
 import * as yaml from "js-yaml";
 
 // Only repository-level guides are exempt. Help pages with the same names
