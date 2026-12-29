@@ -9,7 +9,7 @@ audience: "signed-up users; account admins"
 
 # Payment Settings
 
-Payment Settings define the organization-level defaults your payment request workflows use.
+[Payment Settings](/console/payments) define the organization-level defaults your payment request workflows use.
 
 ## Settings
 

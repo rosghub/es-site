@@ -32,7 +32,7 @@ When your draft or revision is ready, send it to publish a customer-facing estim
 
 You can edit the email introduction before sending. If you're an owner or admin, you can also save your edited introduction as the default for future estimate and invoice emails.
 
-Need to loop someone in? When you send or resend, you can add one-time CC recipients who get a copy of that customer email. They apply to that send only — they aren't saved for next time — and they work alongside the internal copy list configured in **Account Settings**.
+Need to loop someone in? When you send or resend, you can add one-time CC recipients who get a copy of that customer email. They apply to that send only — they aren't saved for next time — and they work alongside the [internal copy list](/console/email) configured in **Account Settings**.
 
 Each sent version gets its own shareable link. Your customer's view includes the project details, notes, room or service breakdowns, totals, any discounts, your branding, and a PDF download option. Paint items you've marked as not included stay visible in the breakdown with a **Not Included** label instead of a price.
 
@@ -58,20 +58,40 @@ the customer email — they're never added to the team work-order email.
 
 When a project becomes sold, the normal work-order email goes to your team,
 with links to view the work order and schedule the job in a calendar. You
-control who receives that email in **Account Settings**. On the work order
+control who [receives that email](/console/email) in **Account Settings**. On the work order
 itself, not-included paint items appear as a *Not included* note under their room
 rather than as work rows.
 
 **Version History** lets you look back at every sent snapshot. From there, you can preview past versions, start a revision from any of them, or mark a specific version as sold.
 
+Once billing starts, choose **Change Order** to revise. The balance and
+payments stay with the sold invoice until you mark the revision sold or your
+customer confirms it. EstimateSync then subtracts what the customer paid,
+after refunds, from the new total.
+
+If the customer has overpaid, you'll see **Credit Owed**. Refund the credit
+and record it before requesting or recording another payment.
+
 ## Track Payment Progress
 
 Once a project is sold, payment tracking kicks in. The Payment Progress section gives you a full picture of the project's financials:
 
-- [Invoice amount and deposit status
+- Invoice amount and deposit status
 - Paid and refunded amounts
 - Outstanding balance
 - Payment requests, manual payment records, and refunds
+
+In the mobile app, teammates with project access can request and record
+payments from **Payment Progress**. Choose **Send Payment Request** to email
+the customer. Enable a payment link or cash and check instructions in
+[Payment Settings](/console/payments) first.
+
+Use **Record Manual Payment** for money you received outside the app, or
+**Mark as Paid** on a request. Keep each amount within the open balance.
+
+Only owners and admins can choose **Refund** from the payment's menu in
+**Payment History**. Return the money separately and record the refund here
+to update the balance.
 
 When you mark a project sold in the app, the confirmation can include a Deposit Request field while the deposit can still change. The first sale uses the organization default when configured. A later sale starts from the unpaid part of the stored deposit. You can change or clear the amount, up to the invoice balance.
 
@@ -81,7 +101,7 @@ When a deposit remains unpaid, the customer invoice and invoice email show a **D
 
 For the big picture, check the **Payments** card on your dashboard — it totals the open balance across your projects for the current view. Open it to see the **Open Balances** list, which starts on projects that still carry a balance and can also be filtered to show all billed projects, projects waiting on a deposit, or fully paid work. Selecting any project takes you straight to its Payment Progress.
 
-You configure payment setup and payment links in **Account Settings**. Payment Progress on the project itself shows you what's actually happened — payments received, refunds issued, and the current balance.
+Payment Progress on the project itself shows you what's actually happened — payments received, refunds issued, and the current balance.
 
 ## Notes and Deletion
 
@@ -91,6 +111,6 @@ Deleting a project is permanent. Don't delete a project unless you're sure the w
 
 ## Related Pages
 
-- Project editor guide](/docs/guide/project-editor)
+- [Project editor guide](/docs/guide/project-editor)
 - [Project statuses reference](/docs/reference/project-statuses)
 - [Payment settings reference](/docs/reference/payment-settings)

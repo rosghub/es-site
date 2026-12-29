@@ -1,11 +1,10 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import { published } from "../../config/help.mjs";
 
 export async function getStaticPaths() {
-  const entries = (await getCollection("help"))
-    .filter((e) => !e.data.draft)
-    .sort((a, b) => a.id.localeCompare(b.id));
+  const entries = published(await getCollection("help"));
   const index = entries.map((e) => ({
     href: "/docs/" + e.id,
     title: e.data.title,

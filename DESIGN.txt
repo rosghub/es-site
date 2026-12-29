@@ -659,3 +659,63 @@ are lazy loaded. With reduced motion the four clips stay on the poster and
 show Play demo. Tab reached a jump link and a play control, each with a
 3px outline. The project-notes still keeps its own wide crop beside the
 photo-note clip. Physical phones and other browsers were not tested.
+
+Pass 2, after the shared player changed. Rechecked the shorter page in
+Chrome at 320, 390, 768 and 1440 CSS pixels. The page does not scroll
+sideways. Each clip keeps the 540 by 1140 ratio. Near the viewport the
+clip plays and offers Pause demo. With reduced motion the poster stays
+up, the file is not loaded, and Play demo starts it. Quick Estimates
+still pairs its clip with the three benefits. Physical phones and other
+browsers were not tested.
+
+Quick Estimates and gallery demo playback
+
+Pass 1. A painter needs to pause the recording to read the room totals.
+  A [phone with native controls over the bottom of the app]
+  B [phone] / [Play demo or Pause demo] / [caption]
+Keep B with the 16px gaps. It leaves the app visible while paused. Use A
+when scripts are off so the clip still works. Keep the left-aligned Archivo
+heading, Commissioner caption, ink #1e2d4a on paper #faf8f4, white #ffffff
+phone and gold #f5a623 button. Keep the poster still for reduced motion.
+
+The rate substitutions recorded above apply only to the three Room Defaults
+captures. For future captures set example values in the app before recording.
+
+Pass 2. In Chrome the old markup allowed the browser to request the clip
+before the motion check. Moved the file URL to data-src and tested the
+built page at 320, 390, 768 and 1440 CSS pixels, plus 720 with doubled
+text. No sideways page scroll. The phone and focus outline fit. Space
+paused and Enter resumed. The clip loaded once near the viewport and
+paused when reduced motion was enabled. With reduced motion on at 390,
+the poster stayed still and no video loaded until a tap. Checked the
+gallery at 390 and native playback without scripts at 320 and 1440.
+Physical phones and other browsers were not tested.
+
+Quick Estimates — follow a room from the walkthrough to the quote
+
+Pass 1. A painter wants to see which parts of a bid can be captured on site.
+  A [hero] / [centered clip] / [three benefits] / [room] / [two passes]
+  B [hero] / [heading and benefits | clip] / [two passes] / [room]
+Choose B. Centering the clip alone would still separate the work on the
+phone from the reason to do it. Keep the headline and room editor, cut the
+extra tagline and bring the actions up. Keep the two plans together on teal
+so the reader can follow the same rooms twice. Put the final room check next
+to the nail holes. Use 40–64px between sections and 24px between benefits.
+On phones put the centered clip between the heading and the benefits.
+
+Keep left-aligned Archivo headings and Commissioner copy, ink #1e2d4a on
+paper #faf8f4, white #ffffff behind the demo, gold #f5a623 for actions and
+teal #1a9e8f for measured trim. Keep each caption with its screen.
+
+Pass 2. Checked the local build in Chrome at 320, 390, 768, 1024, 1280 and
+1440 CSS pixels, plus 720 with doubled text. The first version split
+“room-by-room” at 320. Scaled the heading on small phones and tightened
+the steps. On retest the heading fit in three lines and both actions and
+the start of the room editor were visible at 320 by 660. The clip sits
+beside the three benefits at 768 and centers above them at 390. The two
+plans follow the demo. No sideways page scroll.
+
+Tested the hero links, FAQ keyboard control, focus outline and gallery
+player. Space paused and Enter resumed. With reduced motion the phone
+waited for a tap. Native playback worked without scripts at 320 and 1440.
+Physical devices and other browsers were not tested.

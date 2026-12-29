@@ -54,8 +54,39 @@ for (const { label, href } of published)
     for (const other of Object.values(features))
       if (other.label !== label)
         assert.ok(main.includes('href="' + other.href + '"'), other.label);
-    assert.equal(
-      html.includes('id="review-notes"'),
-      process.env.SITE_MODE !== "production",
-    );
+    if (process.env.SITE_MODE === "production" || href === features.quick.href)
+      assert.ok(!html.includes('id="review-notes"'));
   });
+
+test("the preview gallery demonstrates optional review notes", {
+  skip: ["staging", "production"].includes(process.env.SITE_MODE),
+}, () => {
+  assert.ok(page("/gallery").includes('id="review-notes"'));
+});
+
+test("the room demo waits for playback and offers native controls without JS", () => {
+  const html = page(features.quick.href);
+  const video = html.match(/<video\b[^>]*\bdata-demo\b[^>]*>/)[0];
+  assert.match(video, /data-src="[^"]+\.mp4"/);
+  assert.doesNotMatch(video, /\s(?:src=|autoplay\b)/);
+  assert.match(video, /preload="none"/);
+  const fallback = html.match(/<noscript>\s*(<video\b[^>]*>)/)[1];
+  assert.match(fallback, /\scontrols\b/);
+  assert.doesNotMatch(fallback, /\sautoplay\b/);
+  const file = video.match(/data-src="([^"]+)"/)[1];
+  assert.ok(fallback.includes('src="' + file + '"'));
+  assert.ok(existsSync("dist" + file));
+});
+
+test("Quick Estimates pairs the demo with three benefits, then shows both passes", () => {
+  const sections = page(features.quick.href).split("</section>");
+  const index = sections.findIndex((section) => section.includes("data-demo-play"));
+  assert.ok(index >= 0);
+  const demo = sections[index];
+  assert.equal(demo.match(/<h3\b/g)?.length, 3);
+  assert.ok(demo.indexOf("<video") < demo.indexOf("<h3"));
+  const walkthrough = sections[index + 1];
+  assert.match(walkthrough, /On the first pass/);
+  assert.match(walkthrough, /On the second pass/);
+  assert.equal(walkthrough.match(/<svg\b/g)?.length, 2);
+});
