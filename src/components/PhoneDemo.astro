@@ -11,25 +11,21 @@ const {
   label,
   caption,
   note,
-  heading,
 } = Astro.props;
 const player = { poster, width, height, "aria-label": label, preload: "none" };
 ---
 
-<section class="demo block">
-  <div class="wrap">
-    {heading && <h2>{heading}</h2>}
-    <figure class="card">
-      <video {...player} hidden muted loop playsinline data-demo data-src={src}></video>
-      <noscript>
-        <video {...player} controls playsinline src={src}></video>
-      </noscript>
-      <button type="button" class="button play" data-demo-play hidden>Play demo</button>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
-    {note && <p class="note">{note}</p>}
-  </div>
-</section>
+<figure class="card">
+  <video {...player} hidden muted loop playsinline data-demo data-src={src}></video>
+  <noscript>
+    <video {...player} controls playsinline src={src}></video>
+  </noscript>
+  <button type="button" class="button play" data-demo-play hidden>Play demo</button>
+  <figcaption>
+    {caption}
+    {note && <p>{note}</p>}
+  </figcaption>
+</figure>
 <script>
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -73,29 +69,29 @@ const player = { poster, width, height, "aria-label": label, preload: "none" };
   }
 </script>
 <style>
-  .demo h2 {
-    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
-    max-width: 18ch;
-    margin-bottom: 32px;
-  }
   .card {
     display: grid;
     justify-items: center;
     gap: 16px;
-    margin: 0;
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
+  video, noscript {
     max-width: 18rem;
+    width: 100%;
   }
   video {
     display: block;
-    width: 100%;
     height: auto;
-    aspect-ratio: 540 / 1136;
     border: 1px solid var(--rule);
     border-radius: 12px;
     background: white;
   }
   .play {
-    justify-self: center;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    padding-block: 10px;
     border: 0;
   }
   figcaption {
@@ -104,9 +100,9 @@ const player = { poster, width, height, "aria-label": label, preload: "none" };
     text-wrap: balance;
     font-weight: 650;
   }
-  .note {
-    margin-top: 16px;
-    max-width: 62ch;
-    color: var(--muted);
+  figcaption p {
+    margin-top: 4px;
+    font-size: 1rem;
+    font-weight: 400;
   }
 </style>

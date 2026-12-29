@@ -593,3 +593,32 @@ paused when reduced motion was enabled. With reduced motion on at 390,
 the poster stayed still and no video loaded until a tap. Checked the
 gallery at 390 and native playback without scripts at 320 and 1440.
 Physical phones and other browsers were not tested.
+
+Quick Estimates — follow a room from the walkthrough to the quote
+
+Pass 1. A painter wants to see which parts of a bid can be captured on site.
+  A [hero] / [centered clip] / [three benefits] / [room] / [two passes]
+  B [hero] / [heading and benefits | clip] / [two passes] / [room]
+Choose B. Centering the clip alone would still separate the work on the
+phone from the reason to do it. Keep the headline and room editor, cut the
+extra tagline and bring the actions up. Keep the two plans together on teal
+so the reader can follow the same rooms twice. Put the final room check next
+to the nail holes. Use 40–64px between sections and 24px between benefits.
+On phones put the centered clip between the heading and the benefits.
+
+Keep left-aligned Archivo headings and Commissioner copy, ink #1e2d4a on
+paper #faf8f4, white #ffffff behind the demo, gold #f5a623 for actions and
+teal #1a9e8f for measured trim. Keep each caption with its screen.
+
+Pass 2. Checked the local build in Chrome at 320, 390, 768, 1024, 1280 and
+1440 CSS pixels, plus 720 with doubled text. The first version split
+“room-by-room” at 320. Scaled the heading on small phones and tightened
+the steps. On retest the heading fit in three lines and both actions and
+the start of the room editor were visible at 320 by 660. The clip sits
+beside the three benefits at 768 and centers above them at 390. The two
+plans follow the demo. No sideways page scroll.
+
+Tested the hero links, FAQ keyboard control, focus outline and gallery
+player. Space paused and Enter resumed. With reduced motion the phone
+waited for a tap. Native playback worked without scripts at 320 and 1440.
+Physical devices and other browsers were not tested.

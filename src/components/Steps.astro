@@ -41,4 +41,11 @@ const { steps } = Astro.props;
   p {
     margin-top: 8px;
   }
+  @media (max-width: 30rem) {
+    li {
+      grid-template-columns: 2rem 1fr;
+      column-gap: 12px;
+      padding-block: 16px;
+    }
+  }
 </style>

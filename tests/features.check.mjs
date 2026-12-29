@@ -77,3 +77,16 @@ test("the room demo waits for playback and offers native controls without JS", (
   assert.ok(fallback.includes('src="' + file + '"'));
   assert.ok(existsSync("dist" + file));
 });
+
+test("Quick Estimates pairs the demo with three benefits, then shows both passes", () => {
+  const sections = page(features.quick.href).split("</section>");
+  const index = sections.findIndex((section) => section.includes("data-demo-play"));
+  assert.ok(index >= 0);
+  const demo = sections[index];
+  assert.equal(demo.match(/<h3\b/g)?.length, 3);
+  assert.ok(demo.indexOf("<video") < demo.indexOf("<h3"));
+  const walkthrough = sections[index + 1];
+  assert.match(walkthrough, /On the first pass/);
+  assert.match(walkthrough, /On the second pass/);
+  assert.equal(walkthrough.match(/<svg\b/g)?.length, 2);
+});
