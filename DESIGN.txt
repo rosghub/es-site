@@ -570,3 +570,26 @@ and Play demo starts the clip. Tab reached that control with a 3px
 outline. The play button first drew a browser border, so the border was
 removed to match the other gold actions. Retested at 390 and 1440.
 Physical phones and other browsers were not tested.
+
+Quick Estimates and gallery demo playback
+
+Pass 1. A painter needs to pause the recording to read the room totals.
+  A [phone with native controls over the bottom of the app]
+  B [phone] / [Play demo or Pause demo] / [caption]
+Keep B with the 16px gaps. It leaves the app visible while paused. Use A
+when scripts are off so the clip still works. Keep the left-aligned Archivo
+heading, Commissioner caption, ink #1e2d4a on paper #faf8f4, white #ffffff
+phone and gold #f5a623 button. Keep the poster still for reduced motion.
+
+The rate substitutions recorded above apply only to the three Room Defaults
+captures. For future captures set example values in the app before recording.
+
+Pass 2. In Chrome the old markup allowed the browser to request the clip
+before the motion check. Moved the file URL to data-src and tested the
+built page at 320, 390, 768 and 1440 CSS pixels, plus 720 with doubled
+text. No sideways page scroll. The phone and focus outline fit. Space
+paused and Enter resumed. The clip loaded once near the viewport and
+paused when reduced motion was enabled. With reduced motion on at 390,
+the poster stayed still and no video loaded until a tap. Checked the
+gallery at 390 and native playback without scripts at 320 and 1440.
+Physical phones and other browsers were not tested.

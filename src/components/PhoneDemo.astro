@@ -13,26 +13,17 @@ const {
   note,
   heading,
 } = Astro.props;
+const player = { poster, width, height, "aria-label": label, preload: "none" };
 ---
 
 <section class="demo block">
   <div class="wrap">
     {heading && <h2>{heading}</h2>}
     <figure class="card">
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata"
-        poster={poster}
-        width={width}
-        height={height}
-        aria-label={label}
-        data-demo
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      <video {...player} hidden muted loop playsinline data-demo data-src={src}></video>
+      <noscript>
+        <video {...player} controls playsinline src={src}></video>
+      </noscript>
       <button type="button" class="button play" data-demo-play hidden>Play demo</button>
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
@@ -42,75 +33,42 @@ const {
 <script>
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  for (const video of document.querySelectorAll("video[data-demo]")) {
-    const button = video.parentElement?.querySelector("[data-demo-play]");
-    const source = video.querySelector("source");
-    const file = source?.getAttribute("src");
-    let loaded = false;
+  for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-demo]")) {
+    const button = video.parentElement?.querySelector<HTMLButtonElement>("[data-demo-play]");
+    const file = video.dataset.src;
+    if (!button || !file) continue;
 
-    const showButton = (text) => {
-      if (!button) return;
-      button.hidden = false;
-      button.textContent = text;
+    const updateLabel = () => {
+      button.textContent = video.paused ? "Play demo" : "Pause demo";
     };
-
-    const load = () => {
-      if (loaded || !file || !source) return;
-      loaded = true;
-      source.setAttribute("src", file);
-      video.load();
-    };
-
     const start = () => {
-      load();
+      if (!video.src) video.src = file;
       video.muted = true;
-      const play = video.play();
-      if (play) play.catch(() => showButton("Play demo"));
-      showButton("Pause demo");
+      video.play().catch(updateLabel);
     };
 
-    const hold = () => {
-      video.pause();
-      video.removeAttribute("autoplay");
-      showButton("Play demo");
-    };
+    video.addEventListener("play", updateLabel);
+    video.addEventListener("pause", updateLabel);
+    video.hidden = false;
+    button.hidden = false;
 
-    button?.addEventListener("click", () => {
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watch.disconnect();
+        if (!motionQuery.matches && !video.src) start();
+      },
+      { rootMargin: "160px" },
+    );
+    watch.observe(video);
+
+    button.addEventListener("click", () => {
+      watch.disconnect();
       if (video.paused) start();
-      else {
-        video.pause();
-        showButton("Play demo");
-      }
+      else video.pause();
     });
-
-    const arm = () => {
-      if (motionQuery.matches) hold();
-      else start();
-    };
-
-    const near = () => {
-      const box = video.getBoundingClientRect();
-      return box.top < window.innerHeight + 160 && box.bottom > -160;
-    };
-
-    if (near()) arm();
-    else {
-      hold();
-      if (source) source.removeAttribute("src");
-      video.removeAttribute("autoplay");
-      const watch = new IntersectionObserver(
-        (entries) => {
-          if (!entries.some((entry) => entry.isIntersecting)) return;
-          watch.disconnect();
-          arm();
-        },
-        { rootMargin: "160px" },
-      );
-      watch.observe(video);
-    }
-
     motionQuery.addEventListener("change", () => {
-      if (motionQuery.matches) hold();
+      if (motionQuery.matches) video.pause();
     });
   }
 </script>
