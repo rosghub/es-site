@@ -24,6 +24,10 @@ praise, repeated calls to action and claims of being the best.
   estimate, a revision changes scope, a deposit changes the balance or
   permissions affect a handoff. Distinguish recording a check from
   collecting a payment.
+- **Feature pages** cover one capability for painters. Open with the task,
+  show the app or a drawing beside each explanation, and number the steps.
+  Mention handymen and remodelers only below the steps. Questions on the
+  page also feed its structured data.
 - **Articles** teach a method the reader can use. Retain bylines, dates,
   citations, worked examples and tools. Put the diagram by the calculation.
   Link to the relevant product step or sample when it helps check the work.

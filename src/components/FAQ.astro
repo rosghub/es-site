@@ -1,6 +1,6 @@
 ---
 import { estimating, home } from "../config/site.mjs";
-const questions = [
+const homeQuestions = [
   [
     "What does EstimateSync cost?",
     "EstimateSync is free to use for a limited time.",
@@ -44,16 +44,21 @@ const questions = [
     home + "/projects",
   ],
 ];
+const {
+  id = "homepage-faq-title",
+  title: heading = "Before your first bid",
+  questions = homeQuestions,
+} = Astro.props;
 ---
 
-<section class="block wrap grid" id="homepage-faq-title">
-  <h2>Before your first bid</h2>
+<section class="block wrap grid" {id}>
+  <h2>{heading}</h2>
   <div>
     {questions.map(([title, answer, label, href]) => (
       <details>
         <summary>{title}</summary>
         <p>
-          {answer} <a href={href}>{label}</a>
+          {answer}{href && <> <a href={href}>{label}</a></>}
         </p>
       </details>
     ))}

@@ -25,6 +25,7 @@ Account and support services are outside this preview.
 | Home | `src/pages/paint-estimate-app/index.astro` |
 | Products and articles | Astro and MDX in `src/pages/paint-estimate-app/` |
 | Pricing, Sample Estimate and Our Story | `src/pages/` |
+| Feature pages | `src/layouts/Feature.astro`, with links in `src/config/features.mjs` |
 | Help | Markdown in `docs/guide/` and `docs/reference/` |
 | Page frames and reusable UI | `src/layouts/` and `src/components/` |
 | Styles and gallery | `src/styles/site.css` and `src/Gallery.astro` |
@@ -32,6 +33,10 @@ Account and support services are outside this preview.
 | Images | `public/` |
 
 Check reserved routes in `scripts/page-rules.mjs` before adding a page.
+For feature pages, copy `quick-estimates.astro`, replace the copy, captures
+and drawing, then update that feature’s `href` and `summary` in
+`src/config/features.mjs` to link it from home. List open questions in
+`notes`. They appear in previews and stay out of production.
 For articles, match the existing MDX layout, author, dates, jump links
 and heading IDs. For help, supply `title`, `description` and `"intended URL"`
 matching the file path without `.md`. Set `draft: true` for unpublished

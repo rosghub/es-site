@@ -1,0 +1,75 @@
+---
+// A row of reviewed phone captures. Pass screens as { image, takeaway }.
+// Wide screens show the row. Narrow screens scroll sideways so each
+// screen stays large enough to read, and the next card peeks in.
+import Capture from "./Capture.astro";
+
+const { label = "App screens", note, screens = [] } = Astro.props;
+---
+
+<section class="screens block">
+  <div class="wrap">
+    <div
+      class="deck"
+      tabindex="0"
+      role="region"
+      aria-label={label}
+    >
+      {
+        screens.map(({ image, takeaway }) => (
+          <Capture
+            image={image}
+            takeaway={takeaway}
+            sizes="(max-width: 52rem) 78vw, 18rem"
+          />
+        ))
+      }
+    </div>
+    {note && <p class="note">{note}</p>}
+  </div>
+</section>
+<style>
+  .screens {
+    padding-top: 32px;
+  }
+  .deck {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 4px 12px;
+    margin-inline: -4px;
+  }
+  .deck :global(.capture) {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 min(18rem, 78vw);
+    scroll-snap-align: start;
+  }
+  .deck :global(.shot figcaption) {
+    margin-top: auto;
+  }
+  .deck :global(.shot img) {
+    width: 100%;
+  }
+  .note {
+    margin-top: 24px;
+    max-width: 62ch;
+    color: var(--muted);
+  }
+  @media (min-width: 64rem) {
+    .deck {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 18rem));
+      justify-content: start;
+      gap: 40px clamp(24px, 4vw, 48px);
+      overflow: visible;
+      padding: 0;
+      margin: 0;
+    }
+    .deck :global(.capture) {
+      flex: none;
+      height: 100%;
+    }
+  }
+</style>

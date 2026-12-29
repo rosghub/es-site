@@ -450,3 +450,175 @@ and excludes Repairs. The small labels are also covered in the copy.
 No overflow at 720px or with doubled text. The pricing link showed a
 keyboard outline and opened Estimating on an emulated tap. Physical
 phones and other browsers were not tested.
+
+Quick Estimates — first feature page and shared layout
+
+Pass 1. The task: a painter in a customer's house decides whether this app
+keeps up with a walkthrough. Five more feature pages will reuse the frame.
+Compare
+  A [centered pitch] / [six icon cards] / [screens in a row] / [questions]
+  B [H1 and actions | room editor] / [three short outcomes]
+    [the room, measured] / [first pass | second pass on one floor plan]
+    [numbered steps | height field] / [repair | its own line] / [questions]
+A is quick to fill but every feature would look alike and the cards say
+little about a room. Choose B. The floor plan is the one distinctive
+drawing here: the same four Maple Street rooms, walked once to listen and
+once to measure. Other features replace it with evidence of their own.
+
+Keep ink #1e2d4a, muted #4e5f7a, gold #f5a623, teal #1a9e8f, paper #faf8f4
+and white #ffffff. Gold marks the first route and repairs, teal the
+measured trim. Archivo headings and Commissioner copy stay left aligned on
+the 12 columns. Number only the steps, because they happen in order. Put
+the check, questions and related links on one shared 4 | 7 column split so
+the lower page scans as a list. On phones the actions come before the room
+editor, and each drawing sits above the pass it explains.
+
+Changed in review: three gold-topped cards under the hero repeated the
+home page's three document views, so the outcomes use plain columns. A
+second full phone beside the steps would repeat the hero, so crop the
+existing height capture to its three fields. Leave room defaults as a
+described slot until an unretouched capture exists.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for 200% zoom reflow from 1440, and with text at 200%.
+No page scrolls sideways. The 19rem placeholder at 320 was 4px wider than
+the column, so the visual slot now uses a single minmax track. At 768 the
+three outcomes squeezed into uneven columns, so they stay in three columns
+only above 44rem. The first-pass notes sat on the gold route, so they moved
+into the living room. Related links used the font shorthand and lost the
+narrow Archivo cut, so width is set separately. The breadcrumb wraps the
+feature name as a whole. Tab and Shift+Tab showed a 3px outline on every
+main-content stop. Enter opened the last question. Get the App reached the
+download section by click and by tap. The page and FAQ still work without
+JavaScript. The hub link opened the page and Back to the Paint Estimate App
+returned home at 390 and 1440. Physical phones and other browsers were not
+tested. Production builds omit the review list.
+
+Quick Estimates — room default screens
+
+Pass 1. The task: a painter should see that a new room starts filled in,
+and that each default item carries its own production rate and spread
+rate. Compare
+  A three phones in a device bezel beside the room-defaults copy
+  B the properties screen in the side column, with the rate list left out
+  C a full-width row of rounded screen cards under the room-defaults copy
+A wastes room on chrome and suggests a working phone. B hides the items
+that make the estimate faster. Choose C. Reading order is properties
+(setup time and coats), default items, then the ceiling item with its
+production rate and spread rate. Each card uses the existing capture
+treatment: white screen, 12px radius, ink caption, no notch. On a narrow
+screen the row scrolls sideways and the next card peeks in, so the page
+itself does not scroll. Keep the copy left aligned on paper #faf8f4.
+The feature layout gets a screens slot so later pages can reuse the row.
+The owner asked to replace private shop production rates with slow-end
+published figures before these captures go public. Only those digits
+change. Status bars are cropped, and the ceiling editor stops above the
+floating action bar.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for reflow and text at 200%. The page does not scroll
+sideways. At 320, 390 and 768 the screen row scrolls and the next card
+peeks in. At 1440 the three cards sit in one row and the captions line
+up. The shorter ceiling screen left its caption high, so each card now
+stretches and the captions share a baseline. Tab reached the screen row
+with a 3px outline, and the right arrow scrolled it. The published
+captures show 150 ft²/hr, 175 ft²/hr and 45m/coat. Window Frames stays
+20m/coat. Status bars are gone, and the ceiling editor ends above the
+floating bar. Gallery uses the same row. Physical phones and other
+browsers were not tested.
+
+Quick Estimates — closing without a personal name
+
+Pass 1. The closing used to credit a person and a local developer. The
+owner does not want a personal name on this page, and the close should
+stay on the painter trying the workflow. Compare a generic credit,
+“built with a working painting contractor,” with dropping the credit
+and keeping the setup link plus the fictional-customer check. Choose
+the second. A credit line still turns the close toward who made the
+app. Keep the same heading, ink text, gold store actions and two short
+paragraphs.
+
+Pass 2. Checked the closing in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for reflow and text at 200%. The page does not scroll
+sideways. The setup link wraps with the sentence and keeps a 3px focus
+outline. The store actions stay together. No personal name appears in
+the closing, the hub link, the page schema or the preview notes.
+Physical phones and other browsers were not tested.
+
+Quick Estimates — add-room demo clip
+
+Pass 1. The task: a painter should see a room, its dimensions and a photo
+go in before reading the longer walkthrough. Compare
+  A replace the hero room editor with the clip
+  B keep the hero and put the clip in the hero column under the actions
+  C keep the hero, then a short band with the heading and the clip
+A drops the still editor from the first screen. B puts two phones in the
+hero. Choose C. The clip sits right after the hero, in the same rounded
+card as the captures: 12px radius, 1px rule, 18rem wide, caption under
+the frame. The heading is the supplied line, “Add a room, dimensions and
+photos in a minute.” No other timing claim. The frame keeps the clip’s
+540 by 1136 ratio so the page does not jump. With reduced motion the
+poster stays up and a play control starts the clip. On a phone the band
+follows the hero capture, so the file waits until the band is near.
+
+Pass 2. Checked the band in Chrome at 320, 390, 768 and 1440 CSS pixels,
+plus text at 200%. The page does not scroll sideways. The frame keeps
+the 540 by 1136 ratio at each width. On desktop the clip autoplays muted
+and the pause control stops it. At 390 and below the file waits until
+the band is near, then plays. With reduced motion the poster stays up
+and Play demo starts the clip. Tab reached that control with a 3px
+outline. The play button first drew a browser border, so the border was
+removed to match the other gold actions. Retested at 390 and 1440.
+Physical phones and other browsers were not tested.
+
+Quick Estimates and gallery demo playback
+
+Pass 1. A painter needs to pause the recording to read the room totals.
+  A [phone with native controls over the bottom of the app]
+  B [phone] / [Play demo or Pause demo] / [caption]
+Keep B with the 16px gaps. It leaves the app visible while paused. Use A
+when scripts are off so the clip still works. Keep the left-aligned Archivo
+heading, Commissioner caption, ink #1e2d4a on paper #faf8f4, white #ffffff
+phone and gold #f5a623 button. Keep the poster still for reduced motion.
+
+The rate substitutions recorded above apply only to the three Room Defaults
+captures. For future captures set example values in the app before recording.
+
+Pass 2. In Chrome the old markup allowed the browser to request the clip
+before the motion check. Moved the file URL to data-src and tested the
+built page at 320, 390, 768 and 1440 CSS pixels, plus 720 with doubled
+text. No sideways page scroll. The phone and focus outline fit. Space
+paused and Enter resumed. The clip loaded once near the viewport and
+paused when reduced motion was enabled. With reduced motion on at 390,
+the poster stayed still and no video loaded until a tap. Checked the
+gallery at 390 and native playback without scripts at 320 and 1440.
+Physical phones and other browsers were not tested.
+
+Quick Estimates — follow a room from the walkthrough to the quote
+
+Pass 1. A painter wants to see which parts of a bid can be captured on site.
+  A [hero] / [centered clip] / [three benefits] / [room] / [two passes]
+  B [hero] / [heading and benefits | clip] / [two passes] / [room]
+Choose B. Centering the clip alone would still separate the work on the
+phone from the reason to do it. Keep the headline and room editor, cut the
+extra tagline and bring the actions up. Keep the two plans together on teal
+so the reader can follow the same rooms twice. Put the final room check next
+to the nail holes. Use 40–64px between sections and 24px between benefits.
+On phones put the centered clip between the heading and the benefits.
+
+Keep left-aligned Archivo headings and Commissioner copy, ink #1e2d4a on
+paper #faf8f4, white #ffffff behind the demo, gold #f5a623 for actions and
+teal #1a9e8f for measured trim. Keep each caption with its screen.
+
+Pass 2. Checked the local build in Chrome at 320, 390, 768, 1024, 1280 and
+1440 CSS pixels, plus 720 with doubled text. The first version split
+“room-by-room” at 320. Scaled the heading on small phones and tightened
+the steps. On retest the heading fit in three lines and both actions and
+the start of the room editor were visible at 320 by 660. The clip sits
+beside the three benefits at 768 and centers above them at 390. The two
+plans follow the demo. No sideways page scroll.
+
+Tested the hero links, FAQ keyboard control, focus outline and gallery
+player. Space paused and Enter resumed. With reduced motion the phone
+waited for a tap. Native playback worked without scripts at 320 and 1440.
+Physical devices and other browsers were not tested.

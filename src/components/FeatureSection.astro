@@ -1,0 +1,47 @@
+---
+// One idea beside its evidence. Put the copy in the default slot and a
+// drawing or Capture in the `visual` slot. `flip` moves the evidence to the
+// left on wide screens. Phones always read the copy first.
+const { title, id, tone, flip = false } = Astro.props;
+---
+
+<section class:list={["block", tone]} id={id}>
+  <div class:list={["wrap", "grid", { flip }]}>
+    <div class="copy">
+      <h2>{title}</h2>
+      <slot />
+    </div>
+    <div class="visual">
+      <slot name="visual" />
+    </div>
+  </div>
+</section>
+<style>
+  .copy {
+    grid-column: 1/7;
+  }
+  .visual {
+    grid-column: 8/-1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .flip .copy {
+    grid-column: 7/-1;
+    order: 1;
+  }
+  .flip .visual {
+    grid-column: 1/6;
+  }
+  .visual :global(.drawing) {
+    width: 100%;
+  }
+  .copy h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  @media (max-width: 52rem) {
+    .flip .copy {
+      order: 0;
+    }
+  }
+</style>

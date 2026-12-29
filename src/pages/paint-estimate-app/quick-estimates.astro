@@ -1,0 +1,217 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import Capture from "../../components/Capture.astro";
+import Diagram from "../../components/Diagram.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
+import PhoneScreens from "../../components/PhoneScreens.astro";
+import Walkthrough from "../../components/Walkthrough.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { iosAvailable } from "../../config/stores.mjs";
+
+const page = {
+  feature: features.quick,
+  title: "Quick Room-by-Room Painting Estimates | EstimateSync",
+  description:
+    "Build a painting estimate room by room. Add surfaces, repairs and photos during the walkthrough, then review the scope.",
+  headline: "A room-by-room estimate app built for the walkthrough.",
+  intro:
+    "Measure each room, add repairs and attach photos as you walk. Leave with the details you need to price the job.",
+  hero: {
+    image: captures.livingRoom,
+    takeaway:
+      "Real room editor: dimensions, repairs and painting stay together.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomesTitle: "Add a room, dimensions and photos in a minute",
+  outcomes: [
+    [
+      "Keep the room together",
+      "Save the bathroom measurements, surfaces and photos in one place.",
+    ],
+    [
+      "Make small extras visible",
+      "Add the closet door and baseboards while you’re standing there.",
+    ],
+    [
+      "Review before you quote",
+      "Check each room against the job summary before you send a quote.",
+    ],
+  ],
+  stepsTitle: "From walkthrough to estimate",
+  steps: [
+    [
+      "Start the project",
+      "Set up the job and add the first room.",
+    ],
+    [
+      "Capture the work",
+      "Record surfaces, repairs and photos.",
+    ],
+    [
+      "Measure and adjust",
+      "Enter dimensions and adjust rates for the conditions on site.",
+    ],
+    [
+      "Review the whole job",
+      "Fill in missing measurements and review the total before you send the quote.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.heightField,
+    takeaway: "The height is still missing.",
+  },
+  questions: [
+    [
+      "Does quick estimating mean the app chooses my price?",
+      "No. You supply the scope, measurements and pricing assumptions. EstimateSync helps organize and calculate them; it does not replace a site inspection or your judgment.",
+    ],
+    [
+      "Can I include repairs and photos with painting?",
+      "Yes. You can add repairs and photos alongside painting work so the room record reflects more than walls and ceilings.",
+    ],
+    [
+      "Is this useful for handymen and remodelers?",
+      "Yes, particularly when painting and repair work are part of the same visit. These pages focus on that workflow, not on full construction takeoff or trade-specific remodeling assemblies.",
+    ],
+    [
+      "How do I try the app?",
+      iosAvailable
+        ? "Get EstimateSync from the App Store or Google Play."
+        : "Get the Android app on Google Play. For iPhone, enter your email under Join iOS waitlist.",
+    ],
+  ],
+  related: [features.mistakes, features.calculations, features.documents],
+  closing: { title: "Try it on a familiar job" },
+};
+---
+
+<Feature {...page}>
+  <PhoneDemo
+    slot="demo"
+    src="/video/add-room-demo.mp4"
+    poster="/video/add-room-demo-poster.jpg"
+    width={540}
+    height={1136}
+    label="EstimateSync demo. A Bathroom is added, then 6 by 8 by 8 foot dimensions, a window, a door, a closet and baseboards. Line items and totals fill in, a photo is attached, and the room list shows the new Bathroom."
+    caption="A bathroom with a window, a door, a closet and baseboards."
+    note="Prices shown are examples."
+  />
+  <section class="block passes">
+    <div class="wrap">
+      <h2>Walk the job in two passes</h2>
+      <div class="pair">
+        <div>
+          <Walkthrough pass="first" />
+          <p>
+            <strong>On the first pass,</strong> listen to what the customer wants.
+            Capture room names, photos and notes about the work.
+          </p>
+        </div>
+        <div>
+          <Walkthrough pass="second" />
+          <p>
+            <strong>On the second pass,</strong> measure each room and mark the
+            doors, windows, trim and repairs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <FeatureSection title="Turn dimensions into paintable area">
+    <p>
+      Enter the length, width and height. EstimateSync calculates the ceiling
+      area, wall area and perimeter for the room.
+    </p>
+    <p>
+      Painting only the walls? Leave the ceiling, doors and baseboards out
+      of the estimate.
+    </p>
+    <Diagram slot="visual" />
+  </FeatureSection>
+  <Fragment slot="details">
+    <FeatureSection title="Give repairs their own line">
+      <p>
+        If the customer asks you to fill nail holes, add the repair alongside
+        the painting. Attach a photo to show which wall needs work.
+      </p>
+      <p>
+        <strong>Before you leave the room,</strong> check for exceptions. Did you
+        include the extra door and leave out the ceiling the customer wants
+        to keep?
+      </p>
+      <Capture
+        slot="visual"
+        image={captures.livingRoomRepair}
+        takeaway="Filling the nail holes is its own item."
+      />
+    </FeatureSection>
+    <div class="wrap"><hr /></div>
+    <section class="block defaults">
+      <div class="wrap">
+        <h2>Start with your room defaults</h2>
+        <p>
+          Each room starts with your usual setup time, coats and items. Check
+          the rates against what you saw on site. A high ceiling or damaged
+          wall may take longer than usual.
+        </p>
+      </div>
+    </section>
+  </Fragment>
+  <PhoneScreens
+    slot="screens"
+    label="Room defaults screens"
+    note="Displayed rates are interface examples, not suggested production rates."
+    screens={[
+      {
+        image: captures.roomProperties,
+        takeaway: "New rooms start with this setup time and these coats.",
+      },
+      {
+        image: captures.defaultItems,
+        takeaway: "Each default item is already on the new room.",
+      },
+      {
+        image: captures.ceilingItem,
+        takeaway: "Each item keeps its own production rate and spread rate.",
+      },
+    ]}
+  />
+  <Fragment slot="closing">
+    <p>
+      Follow the <a href="/docs/guide/project-editor">setup instructions</a>
+      and build a practice estimate for a fictional customer. Check your rates,
+      document settings and payment workflow before sending your first quote.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .passes {
+    background: color-mix(in srgb, var(--teal) 10%, white);
+  }
+  .passes h2,
+  .defaults h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 40px clamp(32px, 6vw, 88px);
+    margin-top: 24px;
+  }
+  strong {
+    color: var(--ink);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 0;
+  }
+  .defaults {
+    padding-bottom: 0;
+  }
+  .defaults p {
+    max-width: 62ch;
+  }
+</style>

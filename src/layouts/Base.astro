@@ -22,6 +22,7 @@ const {
   author,
   date,
   updated,
+  structuredData = {},
 } = Astro.props;
 const canonical = new URL(
   cleanPath(Astro.url.pathname).replace(/\/$/, ""),
@@ -77,6 +78,7 @@ const schema = {
         publisher: { "@id": publisher["@id"] },
       }
     : {}),
+  ...structuredData,
 };
 ---
 

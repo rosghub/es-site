@@ -1,0 +1,131 @@
+---
+// The Maple Street floor plan, walked once to listen and once to measure.
+import { dimensions as d } from "../config/job.mjs";
+const { pass } = Astro.props;
+const labels = {
+  first:
+    "Floor plan of a living room, dining room, hallway and primary bedroom. One route enters through the hallway and visits every room, with photos and notes marked along the way.",
+  second: `The same floor plan with the living room measured at ${d.length} by ${d.width} feet. Trim, windows and doors are marked in every room, with repairs in the living room and hallway.`,
+};
+const windows = ["M70 20h52", "M196 20h52", "M352 20h54", "M460 236v44"];
+const doors = [
+  "M52 140a28 28 0 0 1 28-28v28",
+  "M364 140a28 28 0 0 1 28-28v28",
+  "M340 204a28 28 0 0 0 28 28v-28",
+];
+---
+
+<svg viewBox="-32 -30 502 356" role="img" aria-label={labels[pass]}>
+  <path d="M20 20H460V310H196V204H20Z" fill="white"></path>
+  {
+    pass === "first" ? (
+      <path
+        d="M-22 184H66V104H226V184H378V98M378 184V252"
+        fill="none"
+        stroke="#f5a623"
+        stroke-width="9"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      />
+    ) : (
+      <path
+        d="M27 27H289V133H27ZM303 27H453V133H303ZM203 211H453V303H203Z"
+        fill="#1a9e8f"
+        fill-opacity=".08"
+        stroke="#1a9e8f"
+        stroke-width="6"
+      />
+    )
+  }
+  <g fill="none" stroke="#1e2d4a" stroke-width="4" stroke-linejoin="round">
+    <path d="M20 148V20H460V310H196V204H20V200"></path>
+    <path
+      d="M20 140H52M80 140H212M240 140H364M392 140H460M296 20V140M196 204H340M368 204H460"
+    >
+    </path>
+  </g>
+  <g fill="#1e2d4a" font-size="21" font-weight="650" text-anchor="middle">
+    <text x="158" y="72">Living room</text>
+    <text x="378" y="72">Dining room</text>
+    <text x="302" y="169">Hallway</text>
+    <text x="328" y="284">Primary bedroom</text>
+  </g>
+  {
+    pass === "first" ? (
+      <g fill="white" stroke="#1e2d4a" stroke-width="3" stroke-linejoin="round">
+        {[
+          [124, 104],
+          [378, 98],
+          [34, 250],
+        ].map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <path d="M-17-9h8l4-6H5l4 6h8v22h-34Z" />
+            <circle r="6.5" cy="2" fill="#f5a623" />
+          </g>
+        ))}
+        {[
+          [198, 104],
+          [378, 244],
+          [34, 292],
+        ].map(([x, y]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <path d="M-12-15H6l6 6v24h-24Z" />
+            <path d="M-6-4H6M-6 3H6M-6 9H2" stroke-width="2.5" />
+          </g>
+        ))}
+        <g fill="#1e2d4a" stroke="none" font-size="19">
+          <text x="62" y="257">
+            Photos
+          </text>
+          <text x="62" y="299">
+            Notes
+          </text>
+        </g>
+      </g>
+    ) : (
+      <g fill="none" stroke="#1e2d4a" stroke-width="3">
+        {windows.map((path) => (
+          <g>
+            <path d={path} stroke-width="12" />
+            <path d={path} stroke="white" stroke-width="6" />
+          </g>
+        ))}
+        {doors.map((path) => (
+          <path d={path} fill="white" />
+        ))}
+        <path d="M20-6v12m0-6H296m0-6V6M-6 20H6M0 20V140m-6 0H6" />
+        <g fill="#f5a623">
+          <circle cx="236" cy="106" r="9" />
+          <circle cx="128" cy="180" r="9" />
+          <circle cx="16" cy="292" r="9" />
+        </g>
+        <g fill="#1e2d4a" stroke="none" font-size="19">
+          <text x="158" y="-10" text-anchor="middle" font-weight="650">
+            {d.length} ft
+          </text>
+          <text
+            transform="translate(-10 80) rotate(-90)"
+            text-anchor="middle"
+            font-weight="650"
+          >
+            {d.width} ft
+          </text>
+          <text x="38" y="257">
+            Trim
+          </text>
+          <text x="38" y="299">
+            Repairs
+          </text>
+        </g>
+        <path d="M4 250h24" stroke="#1a9e8f" stroke-width="6" />
+      </g>
+    )
+  }
+</svg>
+<style>
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>
