@@ -699,3 +699,24 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Payment requests
+
+Pass 1. A painter needs to see what is still owed after a deposit. Compare
+  A reuse the product payments page layout and its check drawing
+  B the shared Feature layout, with the invoice payment summary in the
+    hero because it shows the $3,000 total, the $750 deposit and the
+    $2,250 balance, and a dashed slot for Payment Progress
+Choose B. The receipt card is the evidence already in the registry. No
+clip shows a payment request, so the page uses no demo. Keep the shared
+type, colors and Get the App actions. Do not name a processor. The
+existing /paint-estimate-app/payments product page stays as it is.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The receipt
+hero and the dashed Payment Progress slot stay readable. The first build
+lost the space before the $750 deposit; that space is back. Tab reached
+Get the App, FAQ and download with a visible outline. The existing
+payments product page still loads. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and other
+browsers were not tested.

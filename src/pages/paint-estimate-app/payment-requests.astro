@@ -1,0 +1,188 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { tryApp } from "../../config/stores.mjs";
+import { job, money } from "../../config/job.mjs";
+
+const page = {
+  feature: features.payments,
+  title: "Payment Requests & Open Balances | EstimateSync",
+  description:
+    "Request a painting-job deposit or balance, record cash or check payments and see what is still owed on the invoice.",
+  headline: "Request the payment. See what is still owed.",
+  intro:
+    "A sold job is not a paid job. Request the amount due, record what came in and check the open balance before you follow up.",
+  hero: {
+    image: captures.checkReceipt,
+    takeaway: "After the deposit, the invoice still shows the balance due.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomesTitle: "Sent is not paid. Sold is not collected.",
+  outcomes: [
+    [
+      "Ask for the agreed amount",
+      "Request the deposit or balance that matches this stage of the job.",
+    ],
+    [
+      "Keep the record current",
+      "Record a cash or check payment so the balance can change.",
+    ],
+    [
+      "Know where to follow up",
+      "Open the jobs that still show an amount owed.",
+    ],
+  ],
+  stepsTitle: "How it works, one step at a time",
+  steps: [
+    [
+      "Confirm the agreement",
+      "Check the scope, project total and payment terms before you request money.",
+    ],
+    [
+      "Request the amount due",
+      "Send a payment request for this stage of the job.",
+    ],
+    [
+      "Verify and record receipt",
+      "Match the payment to the project and record it.",
+    ],
+    [
+      "Review the remaining balance",
+      "See what is still owed and follow up yourself when needed.",
+    ],
+  ],
+  stepsCapture: {
+    takeaway: "Payment Progress keeps the request, payments and balance together.",
+    note: "This slot is waiting for a Payment Progress capture.",
+  },
+  questions: [
+    [
+      "Can I record a check or cash payment?",
+      "Yes. Record a manual payment for money you received outside the app. Keep the amount within the open balance, then check the invoice again.",
+    ],
+    [
+      "Are payment reminders automatic?",
+      "No. Follow up yourself after you check the payment history, the project and the amount still due.",
+    ],
+    [
+      "Which payment processors are supported?",
+      "You can add an external HTTPS payment link and cash or check instructions. This page does not name a processor or a transaction fee.",
+    ],
+    [
+      "Does a sold project count as paid?",
+      "No. Sold is a sales milestone. Use the payment record and the remaining balance to see what is collected.",
+    ],
+    ["How do I try the app?", tryApp()],
+  ],
+  related: [features.documents, features.workspace, features.quick],
+  closing: { title: "Check the balance before you follow up" },
+  notes: [
+    [
+      "MEDIA NEEDED: Payment Progress",
+      "Need a fictional Payment Progress capture showing a request, a recorded payment and the open balance, with no client name, email, phone or notification.",
+    ],
+    [
+      "MEDIA NEEDED: Open Balances",
+      "Need a privacy-safe Open Balances list, with no client names or dashboard notifications.",
+    ],
+    [
+      "VERIFY: payment methods",
+      "Help docs describe cash or check instructions and external HTTPS payment links. Confirm the current request screen before naming any processor, fee or settlement timing.",
+    ],
+    [
+      "VERIFY: receipt steps",
+      "The product payments page says recording a check lets you send a receipt. Confirm the current receipt control before adding more detail.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <section class="block" id="balance">
+    <div class="wrap prose">
+      <h2>A quote is only the start of the payment conversation</h2>
+      <p>
+        A customer can approve the work before paying a deposit or the final
+        balance. Keep those states separate. A sold job may need a request. A
+        sent request may still need a payment. A received payment needs a
+        record.
+      </p>
+      <p>
+        On this sample invoice the total is {money(job.price)}. A{" "}
+        {money(job.deposit)} deposit leaves {money(job.balance)} still due.
+        Those figures illustrate the screen. They are not a recommended deposit.
+      </p>
+      <p>
+        <a href="#download">Get the App</a> and walk a fictional invoice from
+        deposit to balance.
+      </p>
+    </div>
+  </section>
+  <section class="white block" id="request-record-review">
+    <div class="wrap prose">
+      <h2>Request, record and review</h2>
+      <p>
+        After a project is sold, Payment Progress shows the request, payment
+        history and remaining balance. Send a payment request, or record a
+        manual payment for cash or a check you received yourself.
+      </p>
+      <p>
+        Before you mark a request paid, match the amount and the project. A
+        partial payment or a payment on the wrong job can make the balance
+        misleading.
+      </p>
+      <p>
+        Enable a payment link or cash and check instructions in payment
+        settings first. The link opens outside EstimateSync.
+      </p>
+    </div>
+  </section>
+  <section class="block" id="follow-up">
+    <div class="wrap prose">
+      <h2>Follow up without losing the history</h2>
+      <p>
+        Check the jobs that still show an amount owed. Read the history before
+        you remind a customer, so you do not ask for money already recorded.
+      </p>
+      <p>
+        If a payment arrived outside the app, record it and check the new
+        balance. “Please resend the link” and “I already paid” need different
+        next steps.
+      </p>
+    </div>
+  </section>
+  <section class="white block" id="mixed-scope">
+    <div class="wrap prose">
+      <h2>Keep the balance tied to the agreed work</h2>
+      <p>
+        A painter may be tracking a deposit and a final balance. When painting
+        is only part of a visit, a readable scope and a current balance still
+        keep the payment discussion on the agreed work.
+      </p>
+    </div>
+  </section>
+  <Fragment slot="closing">
+    <p>
+      Get the app, then read the <a
+        href="/docs/guide/projects-estimates-invoices#track-payment-progress"
+        >payment steps in the project guide</a
+      >. Practice with a fictional customer before you request a real payment.
+    </p>
+    <p>
+      Check the payment history, the project and the amount before you send a
+      reminder.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .prose {
+    max-width: 62ch;
+  }
+  .prose h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .prose p {
+    margin-top: 16px;
+  }
+</style>
