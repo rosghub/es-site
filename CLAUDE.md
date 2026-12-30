@@ -5,6 +5,10 @@ Read [README.md](README.md) for Astro setup, page locations, Codespaces
 and Cloudflare previews. Use [CONTENT.md](CONTENT.md) for writing and
 search, and [DESIGN.md](DESIGN.md) for visuals and accessibility.
 
+For marketing work, read and follow the
+[site editor skill](.agents/skills/site-editor/SKILL.md) before drafting
+copy or choosing media.
+
 ## Two-pass review
 
 Use [the frontend design skill](.agents/skills/frontend-design/SKILL.md)

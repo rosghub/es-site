@@ -4,6 +4,17 @@ This Astro site includes the public pages, articles, help, images and
 component gallery. You can build and preview it without credentials.
 Read [DESIGN.md](DESIGN.md) and [CONTENT.md](CONTENT.md) before editing.
 
+## Contribute a story or demonstration
+
+A field note and a short recording can be enough to start. Tell the editor
+what the customer asked, what you changed in the app and what happened to
+the price or the work order. Use fictional job data. Check the whole clip,
+including notifications and audio, before sharing anything publicly.
+
+For marketing pages, follow the
+[site editor skill](.agents/skills/site-editor/SKILL.md).
+An editor or agent can read it directly in this repository.
+
 ## Start a local preview
 
 Use Node.js 24.15 or newer. From this directory run
@@ -33,10 +44,16 @@ Account and support services are outside this preview.
 | Images | `public/` |
 
 Check reserved routes in `scripts/page-rules.mjs` before adding a page.
-For feature pages, copy `quick-estimates.astro`, replace the copy, captures
-and drawing, then update that feature’s `href` and `summary` in
-`src/config/features.mjs` to link it from home. List open questions in
-`notes`. They appear in previews and stay out of production.
+
+Choose a feature page's story before choosing its layout. Check
+[Feature.astro](src/layouts/Feature.astro) and the
+[feature tests](tests/features.check.mjs) for required fields, links and
+structured data. Quick Estimates shows how the components fit together.
+Give each page its own outline. For a finished feature, update its `href`
+and `summary` in `src/config/features.mjs` to link it from home.
+Feature `notes` appear in preview and staging. Keep unconfirmed claims
+out of published copy, including FAQ answers and metadata.
+
 For articles, match the existing MDX layout, author, dates, jump links
 and heading IDs. For help, supply `title`, `description` and `"intended URL"`
 matching the file path without `.md`. Set `draft: true` for unpublished
