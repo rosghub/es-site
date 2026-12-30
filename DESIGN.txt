@@ -721,3 +721,30 @@ Get the App, the demo control, FAQ and download with a visible outline.
 The demo plays and pauses with Enter and Space. At 1440 with text at 200%,
 the shared download form still overlaps the closing copy. Physical phones
 and other browsers were not tested.
+
+Configurable estimates and invoices • review rewrite
+
+Pass 1. A painter needs the customer document, the invoice and the later
+revision, not another room-editor walkthrough. Compare
+  A keep the long room-editor section and mention confirmation only in a
+    caption
+  B lead with the customer proposal, shorten the room list, then explain
+    display choices, the invoice, revisions and the crew work order
+Choose B. The proposal already shows Download PDF and Confirm Proposal.
+No capture shows a sample logo, so a described slot asks for a branded
+document made from demo data. Keep the photo-note clip, the sent-version
+card and the crew work order. Use Version History and invoice disclaimer,
+the labels in the help pages, and leave a preview note for the other
+labels. Link Teams, because that page is live. The estimate-checks,
+payment-requests and CRM draft pages are not on this branch, so those
+links use Estimating, Payments and the integrations guide.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320 and 1440 with text at 200%. No sideways scroll. The
+proposal hero, room editor, notes card, work order and branded-document
+slot stay readable, and the placeholder caption stays inside its box at
+200% text. Tab reached Get the App, the demo control, FAQ and download
+with a visible outline. Enter and Space play and pause the demo, and
+Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
+form still overlaps the closing copy. Physical phones and other browsers
+were not tested.

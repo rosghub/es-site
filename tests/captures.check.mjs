@@ -76,7 +76,7 @@ const placements = {
       "demoSentVersion",
       "crewWorkOrder",
     ],
-    0,
+    1,
   ],
   "paint-estimate-app/production-rate-calculations": [
     [

@@ -28,7 +28,7 @@ export const features = {
     label: "Configurable Estimates and Invoices",
     href: home + "/estimates-invoices",
     summary:
-      "Send a customer proposal with your logo, scope and the detail you choose to show.",
+      "Send a branded painting estimate, then create the invoice from the same project.",
   },
   payments: {
     label: "Payment Requests",
