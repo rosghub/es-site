@@ -1,5 +1,9 @@
 ---
 import Feature from "../../layouts/Feature.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
+import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { home } from "../../config/site.mjs";
 import { tryApp } from "../../config/stores.mjs";
@@ -13,8 +17,9 @@ const page = {
   intro:
     "Keep your CRM. Send new leads into EstimateSync, price the painting job, and notify your other tools when you send the estimate or sell the job.",
   hero: {
+    image: captures.demoCrmDashboard,
     takeaway: "Drafts, Sent and Sold stay in one project list.",
-    note: "No client details belong on this screen.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
   },
   outcomesTitle: "Get leads into your estimates and send job updates back",
   outcomes: [
@@ -82,10 +87,6 @@ const page = {
   relatedTitle: "Related features",
   closing: { title: "Connect the next estimate" },
   notes: [
-    [
-      "MEDIA NEEDED: dashboard",
-      "Need a privacy-safe dashboard still showing Drafts, Sent and Sold, with no client names, emails, phone numbers or notifications.",
-    ],
     [
       "MEDIA NEEDED: webhooks console",
       "Need a console still of the inbound contact and sold-project cards and the outbound webhook, with secrets and organization IDs hidden.",
@@ -170,51 +171,64 @@ const page = {
       </p>
     </div>
   </section>
-  <section class="white block" id="bring-a-lead">
-    <div class="wrap prose">
-      <h2>Send a new painting lead to your contacts</h2>
-      <p>
-        A contact import needs a name. Email, phone, address and an external ID
-        are optional. The <a href="/docs/guide/integrations"
-          >integrations guide</a
-        > covers the field mapping.
-      </p>
-      <p>
-        After the lead is in, you can <a href={home + "/quick-estimates"}
-          >turn a new lead into a room-by-room estimate</a
-        >.
-      </p>
-      <p>
-        <a href="#download">Get the App</a> and start with a fictional customer.
-      </p>
-    </div>
-  </section>
-  <section class="block" id="sold-updates">
-    <div class="wrap prose">
-      <h2>Notify your other tools when you send or sell an estimate</h2>
-      <p>
-        An outbound update can carry the project, customer details, document
-        links, status and estimate totals. The receiving tool decides whether
-        to update a record, create a task or notify someone.
-      </p>
-      <p>
-        The event is <strong>estimate.sent</strong> when an estimate is sent,
-        and <strong>estimate.complete</strong> when the project is marked sold.
-      </p>
-      <p>
-        Another system can also mark a sent project sold. The integrations
-        guide uses the invoice number or the EstimateSync project ID for that
-        update. Sold is not paid.
-      </p>
-      <p>
-        You can then <a href={home + "/estimates-invoices"}
-          >send branded painting estimates and invoices</a
-        > and <a href={home + "/payment-requests"}
-          >track payments on sold painting jobs</a
-        >.
-      </p>
-    </div>
-  </section>
+  <FeatureSection
+    id="bring-a-lead"
+    tone="white"
+    title="Send a new painting lead to your contacts"
+  >
+    <p>
+      A contact import needs a name. Email, phone, address and an external ID
+      are optional. The <a href="/docs/guide/integrations"
+        >integrations guide</a
+      > covers the field mapping.
+    </p>
+    <p>
+      After the lead is in, you can <a href={home + "/quick-estimates"}
+        >turn a new lead into a room-by-room estimate</a
+      >.
+    </p>
+    <p>
+      <a href="#download">Get the App</a> and start with a fictional customer.
+    </p>
+    <Capture
+      slot="visual"
+      image={captures.demoNewProjectForm}
+      takeaway="The New Project form starts blank, with a required client name."
+    />
+  </FeatureSection>
+  <FeatureSection
+    id="sold-updates"
+    title="Notify your other tools when you send or sell an estimate"
+  >
+    <p>
+      An outbound update can carry the project, customer details, document
+      links, status and estimate totals. The receiving tool decides whether
+      to update a record, create a task or notify someone.
+    </p>
+    <p>
+      The event is <strong>estimate.sent</strong> when an estimate is sent,
+      and <strong>estimate.complete</strong> when the project is marked sold.
+    </p>
+    <p>
+      Another system can also mark a sent project sold. The integrations
+      guide uses the invoice number or the EstimateSync project ID for that
+      update. Sold is not paid.
+    </p>
+    <p>
+      You can then <a href={home + "/estimates-invoices"}
+        >send branded painting estimates and invoices</a
+      > and <a href={home + "/payment-requests"}
+        >track payments on sold painting jobs</a
+      >.
+    </p>
+    <JobPhoto
+      slot="visual"
+      src="/media/crm-workspace-integration/rear-exterior.jpg"
+      width={1200}
+      height={904}
+      alt="Rear of a two-story house with a patio, lawn and garden."
+    />
+  </FeatureSection>
   <section class="white block" id="request-integration">
     <div class="wrap prose">
       <h2>Need a different integration? Tell us what you use</h2>

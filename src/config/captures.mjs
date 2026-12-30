@@ -164,4 +164,16 @@ export const captures = {
     "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
     true,
   ),
+  demoCrmDashboard: shot(
+    "demo-crm-dashboard",
+    473,
+    955,
+    "EstimateSync Dashboard with Contacts, a pipeline of $11.5k, and Drafts, Sent and Sold lists. Appointments say client details are hidden.",
+  ),
+  demoNewProjectForm: shot(
+    "demo-new-project-form",
+    540,
+    1100,
+    "Blank EstimateSync New Project form with Client Name, Summary, Email, Phone and Address fields, and a Create Project button.",
+  ),
 };

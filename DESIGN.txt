@@ -767,3 +767,29 @@ estimate and payment links, FAQ and the related cards with a visible
 outline, and Enter opens an FAQ answer. At 1440 with text at 200%, the
 shared download form still overlaps the closing copy. Physical phones
 and other browsers were not tested.
+
+CRM and workspace • job photos and screens
+
+Pass 1. A painter opening this page needs to see where drafts, sent
+estimates and sold jobs sit, then where a new customer name goes. Compare
+  A keep the dashed hero and lead slots until a console capture exists
+  B put the dashboard in the hero, the blank New Project form beside the
+    lead section, and a rear-exterior photo beside the send-or-sell
+    section as job context
+Choose B. The dashboard shows Contacts and the Drafts, Sent and Sold
+lists without client names. The form is blank, so it can sit next to the
+lead copy without implying a live customer. The house photo is context
+for the job, with alt text and no feature caption. The webhooks console
+stays a described placeholder. Keep the same type, paper and gold action.
+Do not claim the form is the inbound webhook.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The dashboard, blank form and house
+photo stay inside the column, with no sideways scroll. The house photo
+has alt text and no feature caption. The webhooks console is still a
+described placeholder. Tab reaches Get the App, Request an integration,
+FAQ and the related cards with a visible outline. At 320 with text at
+200%, EstimateSync still breaks across lines because the shared wrap
+rule allows a break inside a long word. At 1440 with text at 200%, the
+shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
