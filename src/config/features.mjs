@@ -1,4 +1,4 @@
-import { home, estimating } from "./site.mjs";
+import { home } from "./site.mjs";
 
 // The six feature pages. Until a feature has its own page, `href` points to
 // the closest live page. When the page is ready, change `href` to it and add
@@ -12,7 +12,7 @@ export const features = {
   },
   mistakes: {
     label: "Catch Mistakes Before You Send",
-    href: estimating,
+    href: home + "/estimate-checks",
   },
   calculations: {
     label: "Custom Line Items & Production Rates",
@@ -28,10 +28,10 @@ export const features = {
   },
   documents: {
     label: "Configurable Estimates and Invoices",
-    href: home + "/account-settings",
+    href: home + "/estimates-invoices",
   },
   payments: {
     label: "Payment Requests",
-    href: home + "/payments",
+    href: home + "/payment-requests",
   },
 };

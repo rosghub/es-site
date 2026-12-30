@@ -73,7 +73,12 @@ const page = {
     ],
     ["How do I try the app?", tryApp()],
   ],
-  related: [features.quick, features.documents, features.payments],
+  related: [
+    features.quick,
+    features.mistakes,
+    features.documents,
+    features.payments,
+  ],
   relatedTitle: "Related features",
   closing: { title: "Connect the next estimate" },
   notes: [
@@ -90,16 +95,56 @@ const page = {
       "No request-integration form or route exists in this repo. Request an integration still goes to Get the App. Confirm the destination before publishing.",
     ],
     [
-      "VERIFY: who can configure webhooks",
-      "The integrations guide says account admins copy the inbound URLs and save the outbound URL. Confirm that wording before publishing.",
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
     ],
     [
       "VERIFY: incoming sold-job updates",
       "The integrations guide says another system can mark a project sold by invoice number or project ID. Include that path modestly until a developer confirms the current behavior.",
     ],
     [
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: incomplete items when sending",
+      "Confirm how sending handles incomplete items. This page does not claim that behavior.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. Request an integration still goes to Get the App.",
+    ],
+    [
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. This page does not describe receipts.",
+    ],
+    [
       "VERIFY: draft page links",
-      "Estimates & Invoices and Payment Requests are not on this branch. Those links use /paint-estimate-app/projects and /paint-estimate-app/payments until the draft pages merge.",
+      "Related cards and the estimate and payment links point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
     ],
   ],
 };
@@ -162,9 +207,9 @@ const page = {
         update. Sold is not paid.
       </p>
       <p>
-        You can then <a href={home + "/projects"}
+        You can then <a href={home + "/estimates-invoices"}
           >send branded painting estimates and invoices</a
-        > and <a href={home + "/payments"}
+        > and <a href={home + "/payment-requests"}
           >track payments on sold painting jobs</a
         >.
       </p>
