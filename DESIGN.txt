@@ -668,6 +668,31 @@ up, the file is not loaded, and Play demo starts it. Quick Estimates
 still pairs its clip with the three benefits. Physical phones and other
 browsers were not tested.
 
+Custom line items — fill the column beside each phone
+
+Pass 1. The task: on a wide screen the copy beside each phone is a short
+block, and the rest of that column is empty. Compare
+  A stretch the type and the gaps so the same sentences fill the height
+  B replace the paragraph with a bullet list of facts
+  C keep the section heading, then two or three short subheads with one
+    to three sentences
+A adds the white space the owner asked to remove. B is easy to scan, but
+it does not say when to use the control or what the client sees. Choose C.
+Each subhead names a decision: when to leave a room or a paint item out,
+what the invoice shows, what the crew sees, or how the line fits the
+painter's own numbers. The phone, the section order, the calls to action
+and the media stay where they are. On a narrow screen the copy still
+comes first and the phone follows.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 390 with doubled text. The page does not scroll sideways.
+At 1440 the copy beside each phone now runs down toward the demo. Room
+Not Included, the line-item clip and Round Gallons end near the bottom
+of the phone. Scope notes, with the project-notes still, and the item
+types still match their media. At 768 and below the copy stays above the
+phone. Jump links and Pause demo show a 3px focus outline. Physical
+phones and other browsers were not tested.
+
 Quick Estimates and gallery demo playback
 
 Pass 1. A painter needs to pause the recording to read the room totals.

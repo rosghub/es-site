@@ -134,11 +134,35 @@ const page = {
       <div>
         <h2>Leave a whole room out, and show it</h2>
         <p>
-          Sometimes the client wants the house painted but not the foyer, or a
-          bathroom is waiting on a remodel. Mark the whole room Not Included.
-          It stays on the estimate and shows on the invoice as not included,
-          and its items are kept but add nothing to the total. Your crew sees
-          it too, so nobody paints a room that was left out.
+          Mark the whole room Not Included when that room is not part of the
+          job.
+        </p>
+        <h3>When a room is not in the bid</h3>
+        <p>
+          Use this when a room is on the walkthrough, but it is not part of
+          this bid:
+        </p>
+        <ul>
+          <li>The foyer stays as it is.</li>
+          <li>A bathroom is waiting on a remodel.</li>
+          <li>The client will paint that room later.</li>
+        </ul>
+        <p>
+          Leave the room on the estimate, marked Not Included. The
+          walkthrough stays on the job, and the room is still there if the
+          plan changes.
+        </p>
+        <h3>What the invoice shows</h3>
+        <p>
+          The room stays on the estimate and shows on the invoice as not
+          included. Its items are kept and add nothing to the total. The
+          client can see the room and see that it was left out of the price.
+        </p>
+        <h3>What the crew sees</h3>
+        <p>
+          Your crew sees the room marked not included, with its items still
+          listed. That tells them the room is not part of this job. If the
+          client adds the room later, those items are still there.
         </p>
       </div>
       <PhoneDemo
@@ -156,11 +180,34 @@ const page = {
       <div>
         <h2>Mark one item Not Included</h2>
         <p>
-          The client may want the walls but not the ceiling. Set that one item
-          to Not Included. It stays in the room, marked not included, and drops
-          out of the room and project totals. The client sees exactly what was
-          left out, which heads off the later call that starts with “I thought
-          that was included.”
+          Leave one paint item in the room, and leave it out of the price.
+        </p>
+        <h3>When the client keeps a surface</h3>
+        <p>
+          Use this when one paint item stays in the room, but it is not part
+          of the price:
+        </p>
+        <ul>
+          <li>The client wants the walls painted, and keeps the ceiling as it is.</li>
+          <li>The baseboard and other trim stay as they are.</li>
+          <li>The client is keeping the doors and frames as they are.</li>
+        </ul>
+        <p>
+          Set that paint item to Not Included. Repair and prep items can't be
+          marked Not Included.
+        </p>
+        <h3>What stays on the invoice</h3>
+        <p>
+          The item stays in the room and shows on the invoice as not included.
+          It drops out of the room and project totals. If the client adds it
+          back, the item returns with the values you already entered.
+        </p>
+        <h3>Fewer calls after the walkthrough</h3>
+        <p>
+          The client sees the surface that was left out, labeled on the
+          invoice. You can point to that line if a question comes up later.
+          That heads off the call that starts with “I thought that was
+          included.”
         </p>
       </div>
       <PhoneDemo
@@ -178,11 +225,33 @@ const page = {
       <div>
         <h2>Round wall paint up to whole gallons</h2>
         <p>
-          You can't buy part of a gallon of a custom color. Turn on Round
-          Gallons for a wall item and the paint usage rounds to a whole gallon,
-          so the estimate matches what you'll buy. In this example, 6.75
-          gallons becomes 7.
+          Round a wall item to a whole gallon when that is how you buy the
+          paint.
         </p>
+        <h3>Why painters round</h3>
+        <p>
+          You can't buy part of a gallon of a custom color. A wall item can
+          calculate 6.75 gallons. The store still sells that color by the
+          gallon, so the estimate should match what you can buy.
+        </p>
+        <h3>What Round Gallons does</h3>
+        <p>
+          Turn on Round Gallons for a wall item and the paint usage rounds to
+          a whole gallon. In this example, 6.75 gallons becomes 7. The wall
+          item then shows that whole-gallon amount.
+        </p>
+        <h3>Match the gallons you will buy</h3>
+        <p>
+          Use it on a wall item when you buy that paint by the gallon. The
+          estimate then shows the gallons you expect to pick up for that wall.
+          Check that number before you send the estimate, so the pickup
+          matches the wall item.
+        </p>
+        <ul>
+          <li>A wall item calculates 6.75 gallons of paint.</li>
+          <li>Round Gallons shows 7 gallons on that same wall item.</li>
+          <li>You buy the whole gallon, because the store sells that color by the gallon.</li>
+        </ul>
       </div>
       <PhoneDemo
         {...clip}
@@ -208,10 +277,23 @@ const page = {
           <h2>Write down what's included, and the exceptions</h2>
           <p>
             A good estimate says what you're doing, what you're not doing, and
-            any special exceptions. Project notes can show on the invoice, like
-            “Standard prep includes light sanding of all surfaces.” A note on a
-            photo, like “Remove the vanity and patch holes,” can show on the
-            invoice and on the project scope.
+            any special exceptions.
+          </p>
+          <h3>Project notes on the invoice</h3>
+          <p>
+            Project notes can show on the invoice. For example: “Standard prep
+            includes light sanding of all surfaces.”
+          </p>
+          <h3>A note on the photo</h3>
+          <p>
+            A photo note has Show on Invoice and Show on Scope. “Remove the
+            vanity and patch holes” can show on the invoice and on the project
+            scope.
+          </p>
+          <h3>Say it before you leave</h3>
+          <p>
+            Write the exception while the room is in front of you. The client
+            can read it on the invoice, and the crew can read it on the scope.
           </p>
           <figure class="note-card">
             <img
@@ -241,11 +323,30 @@ const page = {
       <div>
         <h2>Pick how each line item is priced</h2>
         <p>
-          Not every line is priced the same way. Walls and ceilings use Area
-          per hour, trim uses Length per hour, doors and windows use Time per
-          coat, and spindles use Quantity per hour. Setup and repairs can go
-          on a Flat rate line. Mix them in one room, and change one item
-          without repricing the rest.
+          Not every line is priced the same way. Choose the item type that
+          fits the work.
+        </p>
+        <h3>Five item types</h3>
+        <ul>
+          <li>Area per hour for walls, ceilings and other measured surfaces.</li>
+          <li>Length per hour for baseboard, crown and other trim.</li>
+          <li>
+            Time per coat for doors and windows. Both Sides doubles a door
+            painted on both sides.
+          </li>
+          <li>Quantity per hour for repeated pieces, such as spindles.</li>
+          <li>Flat rate for setup, prep, clean up, and repairs.</li>
+        </ul>
+        <h3>Change one item, leave the rest</h3>
+        <p>
+          Mix those methods in one room. Change one item without repricing
+          the rest. A paint item can use 1, 2 or 3 coats.
+        </p>
+        <h3>Fit the line to this room</h3>
+        <p>
+          Raise the production area for tall or cut-up walls, such as 125%.
+          Room Defaults set the usual coats and setup for a new room. A
+          published door example is 45 minutes per coat for one side.
         </p>
         <p class="method-cta">
           <a class="button" href="#download">Get the App</a>
@@ -364,15 +465,56 @@ const page = {
     font-size: clamp(2.05rem, 3.4vw, 3.15rem);
     max-width: 22ch;
   }
+  .room h3,
+  .item h3,
+  .gallons h3,
+  .notes h3,
+  .methods h3 {
+    margin-top: 28px;
+    font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+    max-width: 28ch;
+  }
   .room p,
   .item p,
   .gallons p,
   .notes p,
   .methods p,
+  .methods li,
   .gallery > .wrap > p,
   .math p,
   .others-work p {
     max-width: 62ch;
+  }
+  .room h2 + p,
+  .item h2 + p,
+  .gallons h2 + p,
+  .notes h2 + p,
+  .methods h2 + p,
+  .room h3 + p,
+  .item h3 + p,
+  .gallons h3 + p,
+  .notes h3 + p,
+  .methods h3 + p,
+  .methods h3 + ul {
+    margin-top: 8px;
+  }
+  .room ul,
+  .item ul,
+  .gallons ul,
+  .methods ul {
+    margin: 8px 0 0;
+    padding-left: 1.2rem;
+  }
+  .room li + li,
+  .item li + li,
+  .gallons li + li,
+  .methods li + li {
+    margin-top: 8px;
+  }
+  .room ul + p,
+  .item ul + p,
+  .gallons ul + p {
+    margin-top: 12px;
   }
   .split {
     display: grid;
