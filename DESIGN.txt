@@ -763,3 +763,27 @@ sideways scroll. Tab reaches Get the App, the invoice link, FAQ and the
 related cards with a visible outline, and Enter opens an FAQ answer. At
 1440 with text at 200%, the shared download form still overlaps the
 closing copy. Physical phones and other browsers were not tested.
+
+Payment requests • job photo and Payment Progress
+
+Pass 1. A painter collecting a payment needs to see the request, the
+recorded check and the open balance. Compare
+  A keep the Payment Progress placeholder until a Record Payment screen
+    also exists
+  B put the Payment Progress screen in How it works, and a finished
+    stone exterior beside the deposit section as job context
+Choose B. The screen shows a sent request, a recorded check and the
+balance, with the client hidden. The stone photo is context for the
+finished work, with alt text and no feature caption. Record Payment and
+Open Balances stay described placeholders. Keep the invoice hero, the
+same type, paper and gold action. Do not present Card as built-in card
+processing.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The stone photo and Payment Progress
+screen stay inside the column, with no sideways scroll. The photo has
+alt text and no feature caption. Record Payment and Open Balances stay
+described placeholders. Tab reaches Get the App, the invoice link and
+FAQ with a visible outline. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and other
+browsers were not tested.

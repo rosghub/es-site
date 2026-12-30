@@ -1,6 +1,7 @@
 ---
 import Feature from "../../layouts/Feature.astro";
 import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { home } from "../../config/site.mjs";
@@ -56,8 +57,9 @@ const page = {
     ],
   ],
   stepsCapture: {
+    image: captures.demoPaymentProgress,
     takeaway: "Payment Progress keeps the request, payments and balance together.",
-    note: "Use fictional amounts. No client name or notification.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
   },
   questions: [
     [
@@ -87,10 +89,6 @@ const page = {
   relatedTitle: "Related features",
   closing: { title: "Check the balance before you follow up" },
   notes: [
-    [
-      "MEDIA NEEDED: Payment Progress",
-      "Need a fictional Payment Progress capture showing a request, a recorded payment and the open balance, with no client name, email, phone or notification.",
-    ],
     [
       "MEDIA NEEDED: Record Payment",
       "Need a fictional Record Payment screen showing amount, method, date, internal note and the remaining balance, with no client details.",
@@ -161,24 +159,32 @@ const page = {
 
 <Feature {...page}>
   <section class="block" id="request-deposit">
-    <div class="wrap prose">
-      <h2>Request a deposit when the customer approves the job</h2>
-      <p>
-        When you mark the project sold, you can request the deposit you want.
-        On this sample invoice the total is {money(job.price)}. A{" "}
-        {money(job.deposit)} deposit leaves {money(job.balance)} still due.
-        Those figures illustrate the screen. They are not a recommended
-        deposit.
-      </p>
-      <p>
-        You can <a href={home + "/estimates-invoices"}
-          >create and revise painting estimates and invoices</a
-        > on the same project, then come back to the payment.
-      </p>
-      <p>
-        <a href="#download">Get the App</a> and walk a fictional invoice from
-        deposit to balance.
-      </p>
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Request a deposit when the customer approves the job</h2>
+        <p>
+          When you mark the project sold, you can request the deposit you want.
+          On this sample invoice the total is {money(job.price)}. A{" "}
+          {money(job.deposit)} deposit leaves {money(job.balance)} still due.
+          Those figures illustrate the screen. They are not a recommended
+          deposit.
+        </p>
+        <p>
+          You can <a href={home + "/estimates-invoices"}
+            >create and revise painting estimates and invoices</a
+          > on the same project, then come back to the payment.
+        </p>
+        <p>
+          <a href="#download">Get the App</a> and walk a fictional invoice from
+          deposit to balance.
+        </p>
+      </div>
+      <JobPhoto
+        src="/media/payment-requests/finished-stone-exterior.jpg"
+        width={1200}
+        height={904}
+        alt="Stone building with painted doors, trim and windows beside a lawn."
+      />
     </div>
   </section>
   <section class="white block" id="record-payment">
@@ -286,9 +292,12 @@ const page = {
     min-height: 12rem;
     justify-self: center;
   }
+  .split :global(.job-photo) {
+    justify-self: center;
+  }
   @media (min-width: 52rem) {
     .split {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
     }
   }
 </style>
