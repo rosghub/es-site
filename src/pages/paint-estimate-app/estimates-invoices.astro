@@ -1,0 +1,333 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { home } from "../../config/site.mjs";
+import { tryApp } from "../../config/stores.mjs";
+
+const page = {
+  feature: features.documents,
+  title: "Painting Estimate & Invoice App | EstimateSync",
+  description:
+    "Send branded painting estimates, save revisions and create invoices from the same project. Let customers download a PDF or confirm your proposal.",
+  headline:
+    "Send a branded painting estimate and invoice from the same project.",
+  intro:
+    "Send your customer a painting estimate with your logo, room-by-room scope and exclusions. They can download a PDF or confirm the proposal, and you can create the invoice from the same project.",
+  hero: {
+    image: captures.customerProposal,
+    takeaway: "The customer can download the PDF or confirm this proposal.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomesTitle: "Show customers exactly what your painting price includes",
+  outcomes: [
+    [
+      "Name the rooms and exclusions",
+      "List painting, prep and repairs, and keep Not Included items visible.",
+    ],
+    [
+      "Keep your business on the document",
+      "Add your logo and caption, then save the invoice disclaimer.",
+    ],
+    [
+      "Invoice from the same project",
+      "After the customer confirms, create the invoice without rebuilding the scope.",
+    ],
+  ],
+  stepsTitle: "From branded estimate to painting invoice",
+  steps: [
+    [
+      "Set the document",
+      "Add the logo, caption and invoice disclaimer you intend to use.",
+    ],
+    [
+      "Build the scope",
+      "Enter rooms, surfaces, repairs and any painting items marked Not Included.",
+    ],
+    [
+      "Send the estimate",
+      "Send the estimate by email with your own introduction.",
+    ],
+    [
+      "Invoice after confirmation",
+      "Once the customer confirms, create the invoice from the same project.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.demoSentVersion,
+    takeaway: "A sent version can be revised or marked sold.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  questions: [
+    [
+      "Can I use my own logo and disclaimer?",
+      "Yes. Upload a PNG or JPG logo and add a caption. Save an invoice disclaimer for the language that sits below the customer document. Preview the final appearance before you send.",
+    ],
+    [
+      "Can a customer download or confirm the estimate?",
+      "Yes. The customer proposal includes Download PDF and Confirm Proposal. Open the link yourself and check the document before you send it.",
+    ],
+    [
+      "Can I revise a sent estimate?",
+      "Yes. Create a revision from a sent version. Version History keeps the earlier snapshots. After billing starts, use Change Order.",
+    ],
+    [
+      "Does an invoice mean the customer has paid?",
+      "No. Sending an invoice or moving a project to Sold is not proof of payment. Check the payment record and the open balance.",
+    ],
+    ["How do I try the app?", tryApp()],
+  ],
+  related: [
+    features.quick,
+    features.mistakes,
+    features.payments,
+    features.workspace,
+  ],
+  relatedTitle: "Related features",
+  closing: { title: "Preview a proposal before you send it" },
+  notes: [
+    [
+      "VERIFY: terms versus disclaimer label",
+      "The product account-settings page says logo and terms. The help guide says logo, caption and invoice disclaimer. This page uses invoice disclaimer. Confirm the label painters see in the app.",
+    ],
+    [
+      "VERIFY: View Estimate Versions",
+      "The help guide calls the earlier snapshots Version History. Confirm whether the app label is View Estimate Versions before using that name in public copy.",
+    ],
+    [
+      "VERIFY: invoice deposit requests",
+      "Deposits belong on Payment Requests. Confirm the current invoice deposit request there. This page does not describe that screen.",
+    ],
+    [
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: incomplete items when sending",
+      "Confirm how sending handles incomplete items. This page does not claim that behavior.",
+    ],
+    [
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. This page does not add a request form.",
+    ],
+    [
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. This page does not describe receipts.",
+    ],
+    [
+      "VERIFY: draft page links",
+      "Related cards and the check, payment and CRM links point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
+    ],
+    [
+      "OWNER: demo media",
+      "The sent-version and project-notes stills come from a demo account. Confirm they can stay public.",
+    ],
+    [
+      "MEDIA NEEDED: cleaner branded document",
+      "The sample invoice shows a Your Logo placeholder and hidden client details. Its repair lines still say UI/testing and Mock repair. A cleaner fictional proposal with exclusions would read better.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <PhoneDemo
+    slot="demo"
+    src="/video/photo-note.mp4"
+    poster="/video/photo-note-poster.jpg"
+    width={540}
+    height={1140}
+    label="EstimateSync demo. A bathroom photo gets the note, Remove the vanity and patch holes, with Show on Invoice and Show on Scope turned on. Then the note is saved."
+    caption="A photo note can show on the invoice and the crew scope."
+  />
+  <FeatureSection
+    id="room-scope"
+    title="List painting, prep and repairs for every room"
+  >
+    <p>
+      Name the rooms, surfaces and repairs that define the job. Keep a
+      painting item marked Not Included on the estimate so the customer can
+      see what you left out.
+    </p>
+    <p>
+      Add prep and drywall repairs as separate lines. A Price per sq ft line
+      can sit beside items priced by production rate.
+    </p>
+    <p>
+      <a href="#download">Get the App</a> and build a practice proposal for a
+      fictional customer.
+    </p>
+    <Capture
+      slot="visual"
+      image={captures.livingRoom}
+      takeaway="Repairs, ceiling, walls and trim stay on the same room."
+      note="Displayed amounts are interface examples, not suggested prices."
+    />
+  </FeatureSection>
+  <FeatureSection
+    id="customer-detail"
+    tone="white"
+    title="Choose what your customer sees on the estimate and invoice"
+  >
+    <p>
+      Display defaults can show or hide room prices, line item prices, a
+      list-style item display and coat labels. Whatever you hide, keep
+      exclusions understandable.
+    </p>
+    <p>
+      Before you send, <a href={home + "/estimate-checks"}
+        >check your estimate for missing items</a
+      > and <a href={home + "/production-rate-calculations"}
+        >price each painting item your way</a
+      >.
+    </p>
+    <div slot="visual" class="stack">
+      <Capture
+        image={captures.demoDisplayOptions}
+        takeaway="Display options hide prices, list items or show coat labels."
+      />
+      <Capture
+        image={captures.demoProjectNotes}
+        takeaway="Project notes can show on the invoice."
+      />
+    </div>
+  </FeatureSection>
+  <Fragment slot="details">
+    <section class="block" id="revisions">
+      <div class="wrap prose">
+        <h2>Revise the estimate or create a change order</h2>
+        <p>
+          If the customer drops the ceiling or adds a door, revise the
+          estimate and look back at earlier snapshots in Version History.
+          After billing starts, use Change Order.
+        </p>
+        <p>
+          You can then <a href={home + "/payment-requests"}
+            >request a deposit and track payments</a
+          >.
+        </p>
+      </div>
+    </section>
+    <FeatureSection
+      id="crew-view"
+      tone="white"
+      title="Give your crew a work order without customer prices"
+    >
+      <p>
+        The work order lists prep, quantities and exclusions without the
+        customer prices. You can <a href={home + "/teams"}
+          >share work orders with your painting team</a
+        >.
+      </p>
+      <div slot="visual" class="stack">
+        <Capture
+          image={captures.crewWorkOrder}
+          takeaway="The crew sees prep and quantities, not the customer prices."
+        />
+        <JobPhoto
+          src="/media/estimates-invoices/stair-railing-trim.jpg"
+          width={1200}
+          height={675}
+          alt="Painted stair railing, spindles and trim beside a wood floor."
+        />
+      </div>
+    </FeatureSection>
+    <FeatureSection
+      id="preview-document"
+      title="Preview the estimate as your customer will see it"
+    >
+      <p>
+        Read the proposal once as the contractor and once as the customer.
+        Check the rooms, exclusions, total and disclaimer.
+      </p>
+      <p>
+        You can also <a href={home + "/crm-workspace-integration"}
+          >notify your other tools when a job sells</a
+        >.
+      </p>
+      <p>
+        Handymen and remodelers can list repairs and painting in the same
+        proposal and keep each part of the scope separate.
+      </p>
+      <div slot="visual" class="stack">
+        <JobPhoto
+          src="/media/estimates-invoices/empty-bedroom-finish.jpg"
+          width={1200}
+          height={702}
+          alt="Empty bedroom with painted walls, ceiling, trim and two windows."
+        />
+        <Capture
+          image={captures.demoSampleInvoice}
+          takeaway="A sample invoice can show a placeholder logo, with client details hidden."
+          note="The repair lines on this sample are test entries. Displayed amounts are interface examples, not suggested prices."
+        />
+      </div>
+    </FeatureSection>
+  </Fragment>
+  <Fragment slot="closing">
+    <p>
+      Build a practice estimate, then read the <a
+        href="/docs/guide/account-settings">account settings guide</a
+      > for logo, display defaults and invoice content.
+    </p>
+    <p>
+      Check the recipient and the document view before you send anything to a
+      customer.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .prose {
+    max-width: 62ch;
+  }
+  .prose h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .prose p {
+    margin-top: 16px;
+  }
+  .stack {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .stack :global(.capture),
+  .stack :global(.shot img) {
+    max-width: 100%;
+  }
+</style>

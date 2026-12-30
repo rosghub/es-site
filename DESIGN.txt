@@ -699,3 +699,94 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Configurable estimates and invoices
+
+Pass 1. A painter needs to see the customer document, not only the room
+editor. Compare
+  A open with the room editor and describe the proposal in text
+  B the shared Feature layout, with the customer proposal in the hero
+    because it shows Download PDF and Confirm Proposal, then the room
+    editor, project notes and crew work order
+Choose B. The proposal is the decision: can the customer see the scope
+and act on it? The photo-note clip fits because a note can show on the
+invoice. No capture shows a logo or the display-option switches, so those
+stay in text with a media note. Keep the shared type, colors and Get the
+App actions. No personal names, signatures or Pricing tab.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The proposal
+hero, room editor, notes card and work order stay readable. Tab reached
+Get the App, the demo control, FAQ and download with a visible outline.
+The demo plays and pauses with Enter and Space. At 1440 with text at 200%,
+the shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
+
+Configurable estimates and invoices • review rewrite
+
+Pass 1. A painter needs the customer document, the invoice and the later
+revision, not another room-editor walkthrough. Compare
+  A keep the long room-editor section and mention confirmation only in a
+    caption
+  B lead with the customer proposal, shorten the room list, then explain
+    display choices, the invoice, revisions and the crew work order
+Choose B. The proposal already shows Download PDF and Confirm Proposal.
+No capture shows a sample logo, so a described slot asks for a branded
+document made from demo data. Keep the photo-note clip, the sent-version
+card and the crew work order. Use Version History and invoice disclaimer,
+the labels in the help pages, and leave a preview note for the other
+labels. Link Teams, because that page is live. The estimate-checks,
+payment-requests and CRM draft pages are not on this branch, so those
+links use Estimating, Payments and the integrations guide.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320 and 1440 with text at 200%. No sideways scroll. The
+proposal hero, room editor, notes card, work order and branded-document
+slot stay readable, and the placeholder caption stays inside its box at
+200% text. Tab reached Get the App, the demo control, FAQ and download
+with a visible outline. Enter and Space play and pause the demo, and
+Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
+form still overlaps the closing copy. Physical phones and other browsers
+were not tested.
+
+Estimates and invoices • cross-page links
+
+Pass 1. This page owns creating, revising and invoicing. Deposits belong
+on Payment Requests. Compare keeping the deposit step and the Estimating,
+Payments and integrations fallbacks with handing deposits off and
+pointing the related cards and body links at the new drafts. Choose the
+handoff and the draft routes. They 404 on this preview until the four
+pages merge. Keep the same layout, type, clip and captures.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The related cards wrap without
+sideways scroll. Tab reaches Get the App, Play demo, the check, payment
+and CRM links, FAQ and the related cards with a visible outline, and
+Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
+form still overlaps the closing copy. Physical phones and other browsers
+were not tested.
+
+Estimates and invoices • job photos and screens
+
+Pass 1. A painter checking a customer document needs to see the display
+choices and a branded invoice. Compare
+  A keep the branded-document placeholder and the notes card alone
+  B put display options beside the customer-detail copy, a bedroom photo
+    and the sample invoice beside the preview section, and a stair photo
+    beside the crew work order as job context
+Choose B. Display options show what the customer can be shown or not
+shown. The sample invoice has a placeholder logo and hidden client
+details, so it can fill the branded slot even though the repair lines
+are test entries. The bedroom and stair photos are context for the
+finished work, with alt text and no feature caption. Keep the existing
+proposal hero and work-order screenshot. Keep the same type, paper and
+gold action.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. Display options, the sample invoice,
+the bedroom photo and the stair photo stay inside the column, with no
+sideways scroll. Job photos have alt text and no feature caption. The
+work-order screenshot stays. Tab reaches Get the App, Play demo, FAQ and
+the payment link with a visible outline. At 1440 with text at 200%, the
+shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.

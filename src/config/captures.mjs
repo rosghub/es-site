@@ -164,4 +164,16 @@ export const captures = {
     "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
     true,
   ),
+  demoDisplayOptions: shot(
+    "demo-display-options",
+    1080,
+    1128,
+    "EstimateSync Project Invoice Display Options. Hide line item pricing is off, Display invoice items as list is on, and Hide room item pricing and Show coats in label are off.",
+  ),
+  demoSampleInvoice: shot(
+    "demo-sample-invoice",
+    510,
+    425,
+    "Sample customer invoice with a Your Logo placeholder. Bill to and invoice details say client details are hidden. The living room total is $953, with sample repair lines.",
+  ),
 };
