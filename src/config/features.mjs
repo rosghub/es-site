@@ -14,7 +14,7 @@ export const features = {
     label: "Catch Mistakes Before You Send",
     href: home + "/estimate-checks",
     summary:
-      "Spot a room with a missing measurement before the customer sees a price.",
+      "Find missing room dimensions and incomplete items, then check labor, repairs and pricing before you send.",
   },
   calculations: {
     label: "Custom Line Items & Production Rates",

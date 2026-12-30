@@ -2,56 +2,56 @@
 import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
-import PhoneDemo from "../../components/PhoneDemo.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
+import { home } from "../../config/site.mjs";
 import { tryApp } from "../../config/stores.mjs";
 
 const page = {
   feature: features.mistakes,
-  title: "Catch Painting Estimate Mistakes | EstimateSync",
+  title: "Find Missing Items in Painting Estimates | EstimateSync",
   description:
-    "A missing height can leave walls out of a painting estimate. See how EstimateSync keeps incomplete room measurements in view before you send.",
-  headline: "Catch missing dimensions before they become a painting estimate.",
+    "Review your painting estimate before sending. Find missing room dimensions and incomplete items, then check labor, repairs and pricing in EstimateSync.",
+  headline: "Catch missing items before you send a painting estimate.",
   intro:
-    "A surface can be on the scope and still be missing the measurements behind its price. Check the room while you are still on site.",
+    "Review the rooms, surfaces and incomplete items while you can still measure. Then check labor, repairs and pricing before the customer sees the estimate.",
   hero: {
     image: captures.missingHeight,
     takeaway: "The living room still has a height of 0 ft.",
     note: "Displayed amounts are interface examples, not suggested prices.",
   },
-  outcomesTitle: "Find the missing input. Then review the room.",
+  outcomesTitle: "See which rooms and surfaces need attention",
   outcomes: [
     [
-      "Spot an incomplete room",
-      "A missing height stays on the room, so the walls cannot hide behind a plausible total.",
+      "Spot a missing dimension",
+      "A height of 0 ft stays on the room, so the walls cannot hide behind a plausible total.",
     ],
     [
-      "Check what drives the total",
-      "Read the measurements and the included surfaces before you accept the price.",
+      "Finish incomplete items",
+      "Missing required inputs trigger warnings until you complete the fields.",
     ],
     [
-      "Keep judgment in the review",
-      "Use the warning as one check, alongside prep, access, coats and repairs.",
+      "Check the price before you send",
+      "Read labor, repairs and margin, then preview the estimate as the customer will see it.",
     ],
   ],
-  stepsTitle: "How it works, one step at a time",
+  stepsTitle: "How to review a painting estimate on site",
   steps: [
     [
-      "Build the scope",
-      "Add the rooms and the painting surfaces you intend to include.",
+      "Walk the rooms",
+      "Add each room and the painting surfaces you intend to include.",
     ],
     [
-      "Review the measurements",
+      "Complete the measurements",
       "Return to any room that still shows a missing height or another blank dimension.",
     ],
     [
-      "Complete and recheck",
-      "Enter the missing numbers and read the room totals that follow.",
+      "Finish or exclude each item",
+      "Complete included items. Mark an excluded painting item Not Included.",
     ],
     [
-      "Check the customer view",
-      "Confirm that the written scope and the price describe the same work.",
+      "Preview the customer view",
+      "Open Review and confirm that the written scope and the price describe the same work.",
     ],
   ],
   stepsCapture: {
@@ -65,8 +65,8 @@ const page = {
       "Missing required inputs trigger warnings until you complete the fields. The living room on this page shows a height of 0 ft, so the walls still need that measurement.",
     ],
     [
-      "Does a warning mean the app blocks me from sending?",
-      "Treat a warning as a prompt to review the room before you send. Check the current Send screen if a required dimension is still blank.",
+      "What happens if an item is incomplete when I send?",
+      "The preview can warn you about incomplete items. Complete each included item first, or mark an excluded painting item Not Included. Check the current Send screen before you treat a warning as a block.",
     ],
     [
       "Do complete dimensions guarantee the estimate is accurate?",
@@ -75,38 +75,53 @@ const page = {
     ["How do I try the app?", tryApp()],
   ],
   related: [features.quick, features.calculations, features.documents],
-  closing: { title: "Try the review on a room you know" },
+  relatedTitle: "Related features",
+  closing: { title: "Review a practice estimate before you send" },
   notes: [
     [
-      "VERIFY: missing-dimension flag",
-      "The source draft says rooms missing wall or ceiling dimensions are flagged. The help pages say missing required inputs trigger warnings. The captures show a height of 0 ft with an amber underline. Confirm the current warning and whether the room list flags the same gap.",
+      "VERIFY: incomplete items when sending",
+      "The review describes a preview warning that incomplete items will be hidden when sending. Help pages say missing required inputs trigger warnings. Confirm the current preview warning and whether those items are hidden from the customer.",
     ],
     [
       "VERIFY: send-block",
-      "The source draft promises a review prompt, not a hard send-block. Confirm whether Send stays available while a required dimension is missing.",
+      "Do not imply that Send is blocked. Confirm whether Send stays available while a required dimension or item is incomplete.",
     ],
     [
-      "MEDIA NEEDED: warning state",
-      "Need a fictional-project capture of the current missing wall or ceiling dimension warning, including any room-list flag. The hero still shows a populated setup with height 0 ft.",
+      "VERIFY: repair catalog label",
+      "Items can start from Catalog, Common or Item Types. Confirm that painters see a repair catalog before treating that label as the only path.",
+    ],
+    [
+      "VERIFY: related cards",
+      "The estimates-invoices draft is not on this branch, so preview and send links to /paint-estimate-app/projects. Related cards for the other draft pages still use the live fallback routes. Point those links at the draft pages after they merge.",
+    ],
+    [
+      "MEDIA NEEDED: incomplete-item warnings",
+      "Need a fictional Review capture showing warning icons beside incomplete ceiling, walls or baseboards, with no company branding, location or customer details.",
+    ],
+    [
+      "MEDIA NEEDED: Pricing screen",
+      "Need a fictional Pricing screen showing time, labor, materials, gross profit and margin, with no real labor rate or markup.",
+    ],
+    [
+      "MEDIA NEEDED: item editor",
+      "Need a fictional item editor showing coats, production rate and production area, with no real shop rates.",
+    ],
+    [
+      "MEDIA NEEDED: repair catalog",
+      "Need a fictional repair catalog or Add Repair Item list for prep and drywall repairs.",
+    ],
+    [
+      "MEDIA NEEDED: live estimate preview",
+      "Need a fictional Review preview of the customer estimate, with no client name, email, phone or signature.",
     ],
   ],
 };
 ---
 
 <Feature {...page}>
-  <PhoneDemo
-    slot="demo"
-    src="/video/add-room-demo.mp4"
-    poster="/video/add-room-demo-poster.jpg"
-    width={540}
-    height={1136}
-    label="EstimateSync demo. A Bathroom is added, then 6 by 8 by 8 foot dimensions, a window, a door, a closet and baseboards. Line items and totals fill in, a photo is attached, and the room list shows the new Bathroom."
-    caption="Dimensions go in with the room, before the totals fill in."
-    note="This clip shows a completed room, not the missing-dimension warning."
-  />
   <FeatureSection
     id="missing-height"
-    title="One missing height leaves the walls unpriced"
+    title="A missing height leaves your walls without an area"
   >
     <p>
       You wrote down 23 by 10 feet. That is enough to talk about the ceiling.
@@ -120,25 +135,36 @@ const page = {
       <a href="#download">Get the App</a> and try the same check on a practice
       room.
     </p>
-    <Capture
-      slot="visual"
-      image={captures.heightField}
-      takeaway="Length and width are in. The height is still 0 ft."
-    />
+    <div slot="visual" class="stack">
+      <Capture
+        image={captures.heightField}
+        takeaway="The Height field still shows 0 ft."
+      />
+      <Capture takeaway="Incomplete items show a warning in Review.">
+        Fictional Review list with warning icons beside incomplete ceiling,
+        walls or baseboards. No company branding, location or customer
+        details.
+      </Capture>
+    </div>
   </FeatureSection>
   <FeatureSection
     id="measured-room"
     tone="white"
-    title="Read the room detail after the measurement is in"
+    title="Add the measurement and check the room areas"
   >
     <p>
       Once the height is 9 ft, the same living room shows 230 ft² of ceiling
       and 594 ft² of walls. The painting lines can now follow those areas.
     </p>
     <p>
-      If a large room still shows surprisingly little time, open the detail
+      If a large room still shows surprisingly little time, open the room
       before you send. The summary is a reasonableness check, not a substitute
       for the measurements.
+    </p>
+    <p>
+      You can <a href={home + "/quick-estimates"}
+        >build a room-by-room painting estimate</a
+      > first, then come back to this review.
     </p>
     <Capture
       slot="visual"
@@ -148,37 +174,74 @@ const page = {
     />
   </FeatureSection>
   <Fragment slot="details">
-    <section class="block" id="what-you-still-check">
-      <div class="wrap prose">
-        <h2>A warning is a review prompt</h2>
-        <p>
-          The app can draw attention to a missing measurement. It cannot inspect
-          a surface, see hidden damage or choose the production rate for your
-          crew.
-        </p>
-        <p>
-          Work through four questions: are the measurements complete, are they
-          believable, is the scope complete, and do the rates fit the job?
-        </p>
-        <p>
-          If a surface is intentionally out of scope, mark it Not Included. If it
-          is included, give it the inputs and review the calculation. Do not
-          treat an unexplained zero as a discount.
-        </p>
-        <p>
-          <a href="#download">Get the App</a> and walk a fictional room from a
-          blank height to a finished total.
-        </p>
+    <FeatureSection
+      id="labor-repairs-margin"
+      title="Check labor, repairs and margin before you send"
+    >
+      <p>
+        Open Pricing to review time, labor, materials, gross profit and margin.
+        Open any item to change its coats, production rate or production area.
+      </p>
+      <p>
+        You can <a href={home + "/production-rate-calculations"}
+          >adjust production rates for each surface</a
+        > and use the <a href={home + "/estimating"}
+          >painting estimate calculator</a
+        > when you want to check the math.
+      </p>
+      <p>
+        <a href="#download">Get the App</a> and walk a fictional room from a
+        blank height to a finished total.
+      </p>
+      <div slot="visual" class="stack">
+        <Capture
+          takeaway="Pricing shows time, labor, materials, gross profit and margin."
+        >
+          Fictional Maple Street Pricing screen with time, labor, materials,
+          gross profit and margin. Crop or replace any real labor rate or
+          markup.
+        </Capture>
+        <Capture takeaway="Open an item to change coats, rate or area.">
+          Fictional item editor showing coats, production rate and production
+          area, with no real shop rates.
+        </Capture>
       </div>
-    </section>
-    <section class="white block" id="mixed-scope">
+    </FeatureSection>
+    <FeatureSection
+      id="prep-repairs"
+      tone="white"
+      title="Check prep and repairs separately from painting"
+    >
+      <p>
+        Add prep and drywall repairs from the repair catalog as separate lines.
+        Review any Price per sq ft line alongside items priced by production
+        rate.
+      </p>
+      <p>
+        If a painting surface is intentionally out of scope, mark it Not
+        Included. Repair and prep items stay on their own lines.
+      </p>
+      <p>
+        Then open Review and <a href={home + "/projects"}
+          >preview and send your painting estimate</a
+        >.
+      </p>
+      <div slot="visual" class="stack">
+        <Capture takeaway="Prep and repairs stay on separate lines from painting.">
+          Fictional repair catalog or Add Repair Item list, plus one Price per
+          sq ft line beside a production-rate painting item.
+        </Capture>
+        <Capture takeaway="Preview the estimate as the customer will see it.">
+          Fictional Review preview of the customer estimate, with no client
+          name, email, phone or signature.
+        </Capture>
+      </div>
+    </FeatureSection>
+    <section class="block" id="mixed-scope">
       <div class="wrap prose">
-        <h2>Keep measured surfaces separate from allowances</h2>
         <p>
-          For painters, this check keeps ceilings and walls from disappearing
-          behind a lump-sum price. When painting is only part of a visit, the
-          same review helps separate a measured surface from a repair allowance
-          that needs a different estimating method.
+          Handymen and remodelers can use the same review when a visit mixes
+          repairs and painting.
         </p>
       </div>
     </section>
@@ -204,5 +267,20 @@ const page = {
   }
   .prose p {
     margin-top: 16px;
+  }
+  .stack {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .stack :global(.capture),
+  .stack :global(.shot img) {
+    max-width: 100%;
+  }
+  .stack :global(.portrait) {
+    width: min(19rem, 100%);
   }
 </style>

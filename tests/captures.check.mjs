@@ -70,7 +70,7 @@ const placements = {
   ],
   "paint-estimate-app/estimate-checks": [
     ["missingHeight", "heightField", "measuredRoom", "livingRoom"],
-    0,
+    5,
   ],
   "paint-estimate-app/production-rate-calculations": [
     [

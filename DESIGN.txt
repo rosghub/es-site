@@ -726,3 +726,34 @@ outline. FAQ opens with Enter. Reduced motion keeps the poster until
 Play demo. At 1440 with text at 200%, the shared download form still
 overlaps the closing copy, the same shared frame the live feature pages
 use. Physical phones and other browsers were not tested.
+
+Catch missing items before you send • review rewrite
+
+Pass 1. A painter needs a pre-send checklist, not one missing height.
+Compare
+  A keep the add-room clip beside the outcomes, even though the caption
+    says it is not the warning
+  B keep the missing-height hero, drop that clip, then walk the measured
+    room, the on-site review and the labor, repair and preview checks
+Choose B. The height of 0 ft is the evidence we can show. Incomplete-item
+warnings, Pricing, the item editor, the repair catalog and the live
+preview stay as described slots until demo captures arrive. Do not use
+the Pricing capture that shows a labor rate and markup. Keep Archivo
+headings, Commissioner copy, ink, paper, white bands and gold Get the
+App actions. On phones the copy comes first and its screen follows. A
+short handyman and remodeler line sits before the FAQ. Related features
+replace the repeated next-part heading.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320, 390 and 1440 with text at 200%. The first build left
+the dashed placeholders wider than the phone column, so 320 scrolled
+sideways and 200% text cut them off on the left. The customer preview
+also sat alone under the handyman line. Placeholders now stay inside
+the column, and the preview sits with the repair catalog beside the
+prep copy. Retested at the same widths. No sideways scroll. Tab still
+reaches Get the App, the in-page links and the FAQ with a visible
+outline, and Enter opens an FAQ answer. At 320 with text at 200%, the
+word measurement breaks in the heading because the shared heading size
+is wider than the column. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and
+other browsers were not tested.
