@@ -28,11 +28,6 @@ const gallery = [
     "EstimateSync Ceiling item with coats set to 2, and 1 and 3 available.",
   ],
   [
-    "gallery-catalog-item-spindles.png",
-    "Add a saved catalog item, like Spindles, priced by quantity.",
-    "EstimateSync Spindles item using Quantity per hour.",
-  ],
-  [
     "gallery-flat-rate-repair-setup.png",
     "Setup, prep and clean up on its own flat-rate line, with hours and materials.",
     "EstimateSync flat-rate item named Setup, prep and clean up, with hours and materials.",
@@ -125,6 +120,7 @@ const page = {
         <li><a href="#round-gallons">Round up gallons</a></li>
         <li><a href="#scope-notes">Notes that spell out the scope</a></li>
         <li><a href="#pricing-methods">Price each item your way</a></li>
+        <li><a href="#catalog">Build your catalog</a></li>
       </ul>
     </div>
   </nav>
@@ -369,6 +365,61 @@ const page = {
     </div>
   </section>
 
+  <section class="block catalog" id="catalog">
+    <div class="wrap split">
+      <div>
+        <h2>Build your own catalog, priced the way you bid</h2>
+        <p>
+          Save the items you use, priced the way you bid them. Add a saved
+          item to any room from the catalog, then adjust it for that job.
+        </p>
+        <h3>Price a railing the way you bid it</h3>
+        <p>A railing can follow the way you already bid that work:</p>
+        <ul>
+          <li>A flat rate for the whole railing.</li>
+          <li>Length per hour, measured along the rail.</li>
+          <li>Quantity per hour, counting the spindles.</li>
+        </ul>
+        <p>
+          Save the version you use. The next stair can start from that same
+          item.
+        </p>
+        <h3>Walls and ceilings by the square foot</h3>
+        <p>
+          Some painters price walls and ceilings by the square foot. An easy
+          job might be about $1 per sq ft. High or textured ceilings might be
+          $2 to $3 per sq ft.
+        </p>
+        <!-- [VERIFY: how a per-sq-ft catalog item is set up in the app] -->
+        <p>
+          Save those as catalog items and reuse them. The five item types
+          stay as listed above. Square-foot pricing is a catalog setup for
+          painters who bid that way.
+        </p>
+        <h3>Save it once, then adjust the job</h3>
+        <p>
+          Add the saved item to any room from the catalog. Change the count,
+          coats or rate for that room. The catalog keeps the setup you saved,
+          ready for the next job.
+        </p>
+      </div>
+      <figure class="still">
+        <img
+          src="/media/p03v2/gallery-catalog-item-spindles.png"
+          width="540"
+          height="1140"
+          alt="EstimateSync Spindles item in the Foyer, using Quantity per hour, with a quantity of 10."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          A saved Spindles item, priced by quantity. Set the count for this
+          room.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="block gallery" id="adjust">
     <div class="wrap">
       <h2>Everything else you can adjust</h2>
@@ -460,6 +511,7 @@ const page = {
   .gallons h2,
   .notes h2,
   .methods h2,
+  .catalog h2,
   .gallery h2,
   .math h2 {
     font-size: clamp(2.05rem, 3.4vw, 3.15rem);
@@ -469,7 +521,8 @@ const page = {
   .item h3,
   .gallons h3,
   .notes h3,
-  .methods h3 {
+  .methods h3,
+  .catalog h3 {
     margin-top: 28px;
     font-size: clamp(1.35rem, 1.8vw, 1.7rem);
     max-width: 28ch;
@@ -480,6 +533,8 @@ const page = {
   .notes p,
   .methods p,
   .methods li,
+  .catalog p,
+  .catalog li,
   .gallery > .wrap > p,
   .math p,
   .others-work p {
@@ -490,30 +545,36 @@ const page = {
   .gallons h2 + p,
   .notes h2 + p,
   .methods h2 + p,
+  .catalog h2 + p,
   .room h3 + p,
   .item h3 + p,
   .gallons h3 + p,
   .notes h3 + p,
   .methods h3 + p,
-  .methods h3 + ul {
+  .methods h3 + ul,
+  .catalog h3 + p,
+  .catalog h3 + ul {
     margin-top: 8px;
   }
   .room ul,
   .item ul,
   .gallons ul,
-  .methods ul {
+  .methods ul,
+  .catalog ul {
     margin: 8px 0 0;
     padding-left: 1.2rem;
   }
   .room li + li,
   .item li + li,
   .gallons li + li,
-  .methods li + li {
+  .methods li + li,
+  .catalog li + li {
     margin-top: 8px;
   }
   .room ul + p,
   .item ul + p,
-  .gallons ul + p {
+  .gallons ul + p,
+  .catalog ul + p {
     margin-top: 12px;
   }
   .split {
@@ -522,7 +583,8 @@ const page = {
     gap: 32px clamp(32px, 5vw, 72px);
     align-items: start;
   }
-  .room {
+  .room,
+  .catalog {
     background: white;
   }
   .item,

@@ -693,7 +693,29 @@ types still match their media. At 768 and below the copy stays above the
 phone. Jump links and Pause demo show a 3px focus outline. Physical
 phones and other browsers were not tested.
 
-Quick Estimates and gallery demo playback
+Custom line items — catalog, priced the way you bid
+
+Pass 1. A painter needs to see that the catalog can hold the way they
+already bid, including railings and square-foot prices. Compare
+  A fold the catalog into the five item types, beside the same still
+  B a new section after the item types, copy on the left and the saved
+    Spindles still on the right
+  C leave the Spindles tile only in the gallery
+A mixes the five calculation types with a saved setup, and the item-types
+still is already beside that section. C repeats a screen the catalog
+section needs. Choose B. Keep the five item types as listed. Present
+square-foot pricing as a catalog setup, with no menu steps. Move the
+Spindles still out of the gallery so the screen appears once. Add the
+section to the jump list. Keep Archivo headings, Commissioner copy, ink
+#1e2d4a, paper #faf8f4 and white #ffffff. On a narrow screen the copy
+comes first and the still follows.
+
+Pass 2. Checked the catalog section in Chrome at 320, 390, 768 and 1440
+CSS pixels, plus 390 with doubled text. The page does not scroll sideways.
+At 1440 the copy and the Spindles still end at about the same height. At
+768 and below the copy stays above the still. The jump link Build your
+catalog shows a 3px focus outline. The gallery no longer repeats the
+Spindles tile. Physical phones and other browsers were not tested.
 
 Pass 1. A painter needs to pause the recording to read the room totals.
   A [phone with native controls over the bottom of the app]
