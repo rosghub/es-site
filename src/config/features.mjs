@@ -24,14 +24,14 @@ export const features = {
   },
   workspace: {
     label: "CRM & Workspace Integration",
-    href: "/docs/guide/integrations",
+    href: home + "/crm-workspace-integration",
   },
   documents: {
     label: "Configurable Estimates and Invoices",
-    href: home + "/account-settings",
+    href: home + "/estimates-invoices",
   },
   payments: {
     label: "Payment Requests",
-    href: home + "/payments",
+    href: home + "/payment-requests",
   },
 };

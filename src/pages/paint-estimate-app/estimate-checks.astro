@@ -66,7 +66,7 @@ const page = {
     ],
     [
       "What happens if an item is incomplete when I send?",
-      "The preview can warn you about incomplete items. Complete each included item first, or mark an excluded painting item Not Included. Check the current Send screen before you treat a warning as a block.",
+      "Complete each included item first, or mark an excluded painting item Not Included. Check the current preview and Send screen before you send.",
     ],
     [
       "Do complete dimensions guarantee the estimate is accurate?",
@@ -74,7 +74,13 @@ const page = {
     ],
     ["How do I try the app?", tryApp()],
   ],
-  related: [features.quick, features.calculations, features.documents],
+  related: [
+    features.quick,
+    features.calculations,
+    features.documents,
+    features.payments,
+    features.workspace,
+  ],
   relatedTitle: "Related features",
   closing: { title: "Review a practice estimate before you send" },
   notes: [
@@ -91,8 +97,48 @@ const page = {
       "Items can start from Catalog, Common or Item Types. Confirm that painters see a repair catalog before treating that label as the only path.",
     ],
     [
-      "VERIFY: related cards",
-      "The estimates-invoices draft is not on this branch, so preview and send links to /paint-estimate-app/projects. Related cards for the other draft pages still use the live fallback routes. Point those links at the draft pages after they merge.",
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. This page does not add a request form.",
+    ],
+    [
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. This page does not describe receipts.",
+    ],
+    [
+      "VERIFY: draft page links",
+      "Related cards and the preview-and-send link point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
     ],
     [
       "MEDIA NEEDED: incomplete-item warnings",
@@ -222,7 +268,7 @@ const page = {
         Included. Repair and prep items stay on their own lines.
       </p>
       <p>
-        Then open Review and <a href={home + "/projects"}
+        Then open Review and <a href={home + "/estimates-invoices"}
           >preview and send your painting estimate</a
         >.
       </p>

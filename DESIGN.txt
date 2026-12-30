@@ -757,3 +757,21 @@ word measurement breaks in the heading because the shared heading size
 is wider than the column. At 1440 with text at 200%, the shared
 download form still overlaps the closing copy. Physical phones and
 other browsers were not tested.
+
+Catch missing items before you send • cross-page links
+
+Pass 1. After the review, a painter needs the estimate, invoice and
+payment pages, not the older fallback routes. Compare keeping related
+cards on Quick Estimates, production rates and account settings with
+pointing the cards and the preview-and-send link at the new drafts.
+Choose the draft routes. They 404 on this preview until the four pages
+merge. Keep the same layout, type and captures. Do not state how sending
+handles incomplete items.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The five related cards wrap without
+sideways scroll. Tab reaches Get the App, the preview-and-send link, FAQ
+and the related cards with a visible outline, and Enter opens an FAQ
+answer. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy. Physical phones and other browsers were not
+tested.
