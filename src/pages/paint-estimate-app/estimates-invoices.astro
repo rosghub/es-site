@@ -2,6 +2,7 @@
 import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
 import PhoneDemo from "../../components/PhoneDemo.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
@@ -154,8 +155,8 @@ const page = {
       "The sent-version and project-notes stills come from a demo account. Confirm they can stay public.",
     ],
     [
-      "MEDIA NEEDED: branded customer document",
-      "Need a fictional customer estimate with a sample logo, room-by-room scope and exclusions, with no client name, email, phone, signature or real company branding.",
+      "MEDIA NEEDED: cleaner branded document",
+      "The sample invoice shows a Your Logo placeholder and hidden client details. Its repair lines still say UI/testing and Mock repair. A cleaner fictional proposal with exclusions would read better.",
     ],
   ],
 };
@@ -212,11 +213,16 @@ const page = {
         >price each painting item your way</a
       >.
     </p>
-    <Capture
-      slot="visual"
-      image={captures.demoProjectNotes}
-      takeaway="Project notes can show on the invoice."
-    />
+    <div slot="visual" class="stack">
+      <Capture
+        image={captures.demoDisplayOptions}
+        takeaway="Display options hide prices, list items or show coat labels."
+      />
+      <Capture
+        image={captures.demoProjectNotes}
+        takeaway="Project notes can show on the invoice."
+      />
+    </div>
   </FeatureSection>
   <Fragment slot="details">
     <section class="block" id="revisions">
@@ -245,37 +251,50 @@ const page = {
           >share work orders with your painting team</a
         >.
       </p>
-      <Capture
-        slot="visual"
-        image={captures.crewWorkOrder}
-        takeaway="The crew sees prep and quantities, not the customer prices."
-      />
+      <div slot="visual" class="stack">
+        <Capture
+          image={captures.crewWorkOrder}
+          takeaway="The crew sees prep and quantities, not the customer prices."
+        />
+        <JobPhoto
+          src="/media/estimates-invoices/stair-railing-trim.jpg"
+          width={1200}
+          height={675}
+          alt="Painted stair railing, spindles and trim beside a wood floor."
+        />
+      </div>
     </FeatureSection>
-    <section class="block" id="preview-document">
-      <div class="wrap prose">
-        <h2>Preview the estimate as your customer will see it</h2>
-        <p>
-          Read the proposal once as the contractor and once as the customer.
-          Check the rooms, exclusions, total and disclaimer.
-        </p>
-        <p>
-          You can also <a href={home + "/crm-workspace-integration"}
-            >notify your other tools when a job sells</a
-          >.
-        </p>
-        <p>
-          Handymen and remodelers can list repairs and painting in the same
-          proposal and keep each part of the scope separate.
-        </p>
+    <FeatureSection
+      id="preview-document"
+      title="Preview the estimate as your customer will see it"
+    >
+      <p>
+        Read the proposal once as the contractor and once as the customer.
+        Check the rooms, exclusions, total and disclaimer.
+      </p>
+      <p>
+        You can also <a href={home + "/crm-workspace-integration"}
+          >notify your other tools when a job sells</a
+        >.
+      </p>
+      <p>
+        Handymen and remodelers can list repairs and painting in the same
+        proposal and keep each part of the scope separate.
+      </p>
+      <div slot="visual" class="stack">
+        <JobPhoto
+          src="/media/estimates-invoices/empty-bedroom-finish.jpg"
+          width={1200}
+          height={702}
+          alt="Empty bedroom with painted walls, ceiling, trim and two windows."
+        />
+        <Capture
+          image={captures.demoSampleInvoice}
+          takeaway="A sample invoice can show a placeholder logo, with client details hidden."
+          note="The repair lines on this sample are test entries. Displayed amounts are interface examples, not suggested prices."
+        />
       </div>
-      <div class="wrap preview">
-        <Capture takeaway="A branded estimate shows the logo, scope and exclusions.">
-          Fictional customer estimate with a sample logo, room-by-room scope
-          and exclusions. No client name, email, phone, signature or real
-          company branding.
-        </Capture>
-      </div>
-    </section>
+    </FeatureSection>
   </Fragment>
   <Fragment slot="closing">
     <p>
@@ -299,15 +318,16 @@ const page = {
   .prose p {
     margin-top: 16px;
   }
-  .preview {
+  .stack {
     display: grid;
+    gap: 24px;
     justify-items: center;
-    margin-top: 24px;
-  }
-  .preview :global(.portrait) {
-    width: min(19rem, 100%);
+    width: 100%;
     max-width: 100%;
-    aspect-ratio: auto;
-    min-height: 12rem;
+    min-width: 0;
+  }
+  .stack :global(.capture),
+  .stack :global(.shot img) {
+    max-width: 100%;
   }
 </style>

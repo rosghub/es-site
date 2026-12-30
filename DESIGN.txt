@@ -765,3 +765,28 @@ and CRM links, FAQ and the related cards with a visible outline, and
 Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
 form still overlaps the closing copy. Physical phones and other browsers
 were not tested.
+
+Estimates and invoices • job photos and screens
+
+Pass 1. A painter checking a customer document needs to see the display
+choices and a branded invoice. Compare
+  A keep the branded-document placeholder and the notes card alone
+  B put display options beside the customer-detail copy, a bedroom photo
+    and the sample invoice beside the preview section, and a stair photo
+    beside the crew work order as job context
+Choose B. Display options show what the customer can be shown or not
+shown. The sample invoice has a placeholder logo and hidden client
+details, so it can fill the branded slot even though the repair lines
+are test entries. The bedroom and stair photos are context for the
+finished work, with alt text and no feature caption. Keep the existing
+proposal hero and work-order screenshot. Keep the same type, paper and
+gold action.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. Display options, the sample invoice,
+the bedroom photo and the stair photo stay inside the column, with no
+sideways scroll. Job photos have alt text and no feature caption. The
+work-order screenshot stays. Tab reaches Get the App, Play demo, FAQ and
+the payment link with a visible outline. At 1440 with text at 200%, the
+shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
