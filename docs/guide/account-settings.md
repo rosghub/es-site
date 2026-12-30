@@ -19,6 +19,17 @@ time from the [Branding](/console/branding) page.
 
 It's worth previewing your final document output after making changes — your logo and caption may appear differently depending on the export format.
 
+## Your Name
+
+Set your name on the [Profile](/console/profile) page. What it changes depends
+on the account you're using:
+
+- **Personal account** — customers see it as the sender of your emails, and on
+  estimates and invoices when you haven't added a logo. You can use your
+  business name. If customers see "EstimateSync" instead, add your name here.
+- **Team** — teammates see it in the member list. Customers see your
+  organization's name.
+
 ## Display Defaults
 
 [Display Options](/console/display-options) let you set defaults for how new estimates, invoices, and work views are presented. There are two groups of settings here:
