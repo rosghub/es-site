@@ -717,6 +717,23 @@ At 1440 the copy and the Spindles still end at about the same height. At
 catalog shows a 3px focus outline. The gallery no longer repeats the
 Spindles tile. Physical phones and other browsers were not tested.
 
+Pass 1, catalog save. The owner confirmed any item can be saved from the
+item details with the Catalog button at the top. Compare
+  A leave the closing subhead as a general reuse note
+  B close the section with that save flow, in plain words
+Choose B. The Spindles still already shows the Catalog button at the top
+of the item. Keep the square-foot verify note on the price setup only,
+because saving the item is now confirmed. Keep the same split, type and
+still.
+
+Pass 2. Rechecked the catalog section in Chrome at 320, 390, 768 and
+1440 CSS pixels, plus 390 with doubled text. The page does not scroll
+sideways. The closing subhead is Save any item for next time, and the
+Catalog button flow is readable at each width. At 1440 the copy ends
+near the Spindles caption. At 768 and below the copy stays above the
+still. The catalog jump link keeps a 3px focus outline. Physical phones
+and other browsers were not tested.
+
 Pass 1. A painter needs to pause the recording to read the room totals.
   A [phone with native controls over the bottom of the app]
   B [phone] / [Play demo or Pause demo] / [caption]
