@@ -1,3 +1,9 @@
+Design review history
+
+These entries record alternatives, experiments and fixes as they happened.
+Use DESIGN.md and CONTENT.md for current guidance. A past experiment alone
+does not establish a pattern for future pages.
+
 Pilot direction • first pass
 
 Ink #1e2d4a, copy #4e5f7a, action #f5a623, diagram #1a9e8f,

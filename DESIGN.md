@@ -22,6 +22,21 @@ and [DESIGN.txt](DESIGN.txt) for past decisions and review notes.
   Pair a diagram with its explanation or calculation in reading order.
   Keep essential information readable without the illustration.
 
+## Fit the layout to the evidence
+
+Choose a visual that makes the decision clear. Try a calculation
+beside a short explanation, a marked line on a document or a clip showing a
+change. Reserve a row of screens for states a reader needs to compare.
+Avoid a run of identical text-and-phone sections or a gallery of leftovers.
+
+Never add prose to fill the height of a phone. Allow white space, use a
+readable crop or change the layout. At phone width, keep each claim close
+to its evidence. Check how far the reader has to scroll to see the result.
+
+Reuse the shared download section and store controls. Avoid page-specific
+signup forms, extra download bands and changes to shared layouts just to
+accommodate a single draft.
+
 ## Type, color and space
 
 Use [site.css](src/styles/site.css) as the source of shared styles.
@@ -58,6 +73,24 @@ a 288px-wide copy in `public/captures`. Register the dimensions, paths and
 descriptive alt text in `src/config/captures.mjs` and pass the entry as
 `image`. Leave `public/screenshots` for existing inbound links.
 
+Update the page's placements in [capture tests](tests/captures.check.mjs).
+Keep the registered image and responsive copy together. If the scene
+doesn't fit the current registry, use a description until it can be
+supported. Don't bypass the checks with a raw image or mislabel the job.
+
+## App demonstrations
+
+Use [PhoneDemo.astro](src/components/PhoneDemo.astro) when the transition
+matters. Show one change from the starting state to a legible result. A
+still works well for a total the reader needs time to inspect. Apply the
+same privacy and accuracy checks to every frame, the poster and audio.
+
+Keep the reviewed MP4 and its poster together in `public/video`. Pass the
+actual dimensions, a descriptive label and a caption explaining the
+outcome. Check poster and clip framing, keyboard play and pause, muted
+playback, reduced motion, loading near the viewport and the no-script
+fallback. Explain the result in text even when the clip never plays.
+
 ## Review every visual edit twice
 
 Use [the frontend design skill](.agents/skills/frontend-design/SKILL.md).
@@ -66,12 +99,15 @@ task. Keep review notes suitable for a public repository.
 
 1. **Before coding**, compare at least two approaches to the task. Consider
    hierarchy, type, color, spacing, copy and mobile reading order. Record
-   the tradeoff and what you changed in the proposed design.
+   the tradeoff and what you changed in the proposed design. For marketing
+   work, name the closest product page and the decision each visual helps
+   the reader make.
 2. **After building**, inspect the changed pages and affected shared states
    at 320, 390, 768 and 1440 CSS pixels and with enlarged text. Check for
    clipping, sideways page scrolling and unreadable labels. Try touch,
    keyboard, visible focus, contrast and reduced motion. Exercise relevant
    menus, FAQ, search, calculator and sample tabs, including error states.
    Check that controls expose their state and work without color alone.
-   Record observations, fixes and retest results. Identify any untested
-   conditions explicitly.
+   For marketing pages, compare reading order and density with the
+   reference page. Record observations, fixes, retest results and any
+   conditions you couldn't check.
