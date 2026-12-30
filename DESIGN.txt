@@ -699,3 +699,25 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Configurable estimates and invoices
+
+Pass 1. A painter needs to see the customer document, not only the room
+editor. Compare
+  A open with the room editor and describe the proposal in text
+  B the shared Feature layout, with the customer proposal in the hero
+    because it shows Download PDF and Confirm Proposal, then the room
+    editor, project notes and crew work order
+Choose B. The proposal is the decision: can the customer see the scope
+and act on it? The photo-note clip fits because a note can show on the
+invoice. No capture shows a logo or the display-option switches, so those
+stay in text with a media note. Keep the shared type, colors and Get the
+App actions. No personal names, signatures or Pricing tab.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The proposal
+hero, room editor, notes card and work order stay readable. Tab reached
+Get the App, the demo control, FAQ and download with a visible outline.
+The demo plays and pauses with Enter and Space. At 1440 with text at 200%,
+the shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
