@@ -1,0 +1,303 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { home } from "../../config/site.mjs";
+import { tryApp } from "../../config/stores.mjs";
+import { job, money } from "../../config/job.mjs";
+
+const page = {
+  feature: features.payments,
+  title: "Painting Job Deposits & Payment Tracking | EstimateSync",
+  description:
+    "Request deposits and balances for painting jobs, record payments and track what each customer still owes in EstimateSync.",
+  headline: "Request painting job deposits and track what's still owed.",
+  intro:
+    "Request a deposit when the job sells, request the balance when painting is done, and record each payment to see what the customer still owes.",
+  hero: {
+    image: captures.checkReceipt,
+    takeaway: "After the deposit, the invoice still shows the balance due.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomesTitle:
+    "Keep track of deposits, partial payments and final balances",
+  outcomes: [
+    [
+      "Ask for the deposit",
+      "Request the deposit when the customer approves the job.",
+    ],
+    [
+      "Record what came in",
+      "Record the payment with its method, date and internal note.",
+    ],
+    [
+      "See what is still owed",
+      "Open the jobs that still show a balance before you follow up.",
+    ],
+  ],
+  stepsTitle: "How to collect payment on a painting job",
+  steps: [
+    [
+      "Confirm the agreement",
+      "Check the scope, project total and payment terms before you request money.",
+    ],
+    [
+      "Request the deposit or balance",
+      "Send a payment request for this stage of the job.",
+    ],
+    [
+      "Record the payment",
+      "Match the amount, method and date to the project, then record it.",
+    ],
+    [
+      "Follow up yourself",
+      "Read the history and the remaining balance before you send a reminder.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.demoPaymentProgress,
+    takeaway: "Payment Progress keeps the request, payments and balance together.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  questions: [
+    [
+      "Can I record a check or cash payment?",
+      "Yes. Record a manual payment for money you received outside the app. Keep the amount within the open balance, then check the invoice again.",
+    ],
+    [
+      "How can my customers pay me?",
+      "Add your own payment link or cash and check instructions in payment settings. Customers who use the link pay on the external site.",
+    ],
+    [
+      "Are payment reminders automatic?",
+      "No. Follow up yourself after you check the payment history, the project and the amount still due.",
+    ],
+    [
+      "Can I send a receipt?",
+      "Check the receipt option on a practice payment before you send one to a customer.",
+    ],
+    ["How do I try the app?", tryApp()],
+  ],
+  related: [
+    features.documents,
+    features.mistakes,
+    features.workspace,
+    features.quick,
+  ],
+  relatedTitle: "Related features",
+  closing: { title: "Check the balance before you follow up" },
+  notes: [
+    [
+      "MEDIA NEEDED: Record Payment",
+      "Need a fictional Record Payment screen showing amount, method, date, internal note and the remaining balance, with no client details.",
+    ],
+    [
+      "MEDIA NEEDED: Open Balances",
+      "Need a privacy-safe Open Balances list, with no client names or dashboard notifications.",
+    ],
+    [
+      "VERIFY: payment methods",
+      "Confirm that Record Payment offers cash, check, link, card and other, plus date and an internal note. Do not present Card as built-in card processing.",
+    ],
+    [
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. Confirm the current receipt toggle and what the customer receives.",
+    ],
+    [
+      "VERIFY: invoice deposit request",
+      "Confirm the current deposit request when a job is sold or an invoice is sent.",
+    ],
+    [
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: incomplete items when sending",
+      "Confirm how sending handles incomplete items. This page does not claim that behavior.",
+    ],
+    [
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. This page does not add a request form.",
+    ],
+    [
+      "VERIFY: draft page links",
+      "Related cards and the estimates link point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <section class="block" id="request-deposit">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Request a deposit when the customer approves the job</h2>
+        <p>
+          When you mark the project sold, you can request the deposit you want.
+          On this sample invoice the total is {money(job.price)}. A{" "}
+          {money(job.deposit)} deposit leaves {money(job.balance)} still due.
+          Those figures illustrate the screen. They are not a recommended
+          deposit.
+        </p>
+        <p>
+          You can <a href={home + "/estimates-invoices"}
+            >create and revise painting estimates and invoices</a
+          > on the same project, then come back to the payment.
+        </p>
+        <p>
+          <a href="#download">Get the App</a> and walk a fictional invoice from
+          deposit to balance.
+        </p>
+      </div>
+      <JobPhoto
+        src="/media/payment-requests/finished-stone-exterior.jpg"
+        width={1200}
+        height={904}
+        alt="Stone building with painted doors, trim and windows beside a lawn."
+      />
+    </div>
+  </section>
+  <section class="white block" id="record-payment">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Record cash, checks and other payments</h2>
+        <p>
+          Record each payment with its amount, method, date and internal note.
+          Check the receipt option before you send anything to the customer.
+          The project overview shows how much you've collected and the balance
+          due.
+        </p>
+        <p>
+          Enable a payment link or cash and check instructions in payment
+          settings first. The link opens outside EstimateSync. Recording a
+          payment is not the same as collecting a card payment in the app.
+        </p>
+        <p>
+          Keep each amount within the open balance. A partial payment or a
+          payment on the wrong job can make the balance misleading.
+        </p>
+      </div>
+      <Capture takeaway="Record Payment shows the amount, method and remaining balance.">
+        Fictional Record Payment screen with amount, method, date, internal
+        note and remaining balance. No client name, email or phone.
+      </Capture>
+    </div>
+  </section>
+  <section class="block" id="follow-up">
+    <div class="wrap prose">
+      <h2>Check the payment history before you follow up</h2>
+      <p>
+        Read the history before you remind a customer, so you do not ask for
+        money already recorded.
+      </p>
+      <p>
+        If a payment arrived outside the app, record it and check the new
+        balance. “Please resend the link” and “I already paid” need different
+        next steps.
+      </p>
+      <p>
+        See the <a href={home + "/payments"}
+          >painting invoice and payment overview</a
+        > for the same deposit and balance on the product page.
+      </p>
+    </div>
+  </section>
+  <section class="white block" id="open-balances">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>See which painting jobs still have a balance</h2>
+        <p>
+          Open Balances starts on projects that still carry a balance. You can
+          also look at jobs waiting on a deposit or fully paid work.
+        </p>
+        <p>
+          You can <a href={home + "/teams"}
+            >manage work with your painting team</a
+          > after the payment record is current.
+        </p>
+        <p>
+          Handymen and remodelers can track payments for mixed repair and
+          painting jobs the same way.
+        </p>
+      </div>
+      <Capture takeaway="Open Balances lists the jobs that still have an amount due.">
+        Fictional Open Balances list with no client names or dashboard
+        notifications.
+      </Capture>
+    </div>
+  </section>
+  <Fragment slot="closing">
+    <p>
+      Get the app, then read the <a
+        href="/docs/guide/projects-estimates-invoices#track-payment-progress"
+        >payment steps in the project guide</a
+      >. Practice with a fictional customer before you request a real payment.
+    </p>
+    <p>
+      Check the payment history, the project and the amount before you send a
+      reminder.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .prose {
+    max-width: 62ch;
+  }
+  .prose h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .prose p {
+    margin-top: 16px;
+  }
+  .split {
+    display: grid;
+    gap: 32px;
+    align-items: start;
+  }
+  .split :global(.portrait),
+  :global(.how .portrait) {
+    width: min(19rem, 100%);
+    max-width: 100%;
+    aspect-ratio: auto;
+    min-height: 12rem;
+    justify-self: center;
+  }
+  .split :global(.job-photo) {
+    justify-self: center;
+  }
+  @media (min-width: 52rem) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    }
+  }
+</style>

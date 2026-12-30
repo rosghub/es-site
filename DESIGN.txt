@@ -699,3 +699,91 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Payment requests
+
+Pass 1. A painter needs to see what is still owed after a deposit. Compare
+  A reuse the product payments page layout and its check drawing
+  B the shared Feature layout, with the invoice payment summary in the
+    hero because it shows the $3,000 total, the $750 deposit and the
+    $2,250 balance, and a dashed slot for Payment Progress
+Choose B. The receipt card is the evidence already in the registry. No
+clip shows a payment request, so the page uses no demo. Keep the shared
+type, colors and Get the App actions. Do not name a processor. The
+existing /paint-estimate-app/payments product page stays as it is.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The receipt
+hero and the dashed Payment Progress slot stay readable. The first build
+lost the space before the $750 deposit; that space is back. Tab reached
+Get the App, FAQ and download with a visible outline. The existing
+payments product page still loads. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and other
+browsers were not tested.
+
+Payment requests • review rewrite
+
+Pass 1. A painter needs the deposit, the recorded payment and the open
+balance, not another reminder that sold is not paid. Compare
+  A keep the current request-record-review story and the Payment Progress
+    placeholder
+  B keep the invoice summary in the hero, then walk the deposit request,
+    the recorded payment, the history and Open Balances
+Choose B. The receipt card is still the evidence we can show. Payment
+Progress, Record Payment and Open Balances stay as described slots until
+demo captures arrive. Do not present a Card option as built-in card
+processing. Keep reminders manual. Link Teams, because that page is live.
+The estimates-invoices draft is not on this branch, so that link uses
+Projects. The existing /paint-estimate-app/payments page stays.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320 and 1440 with text at 200%. No sideways scroll. The
+invoice summary, Payment Progress slot, Record Payment slot and Open
+Balances slot stay readable, and the placeholder captions stay inside
+their boxes at 200% text. The sample sentence keeps the space before
+$750. Tab reached Get the App, FAQ and download with a visible outline,
+and Enter opens an FAQ answer. At 1440 the Payment Progress slot sits
+centered in the steps column, while the later slots sit on the right.
+At 1440 with text at 200%, the shared download form still overlaps the
+closing copy. Physical phones and other browsers were not tested.
+
+Payment requests • cross-page links
+
+Pass 1. Related cards should reach the other new feature pages, and this
+page should own deposits, recorded payments, receipts and balances.
+Compare keeping the live fallback links with pointing the cards and the
+invoice link at the draft routes. Choose the draft routes. They 404 on
+this preview until the four pages merge. Keep the same layout, type and
+captures. Do not present Card as built-in card processing, and do not
+state receipt behavior as fact.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The related cards wrap without
+sideways scroll. Tab reaches Get the App, the invoice link, FAQ and the
+related cards with a visible outline, and Enter opens an FAQ answer. At
+1440 with text at 200%, the shared download form still overlaps the
+closing copy. Physical phones and other browsers were not tested.
+
+Payment requests • job photo and Payment Progress
+
+Pass 1. A painter collecting a payment needs to see the request, the
+recorded check and the open balance. Compare
+  A keep the Payment Progress placeholder until a Record Payment screen
+    also exists
+  B put the Payment Progress screen in How it works, and a finished
+    stone exterior beside the deposit section as job context
+Choose B. The screen shows a sent request, a recorded check and the
+balance, with the client hidden. The stone photo is context for the
+finished work, with alt text and no feature caption. Record Payment and
+Open Balances stay described placeholders. Keep the invoice hero, the
+same type, paper and gold action. Do not present Card as built-in card
+processing.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The stone photo and Payment Progress
+screen stay inside the column, with no sideways scroll. The photo has
+alt text and no feature caption. Record Payment and Open Balances stay
+described placeholders. Tab reaches Get the App, the invoice link and
+FAQ with a visible outline. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and other
+browsers were not tested.

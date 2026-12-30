@@ -164,4 +164,10 @@ export const captures = {
     "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
     true,
   ),
+  demoPaymentProgress: shot(
+    "demo-payment-progress",
+    473,
+    958,
+    "EstimateSync Payment Progress with the client hidden. Collected is $1,919.61 and the balance is $1,678.43. A final request for $1,678.43 is marked sent, and Payment History shows a $1,200.00 check.",
+  ),
 };
