@@ -746,3 +746,16 @@ and Enter opens an FAQ answer. At 1440 the Payment Progress slot sits
 centered in the steps column, while the later slots sit on the right.
 At 1440 with text at 200%, the shared download form still overlaps the
 closing copy. Physical phones and other browsers were not tested.
+
+Payment requests • cross-page links
+
+Pass 1. Related cards should reach the other new feature pages, and this
+page should own deposits, recorded payments, receipts and balances.
+Compare keeping the live fallback links with pointing the cards and the
+invoice link at the draft routes. Choose the draft routes. They 404 on
+this preview until the four pages merge. Keep the same layout, type and
+captures. Do not present Card as built-in card processing, and do not
+state receipt behavior as fact.
+
+Pass 2. Recheck the related links and the payment copy on the built page.
+The layout is unchanged.

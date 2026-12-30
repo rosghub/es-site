@@ -29,7 +29,7 @@ const page = {
     ],
     [
       "Record what came in",
-      "Record a cash or check payment so the balance can change.",
+      "Record the payment with its method, date and internal note.",
     ],
     [
       "See what is still owed",
@@ -74,7 +74,7 @@ const page = {
     ],
     [
       "Can I send a receipt?",
-      "Recording a payment updates Payment Progress and can send a receipt. Check the current receipt control on a practice payment before you send one to a customer.",
+      "Check the receipt option on a practice payment before you send one to a customer.",
     ],
     ["How do I try the app?", tryApp()],
   ],
@@ -96,19 +96,59 @@ const page = {
     ],
     [
       "VERIFY: payment methods",
-      "Help docs describe cash or check instructions and external HTTPS payment links. Confirm whether Record Payment also offers card or other, and do not present Card as built-in card processing.",
+      "Confirm that Record Payment offers cash, check, link, card and other, plus date and an internal note. Do not present Card as built-in card processing.",
     ],
     [
-      "VERIFY: receipt toggle",
-      "The product payments page says recording a check lets you send a receipt. Payment settings include Email receipts. Confirm the current Send receipt to client control.",
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. Confirm the current receipt toggle and what the customer receives.",
     ],
     [
       "VERIFY: invoice deposit request",
-      "When a project is first sold, the send prompt can include a deposit. Confirm the current deposit request when sending an invoice.",
+      "Confirm the current deposit request when a job is sold or an invoice is sent.",
+    ],
+    [
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: incomplete items when sending",
+      "Confirm how sending handles incomplete items. This page does not claim that behavior.",
+    ],
+    [
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. This page does not add a request form.",
     ],
     [
       "VERIFY: draft page links",
-      "Estimates & Invoices is not on this branch. That link uses /paint-estimate-app/projects until the draft page merges.",
+      "Related cards and the estimates link point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
     ],
   ],
 };
@@ -126,7 +166,7 @@ const page = {
         deposit.
       </p>
       <p>
-        You can <a href={home + "/projects"}
+        You can <a href={home + "/estimates-invoices"}
           >create and revise painting estimates and invoices</a
         > on the same project, then come back to the payment.
       </p>
@@ -141,9 +181,10 @@ const page = {
       <div class="prose">
         <h2>Record cash, checks and other payments</h2>
         <p>
-          Record each payment with its amount, method and date. Add an internal
-          note, and send a receipt if you want the customer to get one. The
-          project overview shows how much you've collected and the balance due.
+          Record each payment with its amount, method, date and internal note.
+          Methods can include cash, check, link, card or other. Check the
+          receipt option before you send anything to the customer. The project
+          overview shows how much you've collected and the balance due.
         </p>
         <p>
           Enable a payment link or cash and check instructions in payment
