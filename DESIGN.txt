@@ -571,202 +571,32 @@ outline. The play button first drew a browser border, so the border was
 removed to match the other gold actions. Retested at 390 and 1440.
 Physical phones and other browsers were not tested.
 
-Custom line items and production rates
+Custom line items and production rates — earlier rounds
 
-Pass 1. The task: a painter should see that each line item can be priced
-and changed on its own, then check the rate math. Compare
-  A lead with the production-rate calculator and leave custom items later
-  B a row of equal pricing-method cards under the hero
-  C the ceiling item editor in the hero, then the methods in a short list,
-    room defaults, and a worked check with the approved public rates
-A repeats the older calculations draft and hides the lead idea. B chops
-the methods into matching cards. Choose C. The hero capture is the edited
-ceiling item at 150 ft²/hr, because that is where one item is changed.
-The three edited Room Defaults screens follow the defaults copy in the
-same phone row as Quick Estimates. The calculation check is a left-aligned
-ledger: quantity, rate and hours, with amounts in tabular figures. No
-demo clip. Copy stays on paper, ink headings, gold only on Get the App.
-Handymen and remodelers wait until below the steps. Example rates are
-the approved public figures only: walls 175 ft²/hr, ceilings 150 ft²/hr,
-trim 60 LF/hr, doors 45 minutes per side, coverage about 350 ft²/gal on
-ceilings and 400 on walls. The Maple Street wall capture at 198 ft²/hr
-stays off this page.
+This condenses seven rounds of work. Commit ef06c66 has the full entries.
 
-Pass 2. Checked the page in Chrome at 320, 390, 768 and 1440 CSS pixels,
-plus text at 200%. The page does not scroll sideways. At 320, 390 and 768
-the screen row scrolls and the next card peeks in. At 1440 the three
-cards sit in one row. The calculation rows first left the hours beside
-the labels, so the amounts now sit on the right on a wide screen and
-stack under the label at 320. Tab reached the screen row with a 3px
-outline. The hero capture shows the edited ceiling item at 150 ft²/hr
-and 350 ft²/gal. Physical phones and other browsers were not tested.
+Decisions that still apply:
+  The hero shows the edited ceiling item at 150 ft²/hr, because that is
+    where a painter changes one item.
+  Copy comes first and its screen sits beside it, or under it on a phone,
+    so each clip stays with the sentence it proves.
+  Rooms and items marked Not Included get their own sections, because a
+    clear exclusion matters almost as much as a fast line item.
+  The catalog has its own section with the Spindles still. A saved setup is
+    a different idea from the list of pricing methods. The owner confirmed
+    that the Catalog button saves any item.
+  The bedroom example uses 416 ft² of wall at $1.25 per sq ft, with no labor
+    rate. Demo figures are examples, not recommended rates.
+  Clips keep a 540 by 1140 frame so the page does not jump. With reduced
+    motion the poster stays up until the reader taps play.
 
-Custom line items — clips and scope
+Tried and dropped: leading with the rate calculator, a row of equal
+pricing-method cards, a jump list, a nine-still gallery and a separate
+download section. The entry "match the page to the app and the shared
+layout" explains the current page.
 
-Pass 1. The task: a painter should see each line priced on its own, then
-see what is included and what is left out. Compare
-  A seven clips in one scrolling row under the hero
-  B one clip per section, copy first, phone beside it on a wide screen
-  C the two scope clips as a pair, and the other five beside their copy
-A stacks every phone in one band and separates the clip from the sentence
-it proves. B is clear, but the not-included clip and the photo-note clip
-belong to the same scope idea. Choose C. The hero keeps the edited ceiling
-screenshot. Scope sits right after the pricing methods, because a clear
-exclusion matters almost as much as a fast line item. Short clips for
-doors, wall area, default coats and the ceiling rate sit beside those
-sections. The two scope clips share one pair under that copy. On a phone
-the copy comes first and the clip follows. Each frame keeps 540 by 1140
-so the page does not jump. Reduced motion keeps the poster and a play
-control. Clips below the fold wait until they are near. Demo-account
-figures in the clips are not quoted as recommended rates.
-
-Pass 2. Checked the page in Chrome at 320, 390, 768 and 1440 CSS pixels,
-plus text at 200%. The page does not scroll sideways. Each clip keeps the
-540 by 1140 ratio. On a wide screen the copy sits beside its clip, and the
-two scope clips sit together under that section. On a phone the copy comes
-first. With reduced motion the scope clips stay on the poster and show
-Play demo. The method descriptions first sat on the right, because the
-site stylesheet right-aligns definition text. They now read from the left.
-Tab reached a play control with a 3px outline. Retested the methods
-section at 1440. Physical phones and other browsers were not tested.
-
-Custom line items — shorter page
-
-Pass 1. The task: a painter on a phone should find the few line-item
-choices that change the bid, then download the app. Compare
-  A keep the long page and add a table of contents
-  B one scrolling gallery of every clip and still
-  C a jump list, then Room Not Included, Line Item Not Included, Round
-    Gallons, scope notes and pricing methods, with the rest in a still
-    gallery
-A still leaves about sixteen headings. B hides the exclusion and the
-gallon choice inside a wall of phones. Choose C. The three outcome cards,
-the four steps and the long calculation table come off this page so the
-core choices stay in order. Custom colors stay in the Round Gallons copy
-as the reason to round, with no separate color section. Each core section
-keeps one phone beside the copy, or under it on a narrow screen. The
-gallery uses stills only, two columns on a phone and three on a wide
-screen, so nine tiles fill evenly. Get the App stays the same gold button
-to #download, in the hero, after gallons, under pricing methods, and in
-the closing block.
-
-Pass 2. Checked the shorter page in Chrome at 320, 390, 768 and 1440 CSS
-pixels, plus text at 200%. The page does not scroll sideways. The jump
-list wraps under the hero. Each core section puts the copy first and the
-phone under it on a narrow screen, and beside it at 1440. The gallery is
-two columns at 320, 390 and 768, and three columns at 1440. Gallery stills
-are lazy loaded. With reduced motion the four clips stay on the poster and
-show Play demo. Tab reached a jump link and a play control, each with a
-3px outline. The project-notes still keeps its own wide crop beside the
-photo-note clip. Physical phones and other browsers were not tested.
-
-Pass 2, after the shared player changed. Rechecked the shorter page in
-Chrome at 320, 390, 768 and 1440 CSS pixels. The page does not scroll
-sideways. Each clip keeps the 540 by 1140 ratio. Near the viewport the
-clip plays and offers Pause demo. With reduced motion the poster stays
-up, the file is not loaded, and Play demo starts it. Quick Estimates
-still pairs its clip with the three benefits. Physical phones and other
-browsers were not tested.
-
-Custom line items — fill the column beside each phone
-
-Pass 1. The task: on a wide screen the copy beside each phone is a short
-block, and the rest of that column is empty. Compare
-  A stretch the type and the gaps so the same sentences fill the height
-  B replace the paragraph with a bullet list of facts
-  C keep the section heading, then two or three short subheads with one
-    to three sentences
-A adds the white space the owner asked to remove. B is easy to scan, but
-it does not say when to use the control or what the client sees. Choose C.
-Each subhead names a decision: when to leave a room or a paint item out,
-what the invoice shows, what the crew sees, or how the line fits the
-painter's own numbers. The phone, the section order, the calls to action
-and the media stay where they are. On a narrow screen the copy still
-comes first and the phone follows.
-
-Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
-pixels, plus 390 with doubled text. The page does not scroll sideways.
-At 1440 the copy beside each phone now runs down toward the demo. Room
-Not Included, the line-item clip and Round Gallons end near the bottom
-of the phone. Scope notes, with the project-notes still, and the item
-types still match their media. At 768 and below the copy stays above the
-phone. Jump links and Pause demo show a 3px focus outline. Physical
-phones and other browsers were not tested.
-
-Custom line items — catalog, priced the way you bid
-
-Pass 1. A painter needs to see that the catalog can hold the way they
-already bid, including railings and square-foot prices. Compare
-  A fold the catalog into the five item types, beside the same still
-  B a new section after the item types, copy on the left and the saved
-    Spindles still on the right
-  C leave the Spindles tile only in the gallery
-A mixes the five calculation types with a saved setup, and the item-types
-still is already beside that section. C repeats a screen the catalog
-section needs. Choose B. Keep the five item types as listed. Present
-square-foot pricing as a catalog setup, with no menu steps. Move the
-Spindles still out of the gallery so the screen appears once. Add the
-section to the jump list. Keep Archivo headings, Commissioner copy, ink
-#1e2d4a, paper #faf8f4 and white #ffffff. On a narrow screen the copy
-comes first and the still follows.
-
-Pass 2. Checked the catalog section in Chrome at 320, 390, 768 and 1440
-CSS pixels, plus 390 with doubled text. The page does not scroll sideways.
-At 1440 the copy and the Spindles still end at about the same height. At
-768 and below the copy stays above the still. The jump link Build your
-catalog shows a 3px focus outline. The gallery no longer repeats the
-Spindles tile. Physical phones and other browsers were not tested.
-
-Pass 1, catalog save. The owner confirmed any item can be saved from the
-item details with the Catalog button at the top. Compare
-  A leave the closing subhead as a general reuse note
-  B close the section with that save flow, in plain words
-Choose B. The Spindles still already shows the Catalog button at the top
-of the item. Keep the square-foot verify note on the price setup only,
-because saving the item is now confirmed. Keep the same split, type and
-still.
-
-Pass 2. Rechecked the catalog section in Chrome at 320, 390, 768 and
-1440 CSS pixels, plus 390 with doubled text. The page does not scroll
-sideways. The closing subhead is Save any item for next time, and the
-Catalog button flow is readable at each width. At 1440 the copy ends
-near the Spindles caption. At 768 and below the copy stays above the
-still. The catalog jump link keeps a 3px focus outline. Physical phones
-and other browsers were not tested.
-
-Line items — production rates beside a square-foot bid
-
-Pass 1. A painter comparing bids needs to see why a flat square-foot price
-misses prep, coats and the room's real time. Compare
-  A keep the ceiling screenshot as the hero and add the bedroom math below
-  B open with the 12 by 14 bedroom comparison, then the ceiling capture
-  C replace the capture with a large hours figure
-Choose A. The capture still shows a production rate on a real item, and the
-worked example sits directly under the headline where the comparison
-belongs. Keep H1 “Every line item, priced your way.” Show walls 416 sq ft
-and ceiling 168 sq ft, the example wall price of $1.25 per sq ft, and the
-published hours: walls about 2.4 hours per coat, ceiling about 1.1. Do not
-add a labor rate. Put prep on its own line right after the hero. Group the
-clip sections under Flexibility and Clarity, and keep each clip beside its
-subheads. Close with a full-width download section: Google Play as the
-primary action, and the existing iPhone waitlist as the secondary path
-until a TestFlight link exists. Keep Archivo, Commissioner, ink #1e2d4a,
-paper #faf8f4, white #ffffff and gold #f5a623. On a narrow screen the
-example stacks, and each clip follows its copy.
-
-Pass 2. Checked the rebuilt page in Chrome at 320, 390, 768 and 1440 CSS
-pixels, plus 720 for zoom reflow and doubled text. The page does not
-scroll sideways. The jump list sits under the hero. The bedroom
-comparison is two columns at 1440 and stacks on a phone. Prep, pricing,
-gallons, catalog and the clarity clips keep copy beside the media on a
-wide screen. After the first pass, the square-foot column, prep copy and
-download section were short, so those columns were filled and the
-download offer was split across the full width. Still captions and the
-project-notes still are centered when the layout stacks. Keyboard focus
-is visible on jump links, Get the App, Play demo and the Play button.
-Quick Estimates still uses the earlier compact download. Preview signup
-text and review notes stay on the preview only. Physical phones and
-other browsers were not tested.
+Each round was checked in Chrome at 320, 390, 768 and 1440 CSS pixels and
+with enlarged text. Physical phones and other browsers were not tested.
 
 Pass 1. A painter needs to pause the recording to read the room totals.
   A [phone with native controls over the bottom of the app]
@@ -821,7 +651,7 @@ Physical devices and other browsers were not tested.
 Custom line items — match the page to the app and the shared layout
 
 This replaces the download section, jump list and square-foot catalog copy
-described in the earlier entries for this page.
+from the earlier rounds.
 
 Pass 1. A painter needs to trust that each screen shows the control the copy
 describes. Compare
