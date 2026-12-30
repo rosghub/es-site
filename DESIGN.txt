@@ -748,3 +748,20 @@ with a visible outline. Enter and Space play and pause the demo, and
 Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
 form still overlaps the closing copy. Physical phones and other browsers
 were not tested.
+
+Estimates and invoices • cross-page links
+
+Pass 1. This page owns creating, revising and invoicing. Deposits belong
+on Payment Requests. Compare keeping the deposit step and the Estimating,
+Payments and integrations fallbacks with handing deposits off and
+pointing the related cards and body links at the new drafts. Choose the
+handoff and the draft routes. They 404 on this preview until the four
+pages merge. Keep the same layout, type, clip and captures.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The related cards wrap without
+sideways scroll. Tab reaches Get the App, Play demo, the check, payment
+and CRM links, FAQ and the related cards with a visible outline, and
+Enter opens an FAQ answer. At 1440 with text at 200%, the shared download
+form still overlaps the closing copy. Physical phones and other browsers
+were not tested.
