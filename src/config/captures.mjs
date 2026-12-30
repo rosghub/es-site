@@ -4,7 +4,8 @@
 // production rates with published slow-end figures. Slots without an
 // entry here keep their Capture text description until a reviewed capture
 // exists. Mark `card` when the crop is exactly one of the app's own
-// rounded cards.
+// rounded cards. Entries starting with "demo-" show a demo account instead of
+// Maple Street. Their uncropped originals are in recordings/.
 const shot = (name, width, height, alt, card = false) => ({
   src: "/captures/" + name + ".png",
   small: "/captures/" + name + "_288w.png",
@@ -105,5 +106,62 @@ export const captures = {
     600,
     1090,
     "EstimateSync Edit Default Item screen for Ceiling. Production rate is 150 square feet per hour. Spread rate is 350 square feet per gallon. Round gallons is off. Paint rate is 40.",
+  ),
+  demoCeilingItem: shot(
+    "demo-ceiling-item",
+    540,
+    862,
+    "EstimateSync Ceiling paint item in the Foyer, priced with Area per hour. It has 2 coats, a production rate of 100 square feet per hour and 200 square feet of ceiling. The time is 4 hours and the total is $326.",
+  ),
+  demoSpindlesItem: shot(
+    "demo-spindles-item",
+    540,
+    904,
+    "EstimateSync Spindles paint item in the Foyer, priced with Quantity per hour. It has 2 coats, a quantity of 10 and a production rate of 50 per hour. A Catalog button sits at the top.",
+  ),
+  demoDoorBothSides: shot(
+    "demo-door-both-sides",
+    540,
+    847,
+    "EstimateSync Door and Frame paint item, priced with Time per coat at 45 minutes. Both Sides is on and labeled 2x the item. The time is 18 hours and paint coverage is 1.0 gallon.",
+  ),
+  demoPrepFlatRate: shot(
+    "demo-prep-flat-rate",
+    540,
+    982,
+    "EstimateSync flat-rate repair item named Setup, prep and clean up, with 2 hours, $20 in materials and a $160 total.",
+  ),
+  demoRoomDefaults: shot(
+    "demo-room-defaults",
+    540,
+    1080,
+    "EstimateSync Room Defaults with 2 hours of setup. Ceiling and trim are set to 1 coat and walls to 2. Modify existing rooms is checked for both setup time and paint coats.",
+  ),
+  demoRepairItemTypes: shot(
+    "demo-repair-item-types",
+    540,
+    805,
+    "EstimateSync Add Repair Item menu, open to Item Types. It lists Area per Hour, Length per Hour, Time per Coat, Quantity per Hour and Flat Rate.",
+  ),
+  demoBathroomEstimate: shot(
+    "demo-bathroom-estimate",
+    498,
+    479,
+    "Bathroom section of an EstimateSync estimate preview at $730.40. Painting covers the ceiling, walls, baseboards, window frames, door and frame, and closet, with a photo of the room below.",
+    true,
+  ),
+  demoProjectNotes: shot(
+    "demo-project-notes",
+    498,
+    222,
+    "EstimateSync Project Notes card, labeled Shown on the invoice, with two notes. One begins, Standard prep includes light sanding.",
+    true,
+  ),
+  demoSentVersion: shot(
+    "demo-sent-version",
+    498,
+    282,
+    "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
+    true,
   ),
 };

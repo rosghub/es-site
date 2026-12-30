@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
-import { iosAvailable, listing, release, stores } from "../src/config/stores.mjs";
+import { iosAvailable, listing, release, stores, tryApp } from "../src/config/stores.mjs";
 const apple = "https://apps.apple.com/us/app/estimatesync/id987654321";
 const google =
   "https://play.google.com/store/apps/details?id=com.estimatesync.mobile";
@@ -17,6 +17,13 @@ test("independent pending and active listings", () => {
       if (a && g) check();
       else assert.throws(check);
     }
+});
+test("the try-the-app answer follows iPhone availability", () => {
+  assert.match(tryApp(true), /App Store or Google Play/);
+  assert.doesNotMatch(tryApp(true), /waitlist/i);
+  assert.match(tryApp(false), /Google Play.*Join iOS waitlist/);
+  assert.doesNotMatch(tryApp(false), /App Store/);
+  assert.equal(tryApp(), tryApp(iosAvailable));
 });
 test("reject redirects, non-listings, placeholders and mismatched hosts", () => {
   for (const bad of [

@@ -15,8 +15,10 @@ export const features = {
     href: estimating,
   },
   calculations: {
-    label: "Industry-Trusted Calculations",
-    href: home + "/how-to-price-a-painting-job",
+    label: "Custom Line Items & Production Rates",
+    href: home + "/production-rate-calculations",
+    summary:
+      "Price each line item your way, then check the production rate, coats and coverage behind it.",
   },
   workspace: {
     label: "CRM & Workspace Integration",

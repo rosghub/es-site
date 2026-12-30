@@ -41,7 +41,8 @@ Account and support services are outside this preview.
 | Page frames and reusable UI | `src/layouts/` and `src/components/` |
 | Styles and gallery | `src/styles/site.css` and `src/Gallery.astro` |
 | Navigation, job, captures and stores | `src/config/` |
-| Images | `public/` |
+| Images and demo clips | `public/` |
+| Uncropped captures and unused clips | `recordings/`, kept in the repository but never published |
 
 Check reserved routes in `scripts/page-rules.mjs` before adding a page.
 

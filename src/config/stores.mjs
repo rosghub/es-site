@@ -5,6 +5,12 @@ export const stores = {
   google: "https://play.google.com/store/apps/details?id=com.estimatesync.app",
 };
 
+// The "How do I try the app?" answer for the current store availability.
+export const tryApp = (ios = iosAvailable) =>
+  ios
+    ? "Get EstimateSync from the App Store or Google Play."
+    : "Get the Android app on Google Play. For iPhone, enter your email under Join iOS waitlist.";
+
 export function listing(platform, value) {
   if (value === null) return null;
   const valid =

@@ -577,7 +577,32 @@ outline. The play button first drew a browser border, so the border was
 removed to match the other gold actions. Retested at 390 and 1440.
 Physical phones and other browsers were not tested.
 
-Quick Estimates and gallery demo playback
+Custom line items and production rates — earlier rounds
+
+This condenses seven rounds of work. Commit ef06c66 has the full entries.
+
+Decisions that still apply:
+  The hero shows the edited ceiling item at 150 ft²/hr, because that is
+    where a painter changes one item.
+  Copy comes first and its screen sits beside it, or under it on a phone,
+    so each clip stays with the sentence it proves.
+  Rooms and items marked Not Included get their own sections, because a
+    clear exclusion matters almost as much as a fast line item.
+  The catalog has its own section with the Spindles still. A saved setup is
+    a different idea from the list of pricing methods. The owner confirmed
+    that the Catalog button saves any item.
+  The bedroom example uses 416 ft² of wall at $1.25 per sq ft, with no labor
+    rate. Demo figures are examples, not recommended rates.
+  Clips keep a 540 by 1140 frame so the page does not jump. With reduced
+    motion the poster stays up until the reader taps play.
+
+Tried and dropped: leading with the rate calculator, a row of equal
+pricing-method cards, a jump list, a nine-still gallery and a separate
+download section. The entry "match the page to the app and the shared
+layout" explains the current page.
+
+Each round was checked in Chrome at 320, 390, 768 and 1440 CSS pixels and
+with enlarged text. Physical phones and other browsers were not tested.
 
 Pass 1. A painter needs to pause the recording to read the room totals.
   A [phone with native controls over the bottom of the app]
@@ -628,3 +653,49 @@ Tested the hero links, FAQ keyboard control, focus outline and gallery
 player. Space paused and Enter resumed. With reduced motion the phone
 waited for a tap. Native playback worked without scripts at 320 and 1440.
 Physical devices and other browsers were not tested.
+
+Custom line items — match the page to the app and the shared layout
+
+This replaces the download section, jump list and square-foot catalog copy
+from the earlier rounds.
+
+Pass 1. A painter needs to trust that each screen shows the control the copy
+describes. Compare
+  A keep the page’s own frame and download form, and correct the wording
+  B use the Feature layout as Quick Estimates does: outcomes beside a clip,
+    illustrated sections, numbered steps, screens row and shared store actions
+Choose B. A keeps a second signup form that can drift from the real one. In
+B the wall clip carries the opening, because the hours, paint and price move
+as one item changes. The five-type menu says Add Repair Item, so it moves to
+the screens row and is named as the repair list. A ceiling item with its
+method menu sits beside the painting methods. The bedroom comparison becomes
+a ledger with the same $520 twice, so the reader sees that a second coat adds
+hours but not price. Remove the $1 to $3 price ranges and the words
+published and industry-trusted, which nothing here supports.
+Keep Archivo headings and Commissioner copy, ink #1e2d4a, paper #faf8f4,
+white #ffffff bands and gold #f5a623 actions. On phones the copy comes first
+and its screen follows.
+
+New stills are crops in the capture registry. Bars that covered the app are
+cropped off and nothing is retouched. The estimate preview is cropped to the
+Bathroom card, which leaves out a living room photo.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320, 390, 720 and 1440 with doubled text. No sideways page
+scroll and no missing media. The first build ran two links into the words
+beside them, repeated the example-prices note under every screen and left
+all five clips looping after they scrolled away. Fixed the spacing, kept the
+note on the wall clip, estimate preview and screens row, and made clips
+pause out of view. On retest one clip plays at a time when they are centered,
+a clip the reader paused stays paused, and no clip loads before it is near.
+With reduced motion nothing loads until a tap. The Not Included clip used a
+poster that showed a different room, so it now shows the ceiling marked Not
+Included. Space and Enter work the player, each control names its clip, and
+every main-content stop has a 3px outline. Native controls work without
+scripts. Checked the download section with the iPhone waitlist and with both
+store badges. Quick Estimates keeps its layout.
+
+Known limits: the new stills are 540 pixels wide at most, so they look
+slightly soft on dense screens. The five posters load with the page. No
+capture shows the painting method menu open. Physical phones and other
+browsers were not tested.
