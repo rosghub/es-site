@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { captures } from "../src/config/captures.mjs";
 
@@ -18,7 +18,7 @@ const png = (path) => {
 
 test("reviewed captures are metadata-free PNGs at their stated sizes", () => {
   for (const shot of Object.values(captures)) {
-    assert.match(shot.src, /^\/captures\/maple-[a-z-]+\.png$/);
+    assert.match(shot.src, /^\/captures\/(?:maple|demo)-[a-z-]+\.png$/);
     assert.ok(shot.alt.length > 40, shot.src);
     for (const [path, width] of [
       [shot.src, shot.width],
@@ -68,7 +68,21 @@ const placements = {
     ],
     0,
   ],
-  "paint-estimate-app/production-rate-calculations": [["ceilingItem"], 0],
+  "paint-estimate-app/production-rate-calculations": [
+    [
+      "ceilingItem",
+      "demoCeilingItem",
+      "demoBathroomEstimate",
+      "demoSpindlesItem",
+      "demoPrepFlatRate",
+      "demoSentVersion",
+      "demoProjectNotes",
+      "demoDoorBothSides",
+      "demoRoomDefaults",
+      "demoRepairItemTypes",
+    ],
+    0,
+  ],
   "paint-estimate-app/projects": [["customerProposal", "crewWorkOrder"], 0],
   "paint-estimate-app/payments": [["checkReceipt"], 0],
   "paint-estimate-app/teams": [[], 1],
@@ -89,6 +103,7 @@ test("each slot shows its reviewed capture or keeps its description", () => {
       assert.ok(tag.includes('alt="' + shot.alt + '"'), route);
       assert.ok(tag.includes('width="' + shot.width + '"'), route);
       assert.ok(tag.includes('height="' + shot.height + '"'), route);
+      assert.match(tag, /loading="(?:lazy|eager)"/, route);
       assert.ok(
         tag.includes(
           'srcset="' +
@@ -108,4 +123,25 @@ test("each slot shows its reviewed capture or keeps its description", () => {
       route,
     );
   }
+});
+
+test("published captures are all registered, and new ones are all placed", () => {
+  const registered = Object.values(captures).flatMap((c) => [c.src, c.small]);
+  assert.deepEqual(
+    readdirSync("public/captures").map((file) => "/captures/" + file).sort(),
+    registered.sort(),
+  );
+  const placed = new Set(Object.values(placements).flatMap(([names]) => names));
+  for (const name of Object.keys(captures))
+    if (name.startsWith("demo")) assert.ok(placed.has(name), name);
+});
+
+test("app screens reach pages only through the capture registry", () => {
+  for (const file of readdirSync("dist", { recursive: true })) {
+    if (!file.endsWith(".html")) continue;
+    const html = readFileSync("dist/" + file, "utf8");
+    for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g))
+      assert.doesNotMatch(src, /^\/(?:media|video|recordings)\//, file);
+  }
+  assert.ok(!existsSync("dist/recordings"));
 });

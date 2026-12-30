@@ -31,7 +31,6 @@ const {
   relatedTitle = "The next part of a better estimate",
   closing,
   notes,
-  howHref = "#how-it-works",
 } = Astro.props;
 const hub = "Paint Estimate App";
 const others = Object.values(features).filter(
@@ -74,7 +73,7 @@ const structuredData = {
           <p class="lead">{intro}</p>
           <div class="actions">
             <a class="button" href="#download">Get the App</a>
-            <a href={howHref}>See how it works</a>
+            <a href="#how-it-works">See how it works</a>
           </div>
         </div>
         <Capture
@@ -84,39 +83,32 @@ const structuredData = {
         />
       </div>
     </section>
-    {
-      outcomes && (
-        <section class="white block">
-          <div class:list={["wrap", "outcomes", { paired: Astro.slots.has("demo") }]}>
-            <h2>{outcomesTitle}</h2>
-            <slot name="demo" />
-            <div class="benefits">
-              {outcomes.map(([name, copy]) => (
-                <div>
-                  <h3>{name}</h3>
-                  <p>{copy}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )
-    }
-    {!outcomes && <slot name="demo" />}
+    <section class="white block">
+      <div class:list={["wrap", "outcomes", { paired: Astro.slots.has("demo") }]}>
+        <h2>{outcomesTitle}</h2>
+        <slot name="demo" />
+        <div class="benefits">
+          {
+            outcomes.map(([name, copy]) => (
+              <div>
+                <h3>{name}</h3>
+                <p>{copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
     <slot />
-    {
-      steps && (
-        <section class="white block" id="how-it-works">
-          <div class="wrap grid how">
-            <div>
-              <h2>{stepsTitle}</h2>
-              <Steps {steps} />
-            </div>
-            <Capture {...stepsCapture} />
-          </div>
-        </section>
-      )
-    }
+    <section class="white block" id="how-it-works">
+      <div class="wrap grid how">
+        <div>
+          <h2>{stepsTitle}</h2>
+          <Steps {steps} />
+        </div>
+        <Capture {...stepsCapture} />
+      </div>
+    </section>
     <slot name="details" />
     <slot name="screens" />
     <FAQ id="faq" title="Frequently asked questions" {questions} />
@@ -146,21 +138,15 @@ const structuredData = {
         </nav>
       </div>
     </section>
-    {
-      Astro.slots.has("download") ? (
-        <slot name="download" />
-      ) : (
-        <section id="download" class="dark block" tabindex="-1">
-          <div class="wrap grid closing">
-            <div>
-              <h2>{closing.title}</h2>
-              <slot name="closing" />
-            </div>
-            <Stores placement="feature" />
-          </div>
-        </section>
-      )
-    }
+    <section id="download" class="dark block" tabindex="-1">
+      <div class="wrap grid closing">
+        <div>
+          <h2>{closing.title}</h2>
+          <slot name="closing" />
+        </div>
+        <Stores placement="feature" />
+      </div>
+    </section>
     <ReviewNotes {notes} />
   </div>
 </Base>
