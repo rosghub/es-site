@@ -68,6 +68,10 @@ const placements = {
     ],
     0,
   ],
+  "paint-estimate-app/estimate-checks": [
+    ["missingHeight", "heightField", "measuredRoom", "livingRoom"],
+    0,
+  ],
   "paint-estimate-app/production-rate-calculations": [
     [
       "ceilingItem",

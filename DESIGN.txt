@@ -699,3 +699,30 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Catch mistakes before you send
+
+Pass 1. A painter needs to see a room that still has no height before
+trusting the total. Compare
+  A a warning-list hero that names a room-list flag we cannot show
+  B the shared Feature layout: the living room at 23 by 10 by 0 feet in
+    the hero, the add-room clip beside the outcomes, then the measured
+    room and the populated editor
+Choose B. The missing height is the evidence already in the registry.
+The clip shows dimensions going in with a new room, not the warning
+state, so the caption says that. Keep Archivo headings, Commissioner
+copy, ink, paper, white bands and gold Get the App actions. On phones
+the copy comes first and its screen follows. A short lower paragraph
+covers mixed-scope visits. No Pricing tab, markup or personal names.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The first
+pass left two text-only sections in the two-column FeatureSection grid,
+so the right half sat empty, and the closing sentence lost the space
+before the Project Editor guide link. Both sections now use a single
+prose column, and the space is back. Retested at the same widths. Tab
+reached Get the App, the demo control, FAQ and download with a visible
+outline. FAQ opens with Enter. Reduced motion keeps the poster until
+Play demo. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy, the same shared frame the live feature pages
+use. Physical phones and other browsers were not tested.
