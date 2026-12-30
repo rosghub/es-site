@@ -720,3 +720,29 @@ Get the App, FAQ and download with a visible outline. The existing
 payments product page still loads. At 1440 with text at 200%, the shared
 download form still overlaps the closing copy. Physical phones and other
 browsers were not tested.
+
+Payment requests • review rewrite
+
+Pass 1. A painter needs the deposit, the recorded payment and the open
+balance, not another reminder that sold is not paid. Compare
+  A keep the current request-record-review story and the Payment Progress
+    placeholder
+  B keep the invoice summary in the hero, then walk the deposit request,
+    the recorded payment, the history and Open Balances
+Choose B. The receipt card is still the evidence we can show. Payment
+Progress, Record Payment and Open Balances stay as described slots until
+demo captures arrive. Do not present a Card option as built-in card
+processing. Keep reminders manual. Link Teams, because that page is live.
+The estimates-invoices draft is not on this branch, so that link uses
+Projects. The existing /paint-estimate-app/payments page stays.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320 and 1440 with text at 200%. No sideways scroll. The
+invoice summary, Payment Progress slot, Record Payment slot and Open
+Balances slot stay readable, and the placeholder captions stay inside
+their boxes at 200% text. The sample sentence keeps the space before
+$750. Tab reached Get the App, FAQ and download with a visible outline,
+and Enter opens an FAQ answer. At 1440 the Payment Progress slot sits
+centered in the steps column, while the later slots sit on the right.
+At 1440 with text at 200%, the shared download form still overlaps the
+closing copy. Physical phones and other browsers were not tested.

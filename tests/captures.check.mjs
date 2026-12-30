@@ -68,7 +68,7 @@ const placements = {
     ],
     0,
   ],
-  "paint-estimate-app/payment-requests": [["checkReceipt"], 0],
+  "paint-estimate-app/payment-requests": [["checkReceipt"], 2],
   "paint-estimate-app/production-rate-calculations": [
     [
       "ceilingItem",

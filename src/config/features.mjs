@@ -32,6 +32,6 @@ export const features = {
     label: "Payment Requests",
     href: home + "/payment-requests",
     summary:
-      "Request a deposit or balance, record what came in and see what is still owed.",
+      "Request painting job deposits, record payments and track what is still owed.",
   },
 };
