@@ -11,7 +11,7 @@ const page = {
   feature: features.payments,
   title: "Painting Job Deposits & Payment Tracking | EstimateSync",
   description:
-    "Request deposits and balances for painting jobs, record cash and check payments, send receipts and track what each customer still owes in EstimateSync.",
+    "Request deposits and balances for painting jobs, record payments and track what each customer still owes in EstimateSync.",
   headline: "Request painting job deposits and track what's still owed.",
   intro:
     "Request a deposit when the job sells, request the balance when painting is done, and record each payment to see what the customer still owes.",
@@ -78,7 +78,12 @@ const page = {
     ],
     ["How do I try the app?", tryApp()],
   ],
-  related: [features.documents, features.workspace, features.quick],
+  related: [
+    features.documents,
+    features.mistakes,
+    features.workspace,
+    features.quick,
+  ],
   relatedTitle: "Related features",
   closing: { title: "Check the balance before you follow up" },
   notes: [
@@ -182,9 +187,9 @@ const page = {
         <h2>Record cash, checks and other payments</h2>
         <p>
           Record each payment with its amount, method, date and internal note.
-          Methods can include cash, check, link, card or other. Check the
-          receipt option before you send anything to the customer. The project
-          overview shows how much you've collected and the balance due.
+          Check the receipt option before you send anything to the customer.
+          The project overview shows how much you've collected and the balance
+          due.
         </p>
         <p>
           Enable a payment link or cash and check instructions in payment
