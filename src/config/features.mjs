@@ -22,7 +22,9 @@ export const features = {
   },
   workspace: {
     label: "CRM & Workspace Integration",
-    href: "/docs/guide/integrations",
+    href: home + "/crm-workspace-integration",
+    summary:
+      "Bring contacts in and send estimate or sold-job updates out through webhooks and APIs.",
   },
   documents: {
     label: "Configurable Estimates and Invoices",

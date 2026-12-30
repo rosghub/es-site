@@ -699,3 +699,27 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+CRM and workspace integration
+
+Pass 1. A painter needs to know whether a lead can enter EstimateSync and
+whether a sold job can notify another system, without being shown a named
+CRM. Compare
+  A a list of popular CRMs with “coming soon” labels
+  B the shared Feature layout, with dashed capture slots until a
+    privacy-safe dashboard and console still exist, and a Request an
+    integration call to action instead of a system list
+Choose B. A would name systems the app does not connect to. B keeps the
+story on webhooks and APIs. No existing still fits: the New Project form
+shows email and phone, and no dashboard capture is in the registry. The
+page therefore uses text placeholders and no demo clip. Keep the shared
+type, colors and Get the App actions.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The dashed
+hero and steps slots stay readable. The first build lost the space before
+the integrations guide link; that space is back. Tab reached Get the App,
+Request an integration, FAQ and download with a visible outline. Request
+an integration lands on the shared download section. At 1440 with text at
+200%, the shared download form still overlaps the closing copy. Physical
+phones and other browsers were not tested.

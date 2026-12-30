@@ -68,6 +68,7 @@ const placements = {
     ],
     0,
   ],
+  "paint-estimate-app/crm-workspace-integration": [[], 0],
   "paint-estimate-app/production-rate-calculations": [
     [
       "ceilingItem",
