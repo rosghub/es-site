@@ -24,7 +24,7 @@ export const features = {
     label: "CRM & Workspace Integration",
     href: home + "/crm-workspace-integration",
     summary:
-      "Bring contacts in and send estimate or sold-job updates out through webhooks and APIs.",
+      "Bring leads into EstimateSync and send estimate or sold-job updates to your other tools.",
   },
   documents: {
     label: "Configurable Estimates and Invoices",

@@ -1,95 +1,105 @@
 ---
 import Feature from "../../layouts/Feature.astro";
 import { features } from "../../config/features.mjs";
+import { home } from "../../config/site.mjs";
 import { tryApp } from "../../config/stores.mjs";
 
 const page = {
   feature: features.workspace,
-  title: "CRM & Workspace Integration for Painters | EstimateSync",
+  title: "Painting Estimating Webhooks & API | EstimateSync",
   description:
-    "Keep the tools you already use. Bring contacts into EstimateSync and send estimate or sold-job updates out through webhooks and APIs.",
-  headline: "Keep your CRM. Connect the estimating work.",
+    "Bring leads into EstimateSync and send estimate or sold-job updates to your other tools with webhooks and APIs. Keep the CRM your painting business uses.",
+  headline: "Connect your CRM to EstimateSync with webhooks and an API.",
   intro:
-    "Bring a lead into EstimateSync, then notify another system when an estimate is sent or a job is sold. These are webhooks and APIs, not a one-click connector.",
+    "Keep your CRM. Send new leads into EstimateSync, price the painting job, and notify your other tools when you send the estimate or sell the job.",
   hero: {
-    takeaway: "Contacts, drafts, sent estimates and sold jobs stay in one workspace.",
-    note: "This slot is waiting for a privacy-safe dashboard capture.",
+    takeaway: "Drafts, Sent and Sold stay in one project list.",
+    note: "No client details belong on this screen.",
   },
-  outcomesTitle: "Leads in. Estimate and sold-job updates out.",
+  outcomesTitle: "Get leads into your estimates and send job updates back",
   outcomes: [
     [
-      "Keep leads connected",
-      "A form, spreadsheet or automation can send a contact into EstimateSync.",
+      "Bring the lead in",
+      "A website form or another system can send a new contact into EstimateSync.",
     ],
     [
-      "Pass on the right milestone",
-      "Another system can hear when the estimate is sent or the project is marked sold.",
+      "Price the painting job",
+      "Turn that lead into a room-by-room estimate without retyping the customer.",
     ],
     [
-      "Test the handoff first",
-      "Map the fields and try the events with fictional data before live work.",
+      "Notify the next tool",
+      "Another system can hear when you send the estimate or sell the job.",
     ],
   ],
-  stepsTitle: "How it works, one step at a time",
+  stepsTitle: "How to set up your first connection",
   steps: [
     [
       "List the handoffs",
       "Decide where leads start and which system should hear about a send or a sale.",
     ],
     [
-      "Map the fields",
-      "Agree on the contact name, any stable ID, and the invoice or project number.",
+      "Open the integrations guide",
+      "Copy the inbound URLs and save the outbound webhook URL. Keep the secrets out of the page.",
     ],
     [
-      "Configure and test",
-      "Set up the webhook or API with fictional data and check the response.",
+      "Test with a fictional lead",
+      "Send one contact and one sold-job update, then check the response.",
     ],
     [
-      "Verify the outcome",
-      "Confirm the right contact, event and next action before you use real jobs.",
+      "Confirm the next action",
+      "Make sure the right contact, event and follow-up appear before you use live jobs.",
     ],
   ],
   stepsCapture: {
     takeaway: "The account console holds the inbound URLs and the outbound webhook.",
-    note: "This slot is waiting for a console capture with secrets hidden.",
+    note: "Hide secrets on this screen.",
   },
   questions: [
     [
-      "Does EstimateSync offer a one-click connection to a named CRM?",
-      "No. The confirmed model uses inbound APIs and outbound webhooks. Your tools and the setup still need to be checked for the handoff you want.",
+      "Does EstimateSync connect to my CRM with one click?",
+      "No. EstimateSync connects through generic webhooks and APIs.",
     ],
     [
       "Can leads come from a website form?",
       "Yes, if that form or an automation can send the contact to the inbound contacts endpoint. The name is required. Setup and a test with fictional data come first.",
     ],
     [
-      "Can another system hear when a job sells?",
-      "Yes. The outbound webhook can send an estimate.complete event when a project is marked sold. The receiving system has to accept that event and do the next step.",
+      "Can another system mark a job sold?",
+      "The integrations guide says another system can mark a sent project sold. Confirm the current invoice-number and project-ID path before you rely on it. Marking a job sold does not record a payment.",
     ],
     [
-      "Does marking a project sold record a payment?",
-      "No. Sold is a sales milestone. Track payments and the open balance separately.",
+      "Can another system hear when a job sells?",
+      "Yes. The outbound webhook can send an estimate.complete event when a project is marked sold. The receiving system has to accept that event and do the next step.",
     ],
     ["How do I try the app?", tryApp()],
   ],
   related: [features.quick, features.documents, features.payments],
+  relatedTitle: "Related features",
   closing: { title: "Connect the next estimate" },
   notes: [
     [
       "MEDIA NEEDED: dashboard",
-      "Need a privacy-safe dashboard still showing contacts, drafting, sent and sold, with no client names, emails, phone numbers or notifications.",
+      "Need a privacy-safe dashboard still showing Drafts, Sent and Sold, with no client names, emails, phone numbers or notifications.",
     ],
     [
       "MEDIA NEEDED: webhooks console",
       "Need a console still of the inbound contact and sold-project cards and the outbound webhook, with secrets and organization IDs hidden.",
     ],
     [
-      "VERIFY: request destination",
-      "This page uses a Request an integration call to action that goes to Get the App. Confirm where an integration request should land if it should not go to the download section.",
+      "VERIFY: integration form target",
+      "No request-integration form or route exists in this repo. Request an integration still goes to Get the App. Confirm the destination before publishing.",
     ],
     [
       "VERIFY: who can configure webhooks",
       "The integrations guide says account admins copy the inbound URLs and save the outbound URL. Confirm that wording before publishing.",
+    ],
+    [
+      "VERIFY: incoming sold-job updates",
+      "The integrations guide says another system can mark a project sold by invoice number or project ID. Include that path modestly until a developer confirms the current behavior.",
+    ],
+    [
+      "VERIFY: draft page links",
+      "Estimates & Invoices and Payment Requests are not on this branch. Those links use /paint-estimate-app/projects and /paint-estimate-app/payments until the draft pages merge.",
     ],
   ],
 };
@@ -98,45 +108,45 @@ const page = {
 <Feature {...page}>
   <section class="block" id="what-connects">
     <div class="wrap prose">
-      <h2>What connects today</h2>
+      <h2>What your painting business can connect today</h2>
       <p>
         EstimateSync can receive a contact or a sold-project update from another
         system. It can also send a webhook when an estimate is sent or a
         project is marked sold.
       </p>
       <p>
-        A compatible form, spreadsheet or automation still needs a configured
-        way to send and receive that data.
+        Bring website inquiries into EstimateSync without retyping customer
+        details, and notify your office's system when a job sells.
       </p>
       <p>
-        This is for an established shop that wants a standalone estimating app
-        linked to the other systems it already uses, and for a painter starting
-        out.
+        A compatible form, spreadsheet or automation still needs a configured
+        way to send and receive that data. This is not a two-way sync, and it
+        does not send payment webhooks.
       </p>
     </div>
   </section>
   <section class="white block" id="bring-a-lead">
     <div class="wrap prose">
-      <h2>Bring a lead into the estimating workspace</h2>
+      <h2>Send a new painting lead to your contacts</h2>
       <p>
         A contact import needs a name. Email, phone, address and an external ID
-        are optional. A stable external ID can match the same contact later. If
-        there is no external ID, EstimateSync looks up the email.
+        are optional. The <a href="/docs/guide/integrations"
+          >integrations guide</a
+        > covers the field mapping.
       </p>
       <p>
-        When you update a matching contact, send every optional value you want
-        to keep. Omitted optional fields are cleared. Test the full mapping
-        with fictional data.
+        After the lead is in, you can <a href={home + "/quick-estimates"}
+          >turn a new lead into a room-by-room estimate</a
+        >.
       </p>
       <p>
-        <a href="#download">Get the App</a> and try the handoff on a fictional
-        customer.
+        <a href="#download">Get the App</a> and start with a fictional customer.
       </p>
     </div>
   </section>
-  <section class="block" id="sold-is-not-paid">
+  <section class="block" id="sold-updates">
     <div class="wrap prose">
-      <h2>Tell your other tools when the estimate moves</h2>
+      <h2>Notify your other tools when you send or sell an estimate</h2>
       <p>
         An outbound update can carry the project, customer details, document
         links, status and estimate totals. The receiving tool decides whether
@@ -145,31 +155,47 @@ const page = {
       <p>
         The event is <strong>estimate.sent</strong> when an estimate is sent,
         and <strong>estimate.complete</strong> when the project is marked sold.
-        Marking a job sold does not record a payment.
+      </p>
+      <p>
+        Another system can also mark a sent project sold. The integrations
+        guide uses the invoice number or the EstimateSync project ID for that
+        update. Sold is not paid.
+      </p>
+      <p>
+        You can then <a href={home + "/projects"}
+          >send branded painting estimates and invoices</a
+        > and <a href={home + "/payments"}
+          >track payments on sold painting jobs</a
+        >.
       </p>
     </div>
   </section>
   <section class="white block" id="request-integration">
     <div class="wrap prose">
-      <h2>Request an integration</h2>
+      <h2>Need a different integration? Tell us what you use</h2>
       <p>
-        Describe the tools you use and the handoff you need. Start with the <a
-          href="/docs/guide/integrations">integrations guide</a
-        > if you already have an account and can configure webhooks yourself.
+        Describe the tools you use and the handoff you need. If you already
+        have an account, start with the <a href="/docs/guide/integrations"
+          >integrations guide</a
+        >.
       </p>
       <p>
         <a class="button" href="#download">Request an integration</a>
       </p>
     </div>
   </section>
-  <section class="block" id="mixed-scope">
+  <section class="block" id="alone-or-crew">
     <div class="wrap prose">
-      <h2>Keep customer, scope and status connected</h2>
+      <h2>Use integrations whether you estimate alone or run a crew</h2>
       <p>
         A solo painter may pass a website inquiry into the next estimate. A
-        growing shop may pass a sold job to the person who schedules the work.
-        When painting is only part of a visit, the same rule applies: keep the
-        customer, the scope and the status in the system that owns each one.
+        growing shop may <a href={home + "/teams"}
+          >share painting projects with your team</a
+        > after the job sells.
+      </p>
+      <p>
+        Handymen and remodelers can use the same connections for jobs that
+        combine repair work and painting.
       </p>
     </div>
   </section>
@@ -201,5 +227,11 @@ const page = {
   }
   strong {
     color: var(--ink);
+  }
+  :global(.capture.portrait) {
+    width: min(19rem, 100%);
+    max-width: 100%;
+    aspect-ratio: auto;
+    min-height: 12rem;
   }
 </style>

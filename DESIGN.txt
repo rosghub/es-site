@@ -723,3 +723,30 @@ Request an integration, FAQ and download with a visible outline. Request
 an integration lands on the shared download section. At 1440 with text at
 200%, the shared download form still overlaps the closing copy. Physical
 phones and other browsers were not tested.
+
+CRM and workspace integration • review rewrite
+
+Pass 1. A painter needs the lead-to-estimate path first, then the webhook
+setup. Compare
+  A keep the field-mapping detail in the main copy and send Request an
+    integration to Get the App
+  B lead with the painting workflow, move mapping to the integrations
+    guide, and keep Request an integration until a real request form
+    exists
+Choose B. The repo has no request-integration route. The CTA stays, with
+a preview note. Replace the waiting-for-screenshot captions with what the
+missing dashboard and console should show. Keep dashed slots, no demo
+clip, and no named CRM. Link Teams, because that page is already live.
+The estimates and payment draft pages are not on this branch, so those
+links use the live Projects and Payments pages.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320, 390 and 1440 with text at 200%. The first build kept
+the dashed placeholders at a fixed portrait height, so at 320 with text
+at 200% the captions spilled onto the next heading. The boxes now grow
+with the caption. Retested at the same widths. No sideways scroll, and
+the captions stay inside the boxes. Tab reached Get the App, Request an
+integration, FAQ and download with a visible outline. Request an
+integration still lands on the shared download section. At 1440 with
+text at 200%, the shared download form still overlaps the closing copy.
+Physical phones and other browsers were not tested.
