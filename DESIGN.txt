@@ -734,6 +734,40 @@ near the Spindles caption. At 768 and below the copy stays above the
 still. The catalog jump link keeps a 3px focus outline. Physical phones
 and other browsers were not tested.
 
+Line items — production rates beside a square-foot bid
+
+Pass 1. A painter comparing bids needs to see why a flat square-foot price
+misses prep, coats and the room's real time. Compare
+  A keep the ceiling screenshot as the hero and add the bedroom math below
+  B open with the 12 by 14 bedroom comparison, then the ceiling capture
+  C replace the capture with a large hours figure
+Choose A. The capture still shows a production rate on a real item, and the
+worked example sits directly under the headline where the comparison
+belongs. Keep H1 “Every line item, priced your way.” Show walls 416 sq ft
+and ceiling 168 sq ft, the example wall price of $1.25 per sq ft, and the
+published hours: walls about 2.4 hours per coat, ceiling about 1.1. Do not
+add a labor rate. Put prep on its own line right after the hero. Group the
+clip sections under Flexibility and Clarity, and keep each clip beside its
+subheads. Close with a full-width download section: Google Play as the
+primary action, and the existing iPhone waitlist as the secondary path
+until a TestFlight link exists. Keep Archivo, Commissioner, ink #1e2d4a,
+paper #faf8f4, white #ffffff and gold #f5a623. On a narrow screen the
+example stacks, and each clip follows its copy.
+
+Pass 2. Checked the rebuilt page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 720 for zoom reflow and doubled text. The page does not
+scroll sideways. The jump list sits under the hero. The bedroom
+comparison is two columns at 1440 and stacks on a phone. Prep, pricing,
+gallons, catalog and the clarity clips keep copy beside the media on a
+wide screen. After the first pass, the square-foot column, prep copy and
+download section were short, so those columns were filled and the
+download offer was split across the full width. Still captions and the
+project-notes still are centered when the layout stacks. Keyboard focus
+is visible on jump links, Get the App, Play demo and the Play button.
+Quick Estimates still uses the earlier compact download. Preview signup
+text and review notes stay on the preview only. Physical phones and
+other browsers were not tested.
+
 Pass 1. A painter needs to pause the recording to read the room totals.
   A [phone with native controls over the bottom of the app]
   B [phone] / [Play demo or Pause demo] / [caption]

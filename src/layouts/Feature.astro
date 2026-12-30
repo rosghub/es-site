@@ -146,15 +146,21 @@ const structuredData = {
         </nav>
       </div>
     </section>
-    <section id="download" class="dark block" tabindex="-1">
-      <div class="wrap grid closing">
-        <div>
-          <h2>{closing.title}</h2>
-          <slot name="closing" />
-        </div>
-        <Stores placement="feature" />
-      </div>
-    </section>
+    {
+      Astro.slots.has("download") ? (
+        <slot name="download" />
+      ) : (
+        <section id="download" class="dark block" tabindex="-1">
+          <div class="wrap grid closing">
+            <div>
+              <h2>{closing.title}</h2>
+              <slot name="closing" />
+            </div>
+            <Stores placement="feature" />
+          </div>
+        </section>
+      )
+    }
     <ReviewNotes {notes} />
   </div>
 </Base>

@@ -1,0 +1,168 @@
+---
+import { stores, listing, iosAvailable } from "../config/stores.mjs";
+
+const play = listing("google", stores.google);
+---
+
+<section id="download" class="download-cta dark" tabindex="-1">
+  <div class="wrap">
+    <div class="offer">
+      <h2>Try this estimate on your next room</h2>
+      <p>
+        Google Play is ready. Get the Android app and price a room the way you
+        bid it.
+      </p>
+      <div class="actions">
+        <a class="button" href={play} target="_blank" rel="noopener">
+          Get it on Google Play
+        </a>
+        <a
+          class="store"
+          href={play}
+          target="_blank"
+          rel="noopener"
+          data-platform="google"
+          data-placement="feature"
+        >
+          <img
+            src="/android-badge.png"
+            alt="Get it on Google Play"
+            width="478"
+            height="142"
+          />
+        </a>
+      </div>
+    </div>
+    <div class="iphone">
+      <p class="path">iPhone: join the TestFlight beta</p>
+      <!-- [VERIFY: TestFlight link] -->
+      {
+        iosAvailable ? null : (
+          <form id="ios-signup" method="post">
+            <div class="fields">
+              <label for="ios-email">Join iOS waitlist</label>
+              <div class="entry">
+                <input
+                  id="ios-email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Email address"
+                  required
+                  maxlength="254"
+                  pattern=".+@.+[.].+"
+                />
+                <button class="button" type="submit" disabled>Join</button>
+              </div>
+            </div>
+            <span role="status">
+              {__SITE_MODE__ === "preview" && "Signup unavailable in preview."}
+            </span>
+            <noscript>Enable JavaScript to join.</noscript>
+          </form>
+        )
+      }
+    </div>
+    <div class="extra">
+      <slot />
+    </div>
+  </div>
+</section>
+<style>
+  .download-cta {
+    padding-block: clamp(48px, 7vw, 88px);
+  }
+  .download-cta .wrap {
+    display: grid;
+    gap: 32px;
+  }
+  .download-cta h2 {
+    color: white;
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+    max-width: 16ch;
+  }
+  .download-cta p {
+    color: white;
+    max-width: 46ch;
+    margin-top: 16px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 28px;
+  }
+  .store img {
+    display: block;
+    height: clamp(40px, 12vw, 56px);
+    width: auto;
+  }
+  .iphone {
+    max-width: 28rem;
+  }
+  .path {
+    font-weight: 650;
+  }
+  form {
+    margin-top: 12px;
+    font-size: 1rem;
+  }
+  label {
+    font-weight: 650;
+  }
+  .entry {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    width: 100%;
+    border: 1px solid white;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--ink);
+    background: white;
+  }
+  button.button {
+    border: 0;
+    font-family: inherit;
+    font-size: inherit;
+    padding: 8px 18px;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  [role="status"]:not(:empty) {
+    display: block;
+    margin-top: 8px;
+  }
+  .extra {
+    max-width: none;
+  }
+  .extra :global(p) {
+    max-width: none;
+  }
+  @media (min-width: 52rem) {
+    .download-cta .wrap {
+      grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+      align-items: start;
+      column-gap: 48px;
+    }
+    .extra {
+      grid-column: 1 / -1;
+    }
+  }
+  .extra :global(p) {
+    margin-top: 12px;
+  }
+  .extra :global(a) {
+    color: white;
+  }
+  .download-cta :focus-visible {
+    outline-color: var(--gold);
+  }
+</style>

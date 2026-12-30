@@ -1,6 +1,7 @@
 ---
 import Feature from "../../layouts/Feature.astro";
 import PhoneDemo from "../../components/PhoneDemo.astro";
+import DownloadCTA from "../../components/DownloadCTA.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { estimating } from "../../config/site.mjs";
@@ -61,8 +62,8 @@ const page = {
     "Price each line item your way. Set production rates, mark what is not included, and add notes the invoice can show.",
   headline: "Every line item, priced your way.",
   intro:
-    "Change one item without touching the rest of the room. Spell out what is and isn't included. Round paint up to whole gallons.",
-  howHref: "#room-not-included",
+    "A square-foot bid prices the wall. A production-rate estimate shows the hours behind the room.",
+  howHref: "#bedroom",
   hero: {
     image: captures.ceilingItem,
     takeaway: "This ceiling item keeps its own production rate and spread rate.",
@@ -85,15 +86,15 @@ const page = {
       "How do I try the app?",
       iosAvailable
         ? "Get EstimateSync from the App Store or Google Play."
-        : "Get the Android app on Google Play. For iPhone, enter your email under Join iOS waitlist.",
+        : "Get the Android app on Google Play. For iPhone, open the download section. Until a TestFlight link is ready, enter your email under Join iOS waitlist.",
     ],
   ],
   related: [features.quick, features.mistakes, features.documents],
-  closing: { title: "Try the workflow on a job you understand" },
+  closing: { title: "Try this estimate on your next room" },
   notes: [
     [
       "VERIFY: call to action",
-      "The source copy asks for a private beta request at /beta/ and says iPhone availability is not confirmed. Neither /beta/ nor /beta/thanks/ is a page on the live site, and this site now offers Google Play and an iOS email list. This page uses the current offer in the hero, the last FAQ answer, the closing section and the search description. Confirm which offer is right.",
+      "Google Play is live. iPhone is still in TestFlight. This site has no TestFlight URL, so the download section keeps Join iOS waitlist and a [VERIFY: TestFlight link] comment.",
     ],
     [
       "VERIFY: setup instructions",
@@ -115,15 +116,317 @@ const page = {
   <nav class="jumps" aria-label="On this page">
     <div class="wrap">
       <ul>
+        <li><a href="#bedroom">Bedroom example</a></li>
+        <li><a href="#prep">Prep time</a></li>
+        <li><a href="#flexibility">Flexibility</a></li>
+        <li><a href="#pricing-methods">Price each item</a></li>
+        <li><a href="#round-gallons">Round up gallons</a></li>
+        <li><a href="#catalog">Build your catalog</a></li>
+        <li><a href="#clarity">Clarity</a></li>
         <li><a href="#room-not-included">Room Not Included</a></li>
         <li><a href="#line-item-not-included">Line Item Not Included</a></li>
-        <li><a href="#round-gallons">Round up gallons</a></li>
         <li><a href="#scope-notes">Notes that spell out the scope</a></li>
-        <li><a href="#pricing-methods">Price each item your way</a></li>
-        <li><a href="#catalog">Build your catalog</a></li>
+        <li><a href="#download">Get the App</a></li>
       </ul>
     </div>
   </nav>
+
+  <section class="block bedroom" id="bedroom">
+    <div class="wrap">
+      <h2>A 12 by 14 bedroom, priced two ways</h2>
+      <p>
+        Assume a 12 ft by 14 ft bedroom with 8 ft walls. Walls are 2 × (12 +
+        14) × 8 = 416 sq ft. The ceiling is 12 × 14 = 168 sq ft. This example
+        prices the walls and ceiling only.
+      </p>
+      <div class="compare">
+        <div>
+          <h3>Example square-foot bid</h3>
+          <p>
+            Example price: $1.25 per sq ft of wall. 416 × $1.25 = $520 for the
+            walls. That number stays $520 if the walls need a second coat, or
+            if prep takes two hours.
+          </p>
+          <p>
+            This example price covers the walls only. It does not add the 168
+            sq ft ceiling. It does not add prep, a repair, or the hours those
+            coats take.
+          </p>
+          <p>
+            A painter can still bid this way. The square-foot figure just does
+            not show where the time goes.
+          </p>
+          <p>
+            Use it as a starting number if that is how you talk with a client.
+            Then check the hours before you send the bid.
+          </p>
+        </div>
+        <div>
+          <h3>Production-rate estimate</h3>
+          <p>
+            One painter, one coat, brush and roll, with cut-in included.
+            Published examples: walls 175 sq ft per hour, ceilings 150 sq ft
+            per hour, trim 60 LF per hour, doors 45 minutes per coat per side.
+          </p>
+          <ul class="hours">
+            <li>Walls: 416 ÷ 175 = about 2.4 hours per coat.</li>
+            <li>Ceiling: 168 ÷ 150 = about 1.1 hours per coat.</li>
+            <li>One coat of walls and ceiling: about 3.5 hours.</li>
+            <li>A second coat adds those paint hours again.</li>
+          </ul>
+          <p>
+            Trim and doors use the same kind of math when those items are on
+            the job. This bedroom example does not invent a trim length or a
+            door count.
+          </p>
+        </div>
+      </div>
+      <p class="point">
+        The square-foot number ignores prep, coats and the room’s real time.
+        Production rates show where the hours go.
+      </p>
+    </div>
+  </section>
+
+  <section class="block prep" id="prep">
+    <div class="wrap split">
+      <div>
+        <h2>Count prep as its own time</h2>
+        <p>
+          Setup and prep sit on their own line. They are not hidden inside the
+          wall price.
+        </p>
+        <h3>Default setup is 2 hours a room</h3>
+        <p>
+          A new room can start with 2 hours of setup and prep. That time stays
+          visible, so you can see it next to the paint hours.
+        </p>
+        <h3>Set prep to zero when the room needs none</h3>
+        <p>
+          If a room needs no prep, set that line to 0. The paint items stay as
+          they are.
+        </p>
+        <h3>Add a repair only when the job needs it</h3>
+        <p>
+          Crack repair, or a line such as “Repair damaged drywall (up to 4x4
+          ft),” goes on the estimate only when that work is part of the job.
+        </p>
+        <p>
+          Leave the repair off when the walls are sound. Room Defaults can
+          start a new room with the usual setup time, and you can still change
+          that room after you add it.
+        </p>
+        <ul>
+          <li>Setup and prep stay on their own line.</li>
+          <li>A room with no prep can use 0 hours.</li>
+          <li>A repair is an extra line, not part of the wall price.</li>
+        </ul>
+      </div>
+      <figure class="still">
+        <img
+          src="/media/p03v2/gallery-flat-rate-repair-setup.png"
+          width="540"
+          height="1140"
+          alt="EstimateSync flat-rate item named Setup, prep and clean up, with hours and materials."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Setup, prep and clean up on its own flat-rate line.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block umbrella" id="flexibility">
+    <div class="wrap">
+      <h2>Flexibility</h2>
+      <p>How you price each line, without repricing the rest of the room.</p>
+    </div>
+  </section>
+
+  <section class="block methods" id="pricing-methods">
+    <div class="wrap split">
+      <div>
+        <h2>Pick how each line item is priced</h2>
+        <p>
+          Not every line is priced the same way. Choose the method that fits
+          the work.
+        </p>
+        <h3>Per square foot, linear foot, quantity or flat rate</h3>
+        <ul>
+          <li>
+            Per square foot for walls and ceilings, when that is how you bid
+            those surfaces.
+          </li>
+          <li>Linear foot for baseboard, crown and other trim.</li>
+          <li>Quantity for repeated pieces, such as spindles.</li>
+          <li>Flat rate for setup, prep, clean up and repairs.</li>
+        </ul>
+        <p>
+          Doors and windows can still use time per coat. Both Sides doubles a
+          door painted on both sides. A published door example is 45 minutes
+          per coat for one side.
+        </p>
+        <!-- [VERIFY: how a per-sq-ft price is set on the item] -->
+        <p>
+          Some contractors price catalog items by the square foot. Save that
+          setup and reuse it. The five item types stay available: Area per
+          hour, Length per hour, Time per coat, Quantity per hour, and Flat
+          rate.
+        </p>
+        <h3>Change one item, leave the rest</h3>
+        <p>
+          Mix those methods in one room. Change one item without touching the
+          others. A paint item can use 1, 2 or 3 coats.
+        </p>
+        <h3>Spell out what's included</h3>
+        <p>
+          Each line can say what the price covers. Round wall paint up to
+          whole gallons when that is how you buy the paint. Raise the
+          production area for tall or cut-up walls, such as 125%.
+        </p>
+        <p class="method-cta">
+          <a class="button" href="#download">Get the App</a>
+        </p>
+      </div>
+      <figure class="still">
+        <img
+          src="/media/p03v2/gallery-item-types-menu.png"
+          width="540"
+          height="1140"
+          alt="EstimateSync item types: Area per hour, Length per hour, Time per coat, Quantity per hour, and Flat rate."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Five item types: Area per hour, Length per hour, Time per coat,
+          Quantity per hour, Flat rate.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block gallons" id="round-gallons">
+    <div class="wrap split">
+      <div>
+        <h2>Round wall paint up to whole gallons</h2>
+        <p>
+          Round a wall item to a whole gallon when that is how you buy the
+          paint.
+        </p>
+        <h3>Why painters round</h3>
+        <p>
+          You can't buy part of a gallon of a custom color. A wall item can
+          calculate 6.75 gallons. The store still sells that color by the
+          gallon, so the estimate should match what you can buy.
+        </p>
+        <h3>What Round Gallons does</h3>
+        <p>
+          Turn on Round Gallons for a wall item and the paint usage rounds to
+          a whole gallon. In this example, 6.75 gallons becomes 7. The wall
+          item then shows that whole-gallon amount.
+        </p>
+        <h3>Match the gallons you will buy</h3>
+        <p>
+          Use it on a wall item when you buy that paint by the gallon. The
+          estimate then shows the gallons you expect to pick up for that wall.
+          Check that number before you send the estimate, so the pickup
+          matches the wall item.
+        </p>
+        <ul>
+          <li>A wall item calculates 6.75 gallons of paint.</li>
+          <li>Round Gallons shows 7 gallons on that same wall item.</li>
+          <li>You buy the whole gallon, because the store sells that color by the gallon.</li>
+        </ul>
+        <p>
+          Round that wall item only. The ceiling, trim and other lines keep
+          their own gallons.
+        </p>
+      </div>
+      <PhoneDemo
+        {...clip}
+        src="/media/p03v2/round-gallons.mp4"
+        poster="/media/p03v2/round-gallons-poster.jpg"
+        label="EstimateSync demo. The Foyer Walls item turns Round Gallons on, and the paint usage shows 7 gallons."
+        caption="Round Gallons on. This wall item shows 7 gallons."
+      />
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap band-row">
+      <p>Try it on your next estimate.</p>
+      <a class="button" href="#download">Get the App</a>
+    </div>
+  </section>
+
+  <section class="block catalog" id="catalog">
+    <div class="wrap split">
+      <div>
+        <h2>Build your own catalog, priced the way you bid</h2>
+        <p>
+          Save the items you use, priced the way you bid them. Add a saved
+          item to any room from the catalog, then adjust it for that job.
+        </p>
+        <h3>Price a railing the way you bid it</h3>
+        <p>A railing can follow the way you already bid that work:</p>
+        <ul>
+          <li>A flat rate for the whole railing.</li>
+          <li>Length per hour, measured along the rail.</li>
+          <li>Quantity per hour, counting the spindles.</li>
+        </ul>
+        <p>
+          Save the version you use. The next stair can start from that same
+          item.
+        </p>
+        <h3>Walls and ceilings by the square foot</h3>
+        <p>
+          Some painters price walls and ceilings by the square foot. An easy
+          job might be about $1 per sq ft. High or textured ceilings might be
+          $2 to $3 per sq ft.
+        </p>
+        <!-- [VERIFY: how a per-sq-ft price is set on the item] -->
+        <p>
+          Save those as catalog items and reuse them. The five item types
+          stay as listed above. Square-foot pricing is a catalog setup for
+          painters who bid that way.
+        </p>
+        <h3>Save any item for next time</h3>
+        <p>
+          You can save any item you create. In the item details, tap the
+          Catalog button at the top to add that item to your item catalog,
+          then reuse it on future estimates.
+        </p>
+        <p>
+          That is how a railing, a square-foot item, or any other line you
+          set up gets saved. On the next estimate, add it to the room and
+          change the count, coats or rate for that job.
+        </p>
+      </div>
+      <figure class="still">
+        <img
+          src="/media/p03v2/gallery-catalog-item-spindles.png"
+          width="540"
+          height="1140"
+          alt="EstimateSync Spindles item in the Foyer, using Quantity per hour, with a quantity of 10."
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          A saved Spindles item, priced by quantity. Set the count for this
+          room.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block umbrella" id="clarity">
+    <div class="wrap">
+      <h2>Clarity</h2>
+      <p>What the client and the crew see on the estimate, invoice and scope.</p>
+    </div>
+  </section>
 
   <section class="block room" id="room-not-included">
     <div class="wrap split">
@@ -216,56 +519,6 @@ const page = {
     </div>
   </section>
 
-  <section class="block gallons" id="round-gallons">
-    <div class="wrap split">
-      <div>
-        <h2>Round wall paint up to whole gallons</h2>
-        <p>
-          Round a wall item to a whole gallon when that is how you buy the
-          paint.
-        </p>
-        <h3>Why painters round</h3>
-        <p>
-          You can't buy part of a gallon of a custom color. A wall item can
-          calculate 6.75 gallons. The store still sells that color by the
-          gallon, so the estimate should match what you can buy.
-        </p>
-        <h3>What Round Gallons does</h3>
-        <p>
-          Turn on Round Gallons for a wall item and the paint usage rounds to
-          a whole gallon. In this example, 6.75 gallons becomes 7. The wall
-          item then shows that whole-gallon amount.
-        </p>
-        <h3>Match the gallons you will buy</h3>
-        <p>
-          Use it on a wall item when you buy that paint by the gallon. The
-          estimate then shows the gallons you expect to pick up for that wall.
-          Check that number before you send the estimate, so the pickup
-          matches the wall item.
-        </p>
-        <ul>
-          <li>A wall item calculates 6.75 gallons of paint.</li>
-          <li>Round Gallons shows 7 gallons on that same wall item.</li>
-          <li>You buy the whole gallon, because the store sells that color by the gallon.</li>
-        </ul>
-      </div>
-      <PhoneDemo
-        {...clip}
-        src="/media/p03v2/round-gallons.mp4"
-        poster="/media/p03v2/round-gallons-poster.jpg"
-        label="EstimateSync demo. The Foyer Walls item turns Round Gallons on, and the paint usage shows 7 gallons."
-        caption="Round Gallons on. This wall item shows 7 gallons."
-      />
-    </div>
-  </section>
-
-  <section class="band">
-    <div class="wrap band-row">
-      <p>Try it on your next estimate.</p>
-      <a class="button" href="#download">Get the App</a>
-    </div>
-  </section>
-
   <section class="block notes" id="scope-notes">
     <div class="wrap">
       <div class="split">
@@ -291,6 +544,10 @@ const page = {
             Write the exception while the room is in front of you. The client
             can read it on the invoice, and the crew can read it on the scope.
           </p>
+          <p>
+            A short note now is easier than a call after the estimate is sent.
+            Keep the included work and the exceptions on the same job.
+          </p>
           <figure class="note-card">
             <img
               src="/media/p03v2/gallery-project-notes-overview.png"
@@ -311,117 +568,6 @@ const page = {
           caption="A photo note can show on the invoice and the scope."
         />
       </div>
-    </div>
-  </section>
-
-  <section class="block methods" id="pricing-methods">
-    <div class="wrap split">
-      <div>
-        <h2>Pick how each line item is priced</h2>
-        <p>
-          Not every line is priced the same way. Choose the item type that
-          fits the work.
-        </p>
-        <h3>Five item types</h3>
-        <ul>
-          <li>Area per hour for walls, ceilings and other measured surfaces.</li>
-          <li>Length per hour for baseboard, crown and other trim.</li>
-          <li>
-            Time per coat for doors and windows. Both Sides doubles a door
-            painted on both sides.
-          </li>
-          <li>Quantity per hour for repeated pieces, such as spindles.</li>
-          <li>Flat rate for setup, prep, clean up, and repairs.</li>
-        </ul>
-        <h3>Change one item, leave the rest</h3>
-        <p>
-          Mix those methods in one room. Change one item without repricing
-          the rest. A paint item can use 1, 2 or 3 coats.
-        </p>
-        <h3>Fit the line to this room</h3>
-        <p>
-          Raise the production area for tall or cut-up walls, such as 125%.
-          Room Defaults set the usual coats and setup for a new room. A
-          published door example is 45 minutes per coat for one side.
-        </p>
-        <p class="method-cta">
-          <a class="button" href="#download">Get the App</a>
-        </p>
-      </div>
-      <figure class="still">
-        <img
-          src="/media/p03v2/gallery-item-types-menu.png"
-          width="540"
-          height="1140"
-          alt="EstimateSync item types: Area per hour, Length per hour, Time per coat, Quantity per hour, and Flat rate."
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>
-          Five item types: Area per hour, Length per hour, Time per coat,
-          Quantity per hour, Flat rate.
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="block catalog" id="catalog">
-    <div class="wrap split">
-      <div>
-        <h2>Build your own catalog, priced the way you bid</h2>
-        <p>
-          Save the items you use, priced the way you bid them. Add a saved
-          item to any room from the catalog, then adjust it for that job.
-        </p>
-        <h3>Price a railing the way you bid it</h3>
-        <p>A railing can follow the way you already bid that work:</p>
-        <ul>
-          <li>A flat rate for the whole railing.</li>
-          <li>Length per hour, measured along the rail.</li>
-          <li>Quantity per hour, counting the spindles.</li>
-        </ul>
-        <p>
-          Save the version you use. The next stair can start from that same
-          item.
-        </p>
-        <h3>Walls and ceilings by the square foot</h3>
-        <p>
-          Some painters price walls and ceilings by the square foot. An easy
-          job might be about $1 per sq ft. High or textured ceilings might be
-          $2 to $3 per sq ft.
-        </p>
-        <!-- [VERIFY: how a per-sq-ft price is set on the item] -->
-        <p>
-          Save those as catalog items and reuse them. The five item types
-          stay as listed above. Square-foot pricing is a catalog setup for
-          painters who bid that way.
-        </p>
-        <h3>Save any item for next time</h3>
-        <p>
-          You can save any item you create. In the item details, tap the
-          Catalog button at the top to add that item to your item catalog,
-          then reuse it on future estimates.
-        </p>
-        <p>
-          That is how a railing, a square-foot item, or any other line you
-          set up gets saved. On the next estimate, add it to the room and
-          change the count, coats or rate for that job.
-        </p>
-      </div>
-      <figure class="still">
-        <img
-          src="/media/p03v2/gallery-catalog-item-spindles.png"
-          width="540"
-          height="1140"
-          alt="EstimateSync Spindles item in the Foyer, using Quantity per hour, with a quantity of 10."
-          loading="lazy"
-          decoding="async"
-        />
-        <figcaption>
-          A saved Spindles item, priced by quantity. Set the count for this
-          room.
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -456,11 +602,11 @@ const page = {
       <h2>How the math works</h2>
       <p>
         Labor hours start with the quantity divided by the production rate.
-        Gallons start with the coated area divided by the spread rate. For
-        example, 594 sq ft of walls at 175 sq ft per hour is about 3.4 hours,
-        and at 400 sq ft per gallon is about 1.5 gallons. These are published
-        examples for one painter, one coat, brush and roll, with cut-in
-        included.
+        Gallons start with the coated area divided by the spread rate. In the
+        bedroom example, 416 sq ft of walls at 175 sq ft per hour is about 2.4
+        hours, and 168 sq ft of ceiling at 150 sq ft per hour is about 1.1
+        hours. These are published examples for one painter, one coat, brush
+        and roll, with cut-in included.
       </p>
       <p>
         <!-- [VERIFY] /paint-estimate-app/painting-production-rates/ is not a route in this repo. This link points at the estimating page until that guide exists. -->
@@ -479,7 +625,7 @@ const page = {
     </div>
   </section>
 
-  <Fragment slot="closing">
+  <DownloadCTA slot="download">
     <p>
       Check the{" "}
       <a href="/docs/guide/project-editor">setup instructions</a> and use your first
@@ -491,7 +637,7 @@ const page = {
       rates, document settings and payment workflow before sending real customer
       documents.
     </p>
-  </Fragment>
+  </DownloadCTA>
 </Feature>
 <style>
   .jumps {
@@ -511,6 +657,9 @@ const page = {
     padding-block: 8px;
     font-weight: 650;
   }
+  .bedroom h2,
+  .prep h2,
+  .umbrella h2,
   .room h2,
   .item h2,
   .gallons h2,
@@ -522,6 +671,8 @@ const page = {
     font-size: clamp(2.05rem, 3.4vw, 3.15rem);
     max-width: 22ch;
   }
+  .bedroom h3,
+  .prep h3,
   .room h3,
   .item h3,
   .gallons h3,
@@ -532,6 +683,9 @@ const page = {
     font-size: clamp(1.35rem, 1.8vw, 1.7rem);
     max-width: 28ch;
   }
+  .bedroom p,
+  .prep p,
+  .umbrella p,
   .room p,
   .item p,
   .gallons p,
@@ -545,12 +699,16 @@ const page = {
   .others-work p {
     max-width: 62ch;
   }
+  .bedroom h2 + p,
+  .prep h2 + p,
+  .umbrella h2 + p,
   .room h2 + p,
   .item h2 + p,
   .gallons h2 + p,
   .notes h2 + p,
   .methods h2 + p,
   .catalog h2 + p,
+  .prep h3 + p,
   .room h3 + p,
   .item h3 + p,
   .gallons h3 + p,
@@ -558,9 +716,12 @@ const page = {
   .methods h3 + p,
   .methods h3 + ul,
   .catalog h3 + p,
-  .catalog h3 + ul {
+  .catalog h3 + ul,
+  .bedroom h3 + p {
     margin-top: 8px;
   }
+  .bedroom ul,
+  .prep ul,
   .room ul,
   .item ul,
   .gallons ul,
@@ -569,6 +730,7 @@ const page = {
     margin: 8px 0 0;
     padding-left: 1.2rem;
   }
+  .bedroom li + li,
   .room li + li,
   .item li + li,
   .gallons li + li,
@@ -579,8 +741,29 @@ const page = {
   .room ul + p,
   .item ul + p,
   .gallons ul + p,
-  .catalog ul + p {
+  .catalog ul + p,
+  .methods ul + p {
     margin-top: 12px;
+  }
+  .compare {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .compare > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+  }
+  .compare h3 {
+    margin-top: 0;
+  }
+  .hours {
+    font-variant-numeric: tabular-nums;
+  }
+  .point {
+    margin-top: 32px;
+    font-weight: 650;
+    max-width: 46ch;
   }
   .split {
     display: grid;
@@ -588,14 +771,22 @@ const page = {
     gap: 32px clamp(32px, 5vw, 72px);
     align-items: start;
   }
-  .room,
-  .catalog {
+  .bedroom,
+  .catalog,
+  .item {
     background: white;
   }
-  .item,
+  .prep,
+  .room,
   .notes,
   .gallery {
     background: color-mix(in srgb, var(--teal) 8%, white);
+  }
+  .umbrella {
+    padding-bottom: 0;
+  }
+  .umbrella p {
+    margin-top: 12px;
   }
   .band {
     background: var(--ink);
@@ -619,6 +810,9 @@ const page = {
   .still {
     margin: 32px 0 0;
   }
+  .prep .still {
+    margin-top: 0;
+  }
   .note-card img,
   .still img,
   .tiles img {
@@ -641,6 +835,7 @@ const page = {
   .tiles figcaption {
     margin-top: 12px;
     font-weight: 650;
+    text-align: center;
   }
   .method-cta {
     margin-top: 24px;
@@ -663,6 +858,10 @@ const page = {
     color: var(--ink);
   }
   @media (min-width: 52rem) {
+    .compare {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 48px;
+    }
     .tiles {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 32px 24px;
@@ -673,8 +872,10 @@ const page = {
       grid-template-columns: 1fr;
     }
     .split :global(.card),
-    .still {
-      justify-self: start;
+    .still,
+    .note-card {
+      justify-self: center;
+      margin-inline: auto;
     }
   }
 </style>
