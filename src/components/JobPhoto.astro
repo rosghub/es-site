@@ -1,0 +1,28 @@
+---
+// A job photo is context for the work, not proof of an app screen.
+// Alt text describes the photo. Do not caption it as an app feature.
+const { src, width, height, alt } = Astro.props;
+---
+
+<figure class="job-photo">
+  <img
+    src={src}
+    width={width}
+    height={height}
+    alt={alt}
+    loading="lazy"
+    decoding="async"
+  />
+</figure>
+<style>
+  .job-photo {
+    margin: 0;
+    width: min(26rem, 100%);
+  }
+  .job-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+</style>

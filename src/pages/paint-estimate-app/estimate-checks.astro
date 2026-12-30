@@ -2,6 +2,7 @@
 import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { home } from "../../config/site.mjs";
@@ -153,8 +154,8 @@ const page = {
       "Need a fictional item editor showing coats, production rate and production area, with no real shop rates.",
     ],
     [
-      "MEDIA NEEDED: repair catalog",
-      "Need a fictional repair catalog or Add Repair Item list for prep and drywall repairs.",
+      "MEDIA NEEDED: on-site review photo",
+      "The supplied exterior painter photo shows a shirt graphic. It was left off until a photo without branding is available.",
     ],
     [
       "MEDIA NEEDED: live estimate preview",
@@ -182,9 +183,19 @@ const page = {
       room.
     </p>
     <div slot="visual" class="stack">
+      <JobPhoto
+        src="/media/estimate-checks/empty-room-walls-and-ceiling.jpg"
+        width={1200}
+        height={702}
+        alt="Empty living room with painted walls, ceiling, trim and windows."
+      />
       <Capture
         image={captures.heightField}
         takeaway="The Height field still shows 0 ft."
+      />
+      <Capture
+        image={captures.demoCameraMeasuring}
+        takeaway="The measuring screen records length, width and height."
       />
       <Capture takeaway="Incomplete items show a warning in Review.">
         Fictional Review list with warning icons beside incomplete ceiling,
@@ -212,12 +223,24 @@ const page = {
         >build a room-by-room painting estimate</a
       > first, then come back to this review.
     </p>
-    <Capture
-      slot="visual"
-      image={captures.measuredRoom}
-      takeaway="The 9 ft height brings the ceiling and walls into the room."
-      note="Displayed amounts are interface examples, not suggested prices."
-    />
+    <div slot="visual" class="stack">
+      <Capture
+        image={captures.measuredRoom}
+        takeaway="The 9 ft height brings the ceiling and walls into the room."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+      <JobPhoto
+        src="/media/estimate-checks/open-living-dining-room.jpg"
+        width={1200}
+        height={698}
+        alt="Open living and dining room with columns, windows, walls and a finished ceiling."
+      />
+      <Capture
+        image={captures.demoRoomSummary}
+        takeaway="The Rooms list shows time, materials and totals for each room."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+    </div>
   </FeatureSection>
   <Fragment slot="details">
     <FeatureSection
@@ -273,10 +296,11 @@ const page = {
         >.
       </p>
       <div slot="visual" class="stack">
-        <Capture takeaway="Prep and repairs stay on separate lines from painting.">
-          Fictional repair catalog or Add Repair Item list, plus one Price per
-          sq ft line beside a production-rate painting item.
-        </Capture>
+        <Capture
+          image={captures.demoRepairsAndPainting}
+          takeaway="Repairs and painting stay on separate lines in the room."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
         <Capture takeaway="Preview the estimate as the customer will see it.">
           Fictional Review preview of the customer estimate, with no client
           name, email, phone or signature.

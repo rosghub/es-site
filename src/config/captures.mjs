@@ -164,4 +164,22 @@ export const captures = {
     "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
     true,
   ),
+  demoCameraMeasuring: shot(
+    "demo-camera-measuring",
+    1080,
+    2136,
+    "EstimateSync measuring screen. Length is 14 ft 3 in, Width is 16 ft 0 in and Height is 8 ft 0 in. The camera view shows a 9 ft 4 in reading on a wall grid.",
+  ),
+  demoRoomSummary: shot(
+    "demo-room-summary",
+    473,
+    958,
+    "EstimateSync Rooms list for four rooms: Side Porch, Entry Portico, Dining Room and Dining Room 4. The job total reads 5.7 days, $1,121 materials and $3,452.",
+  ),
+  demoRepairsAndPainting: shot(
+    "demo-repairs-and-painting",
+    473,
+    958,
+    "EstimateSync Primary Bedroom editor, 23 by 10 by 9 feet. Repairs list Surface Prep at 0.8 hours and $55. Painting lists walls, ceiling and baseboards on separate lines.",
+  ),
 };

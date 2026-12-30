@@ -775,3 +775,25 @@ and the related cards with a visible outline, and Enter opens an FAQ
 answer. At 1440 with text at 200%, the shared download form still
 overlaps the closing copy. Physical phones and other browsers were not
 tested.
+
+Catch missing items before you send • job photos and screens
+
+Pass 1. A painter checking a room needs the missing measurement, the
+room areas and repairs kept apart from painting. Compare
+  A leave the described slots empty until every requested screen exists
+  B fill the slots the new captures can show, and keep a job photo as
+    room context with alt text only
+Choose B. Keep the missing-height hero and the living-room steps capture.
+Put the empty-room photo and the measuring screen beside the missing
+height, the room summary beside the measured room, and the repairs
+screen beside prep. The supplied painter photo shows a shirt graphic, so
+it stays off the page. Do not caption a job photo as an app feature.
+Do not upscale the small room screenshots.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The new photos and screenshots stay
+inside the column, with no sideways scroll. Job photos have alt text and
+no feature caption. The warning slot is still a described placeholder.
+Tab reaches Get the App, FAQ and related cards with a visible outline.
+At 1440 with text at 200%, the shared download form still overlaps the
+closing copy. Physical phones and other browsers were not tested.

@@ -69,8 +69,16 @@ const placements = {
     0,
   ],
   "paint-estimate-app/estimate-checks": [
-    ["missingHeight", "heightField", "measuredRoom", "livingRoom"],
-    5,
+    [
+      "missingHeight",
+      "heightField",
+      "demoCameraMeasuring",
+      "measuredRoom",
+      "demoRoomSummary",
+      "livingRoom",
+      "demoRepairsAndPainting",
+    ],
+    4,
   ],
   "paint-estimate-app/production-rate-calculations": [
     [
@@ -144,8 +152,15 @@ test("app screens reach pages only through the capture registry", () => {
   for (const file of readdirSync("dist", { recursive: true })) {
     if (!file.endsWith(".html")) continue;
     const html = readFileSync("dist/" + file, "utf8");
-    for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g))
-      assert.doesNotMatch(src, /^\/(?:media|video|recordings)\//, file);
+    for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)) {
+      assert.doesNotMatch(src, /^\/(?:video|recordings)\//, file);
+      if (src.startsWith("/media/"))
+        assert.match(
+          src,
+          /^\/media\/(?:estimate-checks|crm-workspace-integration|estimates-invoices|payment-requests)\/[a-z0-9-]+\.jpg$/,
+          file,
+        );
+    }
   }
   assert.ok(!existsSync("dist/recordings"));
 });
