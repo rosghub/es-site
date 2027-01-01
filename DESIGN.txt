@@ -699,3 +699,132 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Catch mistakes before you send
+
+Pass 1. A painter needs to see a room that still has no height before
+trusting the total. Compare
+  A a warning-list hero that names a room-list flag we cannot show
+  B the shared Feature layout: the living room at 23 by 10 by 0 feet in
+    the hero, the add-room clip beside the outcomes, then the measured
+    room and the populated editor
+Choose B. The missing height is the evidence already in the registry.
+The clip shows dimensions going in with a new room, not the warning
+state, so the caption says that. Keep Archivo headings, Commissioner
+copy, ink, paper, white bands and gold Get the App actions. On phones
+the copy comes first and its screen follows. A short lower paragraph
+covers mixed-scope visits. No Pricing tab, markup or personal names.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The first
+pass left two text-only sections in the two-column FeatureSection grid,
+so the right half sat empty, and the closing sentence lost the space
+before the Project Editor guide link. Both sections now use a single
+prose column, and the space is back. Retested at the same widths. Tab
+reached Get the App, the demo control, FAQ and download with a visible
+outline. FAQ opens with Enter. Reduced motion keeps the poster until
+Play demo. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy, the same shared frame the live feature pages
+use. Physical phones and other browsers were not tested.
+
+Catch missing items before you send • review rewrite
+
+Pass 1. A painter needs a pre-send checklist, not one missing height.
+Compare
+  A keep the add-room clip beside the outcomes, even though the caption
+    says it is not the warning
+  B keep the missing-height hero, drop that clip, then walk the measured
+    room, the on-site review and the labor, repair and preview checks
+Choose B. The height of 0 ft is the evidence we can show. Incomplete-item
+warnings, Pricing, the item editor, the repair catalog and the live
+preview stay as described slots until demo captures arrive. Do not use
+the Pricing capture that shows a labor rate and markup. Keep Archivo
+headings, Commissioner copy, ink, paper, white bands and gold Get the
+App actions. On phones the copy comes first and its screen follows. A
+short handyman and remodeler line sits before the FAQ. Related features
+replace the repeated next-part heading.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320, 390 and 1440 with text at 200%. The first build left
+the dashed placeholders wider than the phone column, so 320 scrolled
+sideways and 200% text cut them off on the left. The customer preview
+also sat alone under the handyman line. Placeholders now stay inside
+the column, and the preview sits with the repair catalog beside the
+prep copy. Retested at the same widths. No sideways scroll. Tab still
+reaches Get the App, the in-page links and the FAQ with a visible
+outline, and Enter opens an FAQ answer. At 320 with text at 200%, the
+word measurement breaks in the heading because the shared heading size
+is wider than the column. At 1440 with text at 200%, the shared
+download form still overlaps the closing copy. Physical phones and
+other browsers were not tested.
+
+Catch missing items before you send • cross-page links
+
+Pass 1. After the review, a painter needs the estimate, invoice and
+payment pages, not the older fallback routes. Compare keeping related
+cards on Quick Estimates, production rates and account settings with
+pointing the cards and the preview-and-send link at the new drafts.
+Choose the draft routes. They 404 on this preview until the four pages
+merge. Keep the same layout, type and captures. Do not state how sending
+handles incomplete items.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The five related cards wrap without
+sideways scroll. Tab reaches Get the App, the preview-and-send link, FAQ
+and the related cards with a visible outline, and Enter opens an FAQ
+answer. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy. Physical phones and other browsers were not
+tested.
+
+Catch missing items before you send • job photos and screens
+
+Pass 1. A painter checking a room needs the missing measurement, the
+room areas and repairs kept apart from painting. Compare
+  A leave the described slots empty until every requested screen exists
+  B fill the slots the new captures can show, and keep a job photo as
+    room context with alt text only
+Choose B. Keep the missing-height hero and the living-room steps capture.
+Put the empty-room photo and the measuring screen beside the missing
+height, the room summary beside the measured room, and the repairs
+screen beside prep. The supplied painter photo shows a shirt graphic, so
+it stays off the page. Do not caption a job photo as an app feature.
+Do not upscale the small room screenshots.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The new photos and screenshots stay
+inside the column, with no sideways scroll. Job photos have alt text and
+no feature caption. The warning slot is still a described placeholder.
+Tab reaches Get the App, FAQ and related cards with a visible outline.
+At 1440 with text at 200%, the shared download form still overlaps the
+closing copy. Physical phones and other browsers were not tested.
+
+Catch missing items before you send • real check screens and clips
+
+Pass 1. A painter reviewing a room needs to see which room is flagged,
+the blank dimension, the warning on the line, and the preview banner.
+Compare
+  A keep the living-room height screens and add every new still and clip
+    under them
+  B replace the stand-in measuring, room-list and repair screens with the
+    new footage, and keep one job photo in each room section
+Choose B. The new screens show a Bathroom width of 0 ft, so the copy
+names a missing width or height and describes the ceiling at 0 ft². The
+walls on that screen still show an area, so the page does not say the
+walls are empty. The dimensions clip opens on Room Defaults with production
+rates, so those opening frames stay unpublished and the poster is the
+Rooms list that follows. The repair clip already opens the prep item, and the editor
+still stays so the hours and materials can be read. Pricing stays a
+described slot because the available footage shows private rates. Job
+photos keep alt text and no feature caption.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320 and 1440 with text at 200%. The Bathroom width screen, room-list
+warning, ceiling warning, dimension clip, repair catalog, repair editor
+and preview banner stay inside the column. No sideways scroll. Captions
+describe the screen. Job photos keep alt text and no feature caption.
+Tab reaches each Play demo button, FAQ and related cards with a visible
+outline. Play and pause work, playback stays muted, and reduced motion
+keeps the poster until Play. Pricing and the painting item editor stay
+described slots. At 1440 with text at 200%, the shared download form
+still overlaps the closing copy. Physical phones and other browsers were
+not tested.

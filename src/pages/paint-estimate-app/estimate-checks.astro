@@ -1,0 +1,369 @@
+---
+import Feature from "../../layouts/Feature.astro";
+import FeatureSection from "../../components/FeatureSection.astro";
+import Capture from "../../components/Capture.astro";
+import JobPhoto from "../../components/JobPhoto.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
+import { captures } from "../../config/captures.mjs";
+import { features } from "../../config/features.mjs";
+import { home } from "../../config/site.mjs";
+import { tryApp } from "../../config/stores.mjs";
+
+const page = {
+  feature: features.mistakes,
+  title: "Find Missing Items in Painting Estimates | EstimateSync",
+  description:
+    "Review your painting estimate before sending. Find missing room dimensions and incomplete items, then check labor, repairs and pricing in EstimateSync.",
+  headline: "Catch missing items before you send a painting estimate.",
+  intro:
+    "Review the rooms, surfaces and incomplete items while you can still measure. Then check labor, repairs and pricing before the customer sees the estimate.",
+  hero: {
+    image: captures.demoMissingWidth,
+    takeaway: "The Bathroom Width field reads 0 ft.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  outcomesTitle: "See which rooms and surfaces need attention",
+  outcomes: [
+    [
+      "Spot a missing dimension",
+      "A width or height of 0 ft stays on the room, so a blank measurement cannot hide behind a plausible total.",
+    ],
+    [
+      "Finish incomplete items",
+      "Missing required inputs trigger warnings until you complete the fields.",
+    ],
+    [
+      "Check the price before you send",
+      "Read labor, repairs and margin, then preview the estimate as the customer will see it.",
+    ],
+  ],
+  stepsTitle: "How to review a painting estimate on site",
+  steps: [
+    [
+      "Walk the rooms",
+      "Add each room and the painting surfaces you intend to include.",
+    ],
+    [
+      "Complete the measurements",
+      "Return to any room that still shows a missing width or height.",
+    ],
+    [
+      "Finish or exclude each item",
+      "Complete included items. Mark an excluded painting item Not Included.",
+    ],
+    [
+      "Preview the customer view",
+      "Open Review. The preview warns that incomplete items will be hidden when sending.",
+    ],
+  ],
+  stepsCapture: {
+    image: captures.livingRoom,
+    takeaway: "The living room now has its height, surfaces and repair.",
+    note: "Displayed amounts are interface examples, not suggested prices.",
+  },
+  questions: [
+    [
+      "Which missing measurements get flagged?",
+      "A width or height left at 0 ft stays on the room. On this page the Bathroom width reads 0 ft, the ceiling stays at 0 ft², and the Ceiling line shows a warning.",
+    ],
+    [
+      "What happens if an item is incomplete when I send?",
+      "The customer preview warns that incomplete items will be hidden when sending. Complete each included item first, or mark an excluded painting item Not Included.",
+    ],
+    [
+      "Do complete dimensions guarantee the estimate is accurate?",
+      "No. You still need to check the measurements, included work, access, prep, coats and production assumptions.",
+    ],
+    ["How do I try the app?", tryApp()],
+  ],
+  related: [
+    features.quick,
+    features.calculations,
+    features.documents,
+    features.payments,
+    features.workspace,
+  ],
+  relatedTitle: "Related features",
+  closing: { title: "Review a practice estimate before you send" },
+  notes: [
+    [
+      "VERIFY: send-block",
+      "Do not imply that Send is blocked. Confirm whether Send stays available while a required dimension or item is incomplete.",
+    ],
+    [
+      "VERIFY: repair catalog label",
+      "Items can start from Catalog, Common or Item Types. Confirm that painters see a repair catalog before treating that label as the only path.",
+    ],
+    [
+      "VERIFY: iOS availability",
+      "Confirm current iPhone availability before changing the shared try-the-app answer.",
+    ],
+    [
+      "VERIFY: contacts dropdown",
+      "Confirm whether a contacts dropdown is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: team invites",
+      "Confirm current team invite behavior. This page does not claim invites.",
+    ],
+    [
+      "VERIFY: bulk-apply checkbox",
+      "Confirm the Defaults bulk-apply checkbox. This page does not claim it.",
+    ],
+    [
+      "VERIFY: scheduled sending",
+      "Earlier notes say scheduled sending is unavailable. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Gmail label",
+      "Confirm whether a Gmail label is part of the current app. This page does not claim it.",
+    ],
+    [
+      "VERIFY: Android camera",
+      "Confirm current Android camera measuring. This page does not claim it.",
+    ],
+    [
+      "VERIFY: webhook permissions",
+      "Confirm who can configure webhooks. This page does not claim a permission level.",
+    ],
+    [
+      "VERIFY: integration request destination",
+      "Confirm where an integration request should go. This page does not add a request form.",
+    ],
+    [
+      "VERIFY: receipt behavior",
+      "Do not state receipt behavior as fact. This page does not describe receipts.",
+    ],
+    [
+      "VERIFY: draft page links",
+      "Related cards and the preview-and-send link point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
+    ],
+    [
+      "MEDIA NEEDED: Pricing screen",
+      "Need a fictional Pricing screen showing time, labor, materials, gross profit and margin, with no real labor rate or markup.",
+    ],
+    [
+      "MEDIA NEEDED: item editor",
+      "Need a fictional item editor showing coats, production rate and production area, with no real shop rates.",
+    ],
+    [
+      "MEDIA NEEDED: on-site review photo",
+      "The supplied exterior painter photo shows a shirt graphic. It was left off until a photo without branding is available.",
+    ],
+  ],
+};
+---
+
+<Feature {...page}>
+  <FeatureSection
+    id="missing-height"
+    title="A missing width or height leaves an area empty"
+  >
+    <p>
+      The Rooms list flags the Bathroom. Open it before you treat the job
+      total as finished.
+    </p>
+    <p>
+      In this bathroom the Width field reads 0 ft. Length and height are
+      already 8 ft, so the walls still show 128 ft². The ceiling stays at
+      0 ft², and the Ceiling line shows a warning.
+    </p>
+    <p>
+      A missing width or height can leave an area empty. Enter the
+      measurement before you send.
+    </p>
+    <p>
+      <a href="#download">Get the App</a> and try the same check on a practice
+      room.
+    </p>
+    <div slot="visual" class="stack">
+      <JobPhoto
+        src="/media/estimate-checks/empty-room-walls-and-ceiling.jpg"
+        width={1200}
+        height={702}
+        alt="Empty living room with painted walls, ceiling, trim and windows."
+      />
+      <Capture
+        image={captures.demoRoomListWarning}
+        takeaway="The Rooms list shows a warning on the Bathroom."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+      <Capture
+        image={captures.demoMissingWidth}
+        takeaway="The Bathroom Width field reads 0 ft."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+      <Capture
+        image={captures.demoCeilingWarning}
+        takeaway="The Ceiling line shows a warning, and the ceiling reads 0 ft²."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+    </div>
+  </FeatureSection>
+  <FeatureSection
+    id="measured-room"
+    tone="white"
+    title="Add the measurement and check the room areas"
+  >
+    <p>
+      The Rooms list flags Room 1. The room then opens with length and
+      width at 0 ft. After those fields read 12 ft and 14 ft, the room
+      reads 12 by 14 by 8 feet.
+    </p>
+    <p>
+      If a large room still shows surprisingly little time, open the room
+      before you send. The summary is a reasonableness check, not a substitute
+      for the measurements.
+    </p>
+    <p>
+      You can <a href={home + "/quick-estimates"}
+        >build a room-by-room painting estimate</a
+      > first, then come back to this review.
+    </p>
+    <div slot="visual" class="stack">
+      <PhoneDemo
+        src="/video/estimate-checks-enter-room-dimensions.mp4"
+        poster="/video/estimate-checks-enter-room-dimensions-poster.jpg"
+        width={540}
+        height={1140}
+        label="EstimateSync demo. The Rooms list flags Room 1, then the room opens with length and width at 0 ft. Length becomes 12 ft and width becomes 14 ft, and the room reads 12 by 14 by 8 feet."
+        caption="The flagged room starts with length and width at 0 ft, then reads 12 by 14 by 8 feet."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
+      <JobPhoto
+        src="/media/estimate-checks/open-living-dining-room.jpg"
+        width={1200}
+        height={698}
+        alt="Open living and dining room with columns, windows, walls and a finished ceiling."
+      />
+    </div>
+  </FeatureSection>
+  <Fragment slot="details">
+    <FeatureSection
+      id="labor-repairs-margin"
+      title="Check labor, repairs and margin before you send"
+    >
+      <p>
+        Open Pricing to review time, labor, materials, gross profit and margin.
+        Open any item to change its coats, production rate or production area.
+      </p>
+      <p>
+        You can <a href={home + "/production-rate-calculations"}
+          >adjust production rates for each surface</a
+        > and use the <a href={home + "/estimating"}
+          >painting estimate calculator</a
+        > when you want to check the math.
+      </p>
+      <p>
+        <a href="#download">Get the App</a> and walk a fictional room from a
+        blank width to a finished total.
+      </p>
+      <div slot="visual" class="stack">
+        <Capture
+          takeaway="Pricing shows time, labor, materials, gross profit and margin."
+        >
+          Fictional Maple Street Pricing screen with time, labor, materials,
+          gross profit and margin. Crop or replace any real labor rate or
+          markup.
+        </Capture>
+        <Capture takeaway="Open an item to change coats, rate or area.">
+          Fictional item editor showing coats, production rate and production
+          area, with no real shop rates.
+        </Capture>
+      </div>
+    </FeatureSection>
+    <FeatureSection
+      id="prep-repairs"
+      tone="white"
+      title="Check prep and repairs separately from painting"
+    >
+      <p>
+        Add prep and drywall repairs from the repair catalog as separate lines.
+        Setup, prep and clean up opens as its own flat-rate item. Review any
+        Price per sq ft line alongside items priced by production rate.
+      </p>
+      <p>
+        If a painting surface is intentionally out of scope, mark it Not
+        Included. Repair and prep items stay on their own lines.
+      </p>
+      <p>
+        Then open Review. The customer preview warns that incomplete items
+        will be hidden when sending. You can also
+        <a href={home + "/estimates-invoices"}
+          >preview and send your painting estimate</a
+        >.
+      </p>
+      <div slot="visual" class="stack">
+        <PhoneDemo
+          src="/video/estimate-checks-repair-catalog.mp4"
+          poster="/video/estimate-checks-repair-catalog-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The Add Repair Item catalog lists area, length and wall repairs, then Setup, prep and clean up opens as a flat-rate item with 2 hours and $20 in materials."
+          caption="The repair catalog lists wall repairs, then Setup, prep and clean up opens."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
+        <Capture
+          image={captures.demoRepairItemEditor}
+          takeaway="Setup, prep and clean up is a flat-rate item with 2 hours and $20 in materials."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
+        <PhoneDemo
+          src="/video/estimate-checks-incomplete-warning.mp4"
+          poster="/video/estimate-checks-incomplete-warning-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The customer preview shows the banner Incomplete items will be hidden when sending, then the Bathroom painting line shows a warning above the estimate total."
+          caption="The preview banner reads Incomplete items will be hidden when sending, and the Bathroom painting line shows a warning."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
+      </div>
+    </FeatureSection>
+    <section class="block" id="mixed-scope">
+      <div class="wrap prose">
+        <p>
+          Handymen and remodelers can use the same review when a visit mixes
+          repairs and painting.
+        </p>
+      </div>
+    </section>
+  </Fragment>
+  <Fragment slot="closing">
+    <p>
+      Build a practice estimate for a fictional customer. The <a
+        href="/docs/guide/project-editor">Project Editor guide</a
+      > covers rooms, dimensions and items.
+    </p>
+    <p>
+      Check your rates, document settings and payment workflow before you send
+      a real one.
+    </p>
+  </Fragment>
+</Feature>
+<style>
+  .prose {
+    max-width: 62ch;
+  }
+  .prose h2 {
+    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
+  }
+  .prose p {
+    margin-top: 16px;
+  }
+  .stack {
+    display: grid;
+    gap: 24px;
+    justify-items: center;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .stack :global(.capture),
+  .stack :global(.shot img),
+  .stack :global(.card) {
+    max-width: 100%;
+  }
+  .stack :global(.portrait) {
+    width: min(19rem, 100%);
+  }
+</style>
