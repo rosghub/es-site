@@ -69,7 +69,7 @@ const placements = {
     0,
   ],
   "paint-estimate-app/crm-workspace-integration": [
-    ["demoCrmDashboard", "demoNewProjectForm"],
+    ["demoCrmDashboard"],
     0,
   ],
   "paint-estimate-app/production-rate-calculations": [

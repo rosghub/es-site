@@ -1,8 +1,8 @@
 ---
 import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
-import Capture from "../../components/Capture.astro";
 import JobPhoto from "../../components/JobPhoto.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { home } from "../../config/site.mjs";
@@ -190,10 +190,14 @@ const page = {
     <p>
       <a href="#download">Get the App</a> and start with a fictional customer.
     </p>
-    <Capture
+    <PhoneDemo
       slot="visual"
-      image={captures.demoNewProjectForm}
-      takeaway="The New Project form starts blank, with a required client name."
+      src="/video/crm-new-project.mp4"
+      poster="/video/crm-new-project-poster.jpg"
+      width={540}
+      height={1140}
+      label="EstimateSync demo. New Project starts blank with a required Client Name. Choosing John Doe fills jd@123.com, 234-567-890 and 124 Main St, Painters Crossing, PA, and the button reads Creating."
+      caption="New Project starts blank. Choosing John Doe fills the email, phone and address, and the button reads Creating."
     />
   </FeatureSection>
   <FeatureSection

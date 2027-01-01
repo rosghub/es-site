@@ -793,3 +793,27 @@ FAQ and the related cards with a visible outline. At 320 with text at
 rule allows a break inside a long word. At 1440 with text at 200%, the
 shared download form still overlaps the closing copy. Physical phones
 and other browsers were not tested.
+
+CRM and workspace • new project clip
+
+Pass 1. A painter bringing in a lead needs to see the New Project form
+with a customer on it, not a faint blank screen. Compare
+  A replace the faint form with the filled John Doe still
+  B replace it with the clip that opens the blank form and fills John Doe
+Choose B. The supplied clip opens on the Dashboard, which already sits in
+the hero, so the published clip starts on the clear blank form. Choosing
+John Doe fills the email, phone and address, and the button reads
+Creating. The caption describes that screen and does not call the form
+the inbound webhook. The house photo stays beside the send-or-sell
+section as job context.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320 and 1440 with text at 200%. The New Project clip stays inside the
+column, with no sideways scroll. The poster shows the blank form, and the
+caption describes John Doe and the Creating button. The house photo still
+has alt text and no feature caption. Tab reaches Play demo, Request an
+integration, FAQ and the related cards with a visible outline. Play and
+pause work, playback stays muted, and reduced motion keeps the poster
+until Play. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy. Physical phones and other browsers were not
+tested.
