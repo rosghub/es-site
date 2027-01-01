@@ -1,6 +1,7 @@
 ---
 import Base from "./layouts/Base.astro";
 import Capture from "./components/Capture.astro";
+import JobPhoto from "./components/JobPhoto.astro";
 import PhoneDemo from "./components/PhoneDemo.astro";
 import PhoneScreens from "./components/PhoneScreens.astro";
 import { captures } from "./config/captures.mjs";
@@ -55,6 +56,13 @@ import Walkthrough from "./components/Walkthrough.astro";
     >
       Landscape desktop spreadsheet shown beside this phone.
     </Capture>
+    <h2>Job photo</h2>
+    <JobPhoto
+      src="/media/crm-workspace-integration/rear-exterior.jpg"
+      width={1200}
+      height={904}
+      alt="Rear of a two-story house with a patio, lawn and garden."
+    />
     <h2>Feature page steps</h2>
     <Steps
       steps={[

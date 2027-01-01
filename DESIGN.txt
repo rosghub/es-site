@@ -699,3 +699,121 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+CRM and workspace integration
+
+Pass 1. A painter needs to know whether a lead can enter EstimateSync and
+whether a sold job can notify another system, without being shown a named
+CRM. Compare
+  A a list of popular CRMs with “coming soon” labels
+  B the shared Feature layout, with dashed capture slots until a
+    privacy-safe dashboard and console still exist, and a Request an
+    integration call to action instead of a system list
+Choose B. A would name systems the app does not connect to. B keeps the
+story on webhooks and APIs. No existing still fits: the New Project form
+shows email and phone, and no dashboard capture is in the registry. The
+page therefore uses text placeholders and no demo clip. Keep the shared
+type, colors and Get the App actions.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus text at 200%. No sideways scroll at normal size. The dashed
+hero and steps slots stay readable. The first build lost the space before
+the integrations guide link; that space is back. Tab reached Get the App,
+Request an integration, FAQ and download with a visible outline. Request
+an integration lands on the shared download section. At 1440 with text at
+200%, the shared download form still overlaps the closing copy. Physical
+phones and other browsers were not tested.
+
+CRM and workspace integration • review rewrite
+
+Pass 1. A painter needs the lead-to-estimate path first, then the webhook
+setup. Compare
+  A keep the field-mapping detail in the main copy and send Request an
+    integration to Get the App
+  B lead with the painting workflow, move mapping to the integrations
+    guide, and keep Request an integration until a real request form
+    exists
+Choose B. The repo has no request-integration route. The CTA stays, with
+a preview note. Replace the waiting-for-screenshot captions with what the
+missing dashboard and console should show. Keep dashed slots, no demo
+clip, and no named CRM. Link Teams, because that page is already live.
+The estimates and payment draft pages are not on this branch, so those
+links use the live Projects and Payments pages.
+
+Pass 2. Checked the built page in Chrome at 320, 390, 768 and 1440 CSS
+pixels, plus 320, 390 and 1440 with text at 200%. The first build kept
+the dashed placeholders at a fixed portrait height, so at 320 with text
+at 200% the captions spilled onto the next heading. The boxes now grow
+with the caption. Retested at the same widths. No sideways scroll, and
+the captions stay inside the boxes. Tab reached Get the App, Request an
+integration, FAQ and download with a visible outline. Request an
+integration still lands on the shared download section. At 1440 with
+text at 200%, the shared download form still overlaps the closing copy.
+Physical phones and other browsers were not tested.
+
+CRM and workspace • cross-page links
+
+Pass 1. After a lead becomes an estimate, a painter needs the check,
+invoice and payment pages. Compare keeping the Projects and Payments
+fallback links with pointing the related cards and those sentences at
+the new drafts. Choose the draft routes. They 404 on this preview until
+the four pages merge. Keep the same layout, type and placeholders. Do
+not claim webhook permissions or a request-form destination.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The related cards wrap without
+sideways scroll. Tab reaches Get the App, Request an integration, the
+estimate and payment links, FAQ and the related cards with a visible
+outline, and Enter opens an FAQ answer. At 1440 with text at 200%, the
+shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
+
+CRM and workspace • job photos and screens
+
+Pass 1. A painter opening this page needs to see where drafts, sent
+estimates and sold jobs sit, then where a new customer name goes. Compare
+  A keep the dashed hero and lead slots until a console capture exists
+  B put the dashboard in the hero, the blank New Project form beside the
+    lead section, and a rear-exterior photo beside the send-or-sell
+    section as job context
+Choose B. The dashboard shows Contacts and the Drafts, Sent and Sold
+lists without client names. The form is blank, so it can sit next to the
+lead copy without implying a live customer. The house photo is context
+for the job, with alt text and no feature caption. The webhooks console
+stays a described placeholder. Keep the same type, paper and gold action.
+Do not claim the form is the inbound webhook.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320, 390 and 1440 with text at 200%. The dashboard, blank form and house
+photo stay inside the column, with no sideways scroll. The house photo
+has alt text and no feature caption. The webhooks console is still a
+described placeholder. Tab reaches Get the App, Request an integration,
+FAQ and the related cards with a visible outline. At 320 with text at
+200%, EstimateSync still breaks across lines because the shared wrap
+rule allows a break inside a long word. At 1440 with text at 200%, the
+shared download form still overlaps the closing copy. Physical phones
+and other browsers were not tested.
+
+CRM and workspace • new project clip
+
+Pass 1. A painter bringing in a lead needs to see the New Project form
+with a customer on it, not a faint blank screen. Compare
+  A replace the faint form with the filled John Doe still
+  B replace it with the clip that opens the blank form and fills John Doe
+Choose B. The supplied clip opens on the Dashboard, which already sits in
+the hero, so the published clip starts on the clear blank form. Choosing
+John Doe fills the email, phone and address, and the button reads
+Creating. The caption describes that screen and does not call the form
+the inbound webhook. The house photo stays beside the send-or-sell
+section as job context.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320 and 1440 with text at 200%. The New Project clip stays inside the
+column, with no sideways scroll. The poster shows the blank form, and the
+caption describes John Doe and the Creating button. The house photo still
+has alt text and no feature caption. Tab reaches Play demo, Request an
+integration, FAQ and the related cards with a visible outline. Play and
+pause work, playback stays muted, and reduced motion keeps the poster
+until Play. At 1440 with text at 200%, the shared download form still
+overlaps the closing copy. Physical phones and other browsers were not
+tested.
