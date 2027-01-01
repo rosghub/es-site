@@ -46,14 +46,11 @@ Account and support services are outside this preview.
 
 Check reserved routes in `scripts/page-rules.mjs` before adding a page.
 
-Choose a feature page's story before choosing its layout. Check
-[Feature.astro](src/layouts/Feature.astro) and the
-[feature tests](tests/features.check.mjs) for required fields, links and
-structured data. Quick Estimates shows how the components fit together.
-Give each page its own outline. For a finished feature, update its `href`
-and `summary` in `src/config/features.mjs` to link it from home.
-Feature `notes` appear in preview and staging. Keep unconfirmed claims
-out of published copy, including FAQ answers and metadata.
+Build every feature page with the [feature tour template](FEATURE-TOURS.md).
+It covers chapter structure, screenshots, recordings, comparisons and tests.
+Use [Quick Estimates](src/pages/paint-estimate-app/quick-estimates.astro)
+as the working example. Keep unconfirmed claims out of published copy,
+including FAQs and metadata. Use feature `notes` for preview and staging.
 
 For articles, match the existing MDX layout, author, dates, jump links
 and heading IDs. For help, supply `title`, `description` and `"intended URL"`

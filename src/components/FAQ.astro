@@ -48,10 +48,11 @@ const {
   id = "homepage-faq-title",
   title: heading = "Before your first bid",
   questions = homeQuestions,
+  tour = false,
 } = Astro.props;
 ---
 
-<section class="block wrap grid" {id}>
+<section class={tour ? "chapter faq" : "block wrap grid"} {id}>
   <h2>{heading}</h2>
   <div>
     {questions.map(([title, answer, label, href]) => (

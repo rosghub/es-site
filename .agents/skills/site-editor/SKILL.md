@@ -12,7 +12,20 @@ Read [CONTENT.md](../../../CONTENT.md) and [DESIGN.md](../../../DESIGN.md).
 For visual edits, use [frontend-design](../frontend-design/SKILL.md) with
 the site's established type, colors and components. Keep small edits local.
 
-## Find the decision
+## Feature pages
+
+For a feature page, read [FEATURE-TOURS.md](../../../FEATURE-TOURS.md)
+and use the shared Feature layout. Start from Quick Estimates or Custom
+Line Items. Organize the supplied media and text by controls and actions.
+Keep the depth of the feature visible, including how defaults, overrides
+and exceptions work. Check all media and product claims as described
+below. Use the tour guide for structure and review.
+
+## Product pages
+
+Use one buying question and the 250–500 word starting point in
+[CONTENT.md](../../../CONTENT.md) for the main product story.
+For other page types, follow their own guidance there.
 
 Before outlining a page, put the decision in the painter's words.
 “I need to know how much prep to allow before I quote this room.”
@@ -24,13 +37,13 @@ Ask a specific question if the story depends on a missing fact, such as
 Check where a reader already encounters that decision. A clip of excluding
 a ceiling may complete the existing proposal story. A lesson on deriving
 an hourly rate belongs in an article. Exact menu instructions belong in
-Help. A distinct buying question can justify a new feature page. Respect
+Help. A set of related controls can support a feature tour. Respect
 the requested scope and suggest other placements without editing unrelated
 pages or discarding supplied media.
 
 ## Choose evidence before writing
 
-Read the closest example from the product pages. Use its reasoning to
+For a product page, read the closest example below. Use its reasoning to
 choose the opening and the order of the evidence.
 
 - [Estimating](../../../src/pages/paint-estimate-app/estimating.astro)
@@ -49,7 +62,7 @@ cannot be viewed, flag it for review and leave unsupported claims out.
 Check relevant public help and the shared job and store settings. Resolve
 conflicts with the editor before presenting a claim as fact.
 
-## Make the first read count
+## Review the product story
 
 Lead with the situation. Show the consequence beside the evidence that
 explains it. For each subsequent section, ask what new decision the painter

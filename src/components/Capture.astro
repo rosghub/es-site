@@ -1,9 +1,11 @@
 ---
+import TourIcon from "./TourIcon.astro";
 // A screenshot slot. Pass `image` from src/config/captures.mjs once a
 // reviewed capture exists. Without one, the slot stays a text description.
 // With both, the description covers the part that is still missing.
 const {
   takeaway,
+  tourTitle,
   note,
   format = "portrait",
   open = false,
@@ -14,38 +16,64 @@ const {
 const described = Astro.slots.has("default");
 const wide = image && image.width > image.height;
 const card = image?.card;
+const attributes = image && {
+  src: image.src,
+  srcset: image.small + " 288w, " + image.src + " " + image.width + "w",
+  sizes: sizes ?? (wide ? "(max-width: 30rem) 100vw, 26rem" : "18rem"),
+  width: image.width,
+  height: image.height,
+  alt: image.alt,
+  loading: priority ? "eager" : "lazy",
+  fetchpriority: priority ? "high" : undefined,
+  decoding: "async",
+};
 ---
 
 <figure
-  class:list={["capture", image ? "shot" : format, { wide, card }]}
+  class:list={[
+    tourTitle ? "photo" : "capture",
+    !tourTitle && (image ? "shot" : format),
+    { wide, card },
+  ]}
 >
-  {
-    image && (
-      <img
-        src={image.src}
-        srcset={image.small + " 288w, " + image.src + " " + image.width + "w"}
-        sizes={sizes ?? (wide ? "(max-width: 30rem) 100vw, 26rem" : "18rem")}
-        width={image.width}
-        height={image.height}
-        alt={image.alt}
-        loading={priority ? "eager" : "lazy"}
-        fetchpriority={priority ? "high" : undefined}
-        decoding="async"
-      />
+  {image &&
+    (tourTitle ? (
+      <a
+        class="zoom"
+        href={image.src}
+        aria-label={"Enlarge " + tourTitle}
+        data-title={tourTitle}
+      >
+        <img {...attributes} />
+        <slot name="pins" />
+        <span>
+          <TourIcon name="expand" />
+        </span>
+      </a>
+    ) : (
+      <img {...attributes} />
+    ))}
+  {tourTitle ? (
+    takeaway && (
+      <figcaption>
+        <strong>{tourTitle}</strong>
+        {takeaway}
+      </figcaption>
     )
-  }
-  <figcaption>
-    <span>{takeaway}</span>
-    {note && <p>{note}</p>}
-    {
-      described && (
+  ) : (
+    <figcaption>
+      <span>{takeaway}</span>
+      {note && <p>{note}</p>}
+      {described && (
         <details open={open}>
           <summary>Screen description</summary>
-          <div data-nosnippet><slot /></div>
+          <div data-nosnippet>
+            <slot />
+          </div>
         </details>
-      )
-    }
-  </figcaption>
+      )}
+    </figcaption>
+  )}
 </figure>
 <style>
   .capture {

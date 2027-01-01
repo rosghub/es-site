@@ -1,0 +1,165 @@
+---
+import TourIcon from "./TourIcon.astro";
+---
+
+<aside class="contents" hidden>
+  <button aria-expanded="false" class="open-index" aria-controls="chapters">
+    <TourIcon name="menu" />
+    <span>In this tour</span>
+    <TourIcon name="down" />
+  </button>
+  <nav aria-label="Chapters" id="chapters">
+    <h2>In this tour</h2>
+    <div class="links"></div>
+    <button class="browse" hidden>
+      <TourIcon name="gallery" />
+      View all <span></span> screens
+    </button>
+  </nav>
+</aside>
+<dialog aria-label="App screenshots">
+  <div class="viewer">
+    <div class="bar">
+      <button class="previous" aria-label="Previous screenshot">
+        <TourIcon name="left" />
+      </button>
+      <strong aria-live="polite"></strong>
+      <button class="next" aria-label="Next screenshot">
+        <TourIcon name="right" />
+      </button>
+      <button class="close" autofocus aria-label="Close screenshot">
+        <TourIcon name="close" />
+      </button>
+    </div>
+    <div class="large">
+      <button
+        class="magnify"
+        aria-label="Zoom screenshot"
+        aria-pressed="false"
+      ></button>
+    </div>
+    <p></p>
+  </div>
+</dialog>
+<script>
+  const tour = document.querySelector<HTMLElement>(".tour")!;
+  const contents = tour.querySelector<HTMLElement>(".contents")!;
+  const menu = contents.querySelector<HTMLButtonElement>(".open-index")!;
+  const sections = Array.from(tour.querySelectorAll<HTMLElement>(".chapter"));
+  const list = contents.querySelector(".links")!;
+  const current = menu.querySelector("span")!;
+  const links = sections.map((section) => {
+    const link = document.createElement("a");
+    link.href = "#" + section.id;
+    link.textContent = section.querySelector("h2")!.textContent;
+    list.append(link);
+    return link;
+  });
+  contents.hidden = false;
+  function active() {
+    const offset = menu.offsetHeight + Math.min(136, innerHeight * 0.17);
+    const i = Math.max(
+      0,
+      sections.findLastIndex((e) => e.getBoundingClientRect().top < offset),
+    );
+    const label =
+      sections[0].getBoundingClientRect().top > 0
+        ? "In this tour"
+        : links[i].textContent;
+    if (current.textContent !== label) current.textContent = label;
+    if (links[i].hasAttribute("aria-current")) return;
+    list.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    links[i].setAttribute("aria-current", "location");
+  }
+  active();
+  window.addEventListener("scroll", active, { passive: true });
+  window.addEventListener("resize", active);
+  function setOpen(open: boolean) {
+    menu.setAttribute("aria-expanded", String(open));
+  }
+  menu.onclick = () => setOpen(menu.getAttribute("aria-expanded") !== "true");
+  document.addEventListener("click", (e) => {
+    if (!menu.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  contents.onfocusout = (e) => {
+    if (e.relatedTarget && !contents.contains(e.relatedTarget as Node))
+      setOpen(false);
+  };
+
+  const shots = Array.from(tour.querySelectorAll<HTMLAnchorElement>("a.zoom"));
+  const dialog = tour.querySelector("dialog")!;
+  const browse = contents.querySelector<HTMLButtonElement>(".browse")!;
+  const pane = dialog.querySelector<HTMLElement>(".large")!;
+  const zoom = dialog.querySelector<HTMLButtonElement>(".magnify")!;
+  let index = 0;
+  function show(i: number) {
+    index = (i + shots.length) % shots.length;
+    const link = shots[index];
+    const img = new Image();
+    img.alt = link.querySelector("img")!.alt;
+    img.src = link.href;
+    zoom.replaceChildren(img);
+    zoom.setAttribute("aria-pressed", "false");
+    pane.scrollTo(0, 0);
+    dialog.scrollTop = 0;
+    dialog.querySelector("strong")!.textContent =
+      `${index + 1} / ${shots.length}   ${link.dataset.title}`;
+    dialog.querySelector("p")!.textContent = img.alt;
+    if (!dialog.open) {
+      tour.querySelectorAll("video").forEach((v) => v.pause());
+      dialog.showModal();
+    }
+  }
+  zoom.onclick = (e) => {
+    const box = zoom.getBoundingClientRect();
+    const enlarge = zoom.getAttribute("aria-pressed") === "false";
+    const x = e.detail ? (e.clientX - box.left) / box.width : 0.5;
+    const y = e.detail ? (e.clientY - box.top) / box.height : 0.5;
+    zoom.setAttribute("aria-pressed", String(enlarge));
+    if (enlarge)
+      pane.scrollTo(
+        x * zoom.offsetWidth - pane.clientWidth / 2,
+        y * zoom.offsetHeight - pane.clientHeight / 2,
+      );
+  };
+  shots.forEach((link, i) => {
+    link.onclick = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      show(i);
+    };
+  });
+  if (shots.length < 2) {
+    dialog
+      .querySelectorAll<HTMLButtonElement>(".previous,.next")
+      .forEach((button) => (button.hidden = true));
+  }
+  browse.hidden = shots.length < 2;
+  browse.querySelector("span")!.textContent = String(shots.length);
+  browse.onclick = () => {
+    if (menu.offsetWidth) {
+      setOpen(false);
+      menu.focus();
+    }
+    show(0);
+  };
+  dialog.querySelector<HTMLButtonElement>(".previous")!.onclick = () =>
+    show(index - 1);
+  dialog.querySelector<HTMLButtonElement>(".next")!.onclick = () =>
+    show(index + 1);
+  dialog.querySelector<HTMLButtonElement>(".close")!.onclick = () =>
+    dialog.close();
+  dialog.onclick = (e) => {
+    if (e.target === dialog) dialog.close();
+  };
+  dialog.onkeydown = (e) => {
+    if (e.key === "ArrowRight") show(index + 1);
+    if (e.key === "ArrowLeft") show(index - 1);
+  };
+</script>

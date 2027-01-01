@@ -1,18 +1,14 @@
 ---
-// The shared frame for feature pages. A page supplies its copy as props and
-// its illustrated sections as FeatureSection components. Sections in the
-// default slot sit above the steps and those in `details` sit below them.
-// A PhoneScreens row can follow in the `screens` slot. A PhoneDemo clip
-// can follow the hero in the `demo` slot.
-// See src/pages/paint-estimate-app/quick-estimates.astro for a full example.
 import Base from "./Base.astro";
-import Capture from "../components/Capture.astro";
 import FAQ from "../components/FAQ.astro";
 import ReviewNotes from "../components/ReviewNotes.astro";
-import Steps from "../components/Steps.astro";
 import Stores from "../components/Stores.astro";
+import TourDrawing from "../components/TourDrawing.astro";
+import TourNavigation from "../components/TourNavigation.astro";
+import TourIcon from "../components/TourIcon.astro";
 import { home, origin } from "../config/site.mjs";
 import { features } from "../config/features.mjs";
+import "../styles/tour.css";
 
 const {
   feature,
@@ -20,22 +16,12 @@ const {
   description,
   headline,
   intro,
-  hero,
-  outcomesTitle,
-  outcomes,
-  steps,
-  stepsTitle = "How it works, one step at a time",
-  stepsCapture,
+  drawing,
   questions,
-  related,
-  relatedTitle = "The next part of a better estimate",
-  closing,
   notes,
 } = Astro.props;
 const hub = "Paint Estimate App";
-const others = Object.values(features).filter(
-  (item) => item !== feature && !related.includes(item),
-);
+const others = Object.values(features).filter((item) => item !== feature);
 const structuredData = {
   "@type": ["WebPage", "FAQPage"],
   breadcrumb: {
@@ -59,272 +45,59 @@ const structuredData = {
 ---
 
 <Base {title} {description} {structuredData} customDownload>
-  <div class="feature">
-    <section class="wrap hero">
-      <nav aria-label="Breadcrumb">
-        <ol>
-          <li><a href={home}>{hub}</a></li>
-          <li aria-current="page">{feature.label}</li>
-        </ol>
-      </nav>
-      <div class="grid">
-        <div>
-          <h1>{headline}</h1>
-          <p class="lead">{intro}</p>
-          <div class="actions">
-            <a class="button" href="#download">Get the App</a>
-            <a href="#how-it-works">See how it works</a>
-          </div>
-        </div>
-        <Capture
-          {...hero}
-          priority
-          sizes="(max-width: 26rem) calc(100vw - 40px), 22rem"
-        />
+  <div class="tour">
+    <div class="wrap mast">
+      <div>
+        <a class="back" href={home + "#app-features"}>
+          <TourIcon name="left" />
+          App features
+        </a>
+        <h1>{headline}</h1>
+        <p>{intro}</p>
       </div>
-    </section>
-    <section class="white block">
-      <div class:list={["wrap", "outcomes", { paired: Astro.slots.has("demo") }]}>
-        <h2>{outcomesTitle}</h2>
-        <slot name="demo" />
-        <div class="benefits">
-          {
-            outcomes.map(([name, copy]) => (
-              <div>
-                <h3>{name}</h3>
-                <p>{copy}</p>
-              </div>
-            ))
-          }
-        </div>
-      </div>
-    </section>
-    <slot />
-    <section class="white block" id="how-it-works">
-      <div class="wrap grid how">
-        <div>
-          <h2>{stepsTitle}</h2>
-          <Steps {steps} />
-        </div>
-        <Capture {...stepsCapture} />
-      </div>
-    </section>
-    <slot name="details" />
-    <slot name="screens" />
-    <FAQ id="faq" title="Frequently asked questions" {questions} />
-    <section class="white block">
-      <div class="wrap grid index">
-        <h2>{relatedTitle}</h2>
-        <nav aria-label="Related features">
-          <ul class="related">
-            {
-              related.map(({ label, href }) => (
-                <li>
-                  <a href={href}>{label}</a>
-                </li>
-              ))
-            }
-          </ul>
-          <ul class="others">
-            {
-              others.map(({ label, href }) => (
-                <li>
-                  <a href={href}>{label}</a>
-                </li>
-              ))
-            }
-            <li><a href={home}>Back to the {hub}</a></li>
-          </ul>
+      {drawing && <TourDrawing kind={drawing} />}
+    </div>
+    <div class="wrap spread">
+      <TourNavigation />
+      <article>
+        <slot />
+        <FAQ tour id="faq" title="Common questions" {questions} />
+        <nav class="related" aria-label="More in EstimateSync">
+          <h2>More in EstimateSync</h2>
+          {others.map(({ label, href }) => (
+            <a href={href}>{label}</a>
+          ))}
+          <a href={home}>Back to the {hub}</a>
         </nav>
-      </div>
-    </section>
-    <section id="download" class="dark block" tabindex="-1">
-      <div class="wrap grid closing">
-        <div>
-          <h2>{closing.title}</h2>
-          <slot name="closing" />
-        </div>
-        <Stores placement="feature" />
-      </div>
-    </section>
-    <ReviewNotes {notes} />
+      </article>
+    </div>
   </div>
+  <section id="download" class="dark block" tabindex="-1">
+    <div class="wrap">
+      <div>
+        <h2>EstimateSync for mobile</h2>
+        <p>
+          See the <a href="/docs/guide/project-editor">Project Editor guide</a>{" "}
+          for setup instructions.
+        </p>
+      </div>
+      <Stores placement="feature" />
+    </div>
+  </section>
+  <ReviewNotes {notes} />
 </Base>
 <style>
-  .feature {
-    --space: clamp(40px, 5vw, 64px);
+  #download {
+    padding-block: 48px;
   }
-  .hero {
-    padding-block: 24px var(--space);
+  #download h2 {
+    font-size: clamp(2rem, 3vw, 3rem);
   }
-  .hero nav {
-    font-size: 1rem;
-    margin-bottom: clamp(24px, 3vw, 40px);
-  }
-  .hero ol {
+  #download .wrap {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 4px 12px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .hero li + li {
-    color: var(--muted);
-  }
-  .hero li:first-child::after {
-    content: "/";
-    margin-left: 12px;
-    color: var(--muted);
-  }
-  .hero .grid > div {
-    grid-column: 1/8;
-  }
-  .hero .grid > :global(.capture) {
-    grid-column: 8/-1;
-    justify-self: center;
-  }
-  .hero .grid > :global(.shot img) {
-    width: 22rem;
-  }
-  h1 {
-    font-size: clamp(2.7rem, 5.4vw, 5rem);
-  }
-  .lead {
-    font-size: clamp(1.125rem, 1.5vw, 1.32rem);
-    max-width: 46ch;
-    margin-top: 24px;
-  }
-  .hero .actions {
-    margin-top: 32px;
-  }
-  .outcomes,
-  .benefits {
-    display: grid;
-    gap: 24px;
-  }
-  .outcomes h2 {
-    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
-    max-width: 22ch;
-  }
-  .benefits > div {
-    border-top: 1px solid var(--rule);
-    padding-top: 20px;
-  }
-  .benefits p {
-    margin-top: 8px;
-    max-width: 48ch;
-  }
-  @media (min-width: 46rem) {
-    .benefits {
-      grid-template-columns: repeat(3, 1fr);
-    }
-    .paired {
-      grid-template-columns: 6fr 5fr;
-      gap: 32px 6%;
-    }
-    .paired h2 {
-      align-self: end;
-    }
-    .paired > :global(figure) {
-      grid-column: 2;
-      grid-row: 1/3;
-      align-self: center;
-    }
-    .paired .benefits {
-      grid-template-columns: 1fr;
-      align-self: start;
-    }
-  }
-  .how > div {
-    grid-column: 1/8;
-  }
-  .how h2 {
-    margin-bottom: 32px;
-  }
-  .how > :global(.capture) {
-    grid-column: 8/-1;
-    justify-self: center;
-  }
-  .index {
-    align-items: start;
-  }
-  .index h2 {
-    grid-column: span 4;
-  }
-  .index > :not(h2) {
-    grid-column: 6/-1;
-    margin-top: 0;
-  }
-  .index h2,
-  .feature :global(#faq h2),
-  .how h2,
-  .closing h2 {
-    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
-  }
-  .related,
-  .others {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .related li {
-    border-top: 1px solid var(--rule);
-    max-width: none;
-  }
-  .related a {
-    display: block;
-    padding-block: 20px;
-    font-family: Archivo, sans-serif;
-    font-size: clamp(1.5rem, 2.1vw, 2rem);
-    font-weight: 750;
-    line-height: 1.1;
-    font-variation-settings: "wdth" 82;
-    letter-spacing: -0.04em;
-  }
-  .others {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 28px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-    font-size: 1rem;
-  }
-  .others a {
-    display: block;
-    padding-block: 10px;
-  }
-  .closing > div:first-child {
-    grid-column: 1/7;
-  }
-  .closing > :global(.stores) {
-    grid-column: 7/-1;
-    justify-self: end;
-  }
-  @media (max-width: 30rem) {
-    h1 {
-      font-size: clamp(2.2rem, 11vw, 2.7rem);
-    }
-    .lead {
-      margin-top: 16px;
-    }
-    .hero .actions {
-      margin-top: 24px;
-    }
-    .benefits {
-      gap: 16px;
-    }
-    .benefits > div {
-      padding-top: 16px;
-    }
-  }
-  @media (max-width: 52rem) {
-    .hero .grid > :global(.capture),
-    .how > :global(.capture) {
-      align-self: center;
-    }
-    .index {
-      gap: 24px;
-    }
+    gap: 32px;
   }
 </style>

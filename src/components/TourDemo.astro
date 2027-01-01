@@ -1,0 +1,57 @@
+---
+interface Props {
+  cues: { seconds: number; title: string; text: string }[];
+}
+const { cues } = Astro.props;
+---
+
+<div class="demo">
+  <div>
+    <slot />
+    <div class="cues">
+      {cues.map(({ seconds, title, text }) => (
+        <button disabled data-sec={seconds}>
+          <span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path fill="currentColor" d="M6 4v16l13-8Z" />
+            </svg>
+            {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+          </span>
+          <span>
+            <strong>{title}</strong>
+            {text}
+          </span>
+        </button>
+      ))}
+    </div>
+    <slot name="after" />
+  </div>
+  <slot name="clip" />
+</div>
+<script>
+  for (const demo of document.querySelectorAll(".demo")) {
+    const video = demo.querySelector("video")!;
+    const buttons = Array.from(
+      demo.querySelectorAll<HTMLButtonElement>("[data-sec]"),
+    );
+    for (const button of buttons) {
+      button.disabled = false;
+      button.onclick = () => {
+        const rect = video.getBoundingClientRect();
+        if (rect.top < 64 || rect.bottom > innerHeight)
+          video.scrollIntoView({ block: "center" });
+        video.currentTime = Number(button.dataset.sec);
+        video.play().catch(() => video.focus());
+      };
+    }
+    video.ontimeupdate = () => {
+      const current = buttons.findLast(
+        (b) => Number(b.dataset.sec) <= video.currentTime,
+      );
+      for (const b of buttons) {
+        if (b === current) b.setAttribute("aria-current", "true");
+        else b.removeAttribute("aria-current");
+      }
+    };
+  }
+</script>

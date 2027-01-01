@@ -1,13 +1,13 @@
 # Writing for painting contractors
 
-Write for someone checking a bid on a phone between rooms. Start with the
-decision they face. Name the surface, quantity or scope change and show
+Write for someone checking a bid on a phone between rooms. Choose the
+structure for the page type below. Name the surface or scope and show
 what happens next. For example, “Fill the nail holes before painting.
 That hour of prep goes into the estimate and the crew’s work order.”
 
 Use familiar trade terms, active verbs and sentence case. Keep most
-paragraphs to one or two sentences. Give each heading a useful question
-or outcome. Explain unfamiliar terms at the point of use. Cut generic
+paragraphs to one or two sentences. Use headings a painter can scan.
+Explain unfamiliar terms at the point of use. Cut generic
 praise, repeated calls to action and claims of being the best.
 
 ## Choose the right story
@@ -24,9 +24,9 @@ praise, repeated calls to action and claims of being the best.
   estimate, a revision changes scope, a deposit changes the balance or
   permissions affect a handoff. Distinguish recording a check from
   collecting a payment.
-- **Feature pages** answer one narrower question about the job. Start
-  with a decision a painter faces, work through one example and show the
-  result. Keep the focus on painters throughout.
+- **Feature pages** are [guided tours of the app](FEATURE-TOURS.md).
+  Show the screens, settings, calculations and exceptions. Use the feature
+  name and descriptive chapter titles. Keep the examples and media together.
 - **Articles** teach a method the reader can use. Retain bylines, dates,
   citations, worked examples and tools. Put the diagram by the calculation.
   Link to the relevant product step or sample when it helps check the work.
@@ -36,24 +36,33 @@ praise, repeated calls to action and claims of being the best.
 - **Our Story** uses verified details about the painter, the developer and
   how the spreadsheet became a mobile workflow. Use approved photos only.
 
-## Edit a feature page
+## Edit a product page
 
+Build the page around one buying question a painter would ask. Start with
+the situation on site, work through one example and show the outcome.
 Aim for 250–500 words and three or four short sections in the main story.
 These are starting points. Keep a longer explanation when cutting it would
-hide a cost, exception or important step. Articles and Help have their own
-pace. A single strong demonstration often does the work of several sections.
+hide a cost, exception or important step. A single strong demonstration
+often does the work of several sections.
 
 Number steps only when order matters. Use the FAQ for questions the
-example leaves open. The current feature layout expects outcomes,
-steps and a visible FAQ that also feeds structured data. If the story has
-no sequence or open questions, consider an existing product section before
-stretching the story to fit. Keep required layout fields and tests intact.
+example leaves open. Give each heading a useful question or outcome.
+For example, “What will a second coat add to the bid?” gives the painter
+a reason to check the numbers.
 
-### Examples of an edit
+## Edit a feature tour
 
-- **Headline.** “Flexible pricing for every job” could describe any trade.
-  “What will a second coat add to the bid?” gives the painter a reason
-  to check the numbers.
+Follow [the feature template](FEATURE-TOURS.md). Shorten individual
+explanations by cutting repeated introductions and sales copy. Keep the
+controls, details and exceptions that make the feature understandable.
+Use as many chapters as the feature needs. Put the app's wording next to
+the screen so a reader can find each field.
+
+## Editing examples
+
+- **Chapter title.** “Production rate and area” names both settings the
+  recording demonstrates. “Flexible pricing for every job” gives no clue
+  which controls appear there.
 - **Explanation.** Replace “Easily adjust paint quantities to match your
   purchasing needs” with “The walls take 3.4 gallons. If you buy four,
   include all four in the bid.” The second version gives a decision and

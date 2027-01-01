@@ -22,6 +22,15 @@ and [DESIGN.txt](DESIGN.txt) for past decisions and review notes.
   Pair a diagram with its explanation or calculation in reading order.
   Keep essential information readable without the illustration.
 
+## Feature tours
+
+Use [the feature tour template](FEATURE-TOURS.md). Keep the continuous
+reading column, chapter index, keyed editor screen and shared viewer.
+Compare the page to Quick Estimates and Custom Line Items on desktop and
+mobile. Check each label against the actual control, including when the
+labels move below the screenshot. Keep screenshots in the chapter even
+when they can also be browsed in the viewer.
+
 ## Fit the layout to the evidence
 
 Choose a visual that makes the decision clear. Try a calculation
@@ -88,8 +97,9 @@ same privacy and accuracy checks to every frame, the poster and audio.
 Keep the reviewed MP4 and its poster together in `public/video`. Pass the
 actual dimensions, a descriptive label and a caption explaining the
 outcome. Check poster and clip framing, keyboard play and pause, muted
-playback, reduced motion, loading near the viewport and the no-script
-fallback. Explain the result in text even when the clip never plays.
+playback, reduced motion and any timestamp controls. The native player
+waits for a reader to start it and works without scripts. Explain the
+result in text even when the clip never plays.
 
 ## Review every visual edit twice
 

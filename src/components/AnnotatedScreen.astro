@@ -1,0 +1,69 @@
+---
+import Capture from "./Capture.astro";
+import type { captures } from "../config/captures.mjs";
+
+interface Props {
+  image: (typeof captures)[keyof typeof captures];
+  title: string;
+  fields: { at: number; label: string; text: string }[];
+}
+const { image, title, fields } = Astro.props;
+const key = (i: number) => String.fromCharCode(65 + i);
+---
+
+<div class="plate">
+  <Capture
+    {image}
+    tourTitle={title}
+    sizes="(max-width: 24rem) 80vw, 340px"
+    priority
+  >
+    <Fragment slot="pins">
+      {fields.map(({ at }, i) => (
+        <b class="pin" aria-hidden="true" style={{ top: at + "%" }}>
+          {key(i)}
+        </b>
+      ))}
+    </Fragment>
+  </Capture>
+  <svg aria-hidden="true" class="guides">
+    {fields.map(() => (
+      <path />
+    ))}
+  </svg>
+  <div class="keys">
+    {fields.map(({ label, text }, i) => (
+      <div>
+        <h3>
+          <b aria-hidden="true">{key(i)}</b>
+          {label}
+        </h3>
+        <p>{text}</p>
+      </div>
+    ))}
+  </div>
+</div>
+<script>
+  for (const plate of document.querySelectorAll<HTMLElement>(".plate")) {
+    const guide = plate.querySelector<SVGSVGElement>(".guides")!;
+    const pins = plate.querySelectorAll(".pin");
+    const headings = plate.querySelectorAll(".keys h3");
+    function draw() {
+      const box = guide.getBoundingClientRect();
+      if (!box.width) return;
+      guide.querySelectorAll("path").forEach((path, i) => {
+        const pin = pins[i].getBoundingClientRect(),
+          label = headings[i].getBoundingClientRect();
+        const x = pin.right - box.left,
+          y = pin.top + pin.height / 2 - box.top;
+        const end = label.left - box.left - 12,
+          mid = label.top + label.height / 2 - box.top;
+        path.setAttribute("d", `M${x} ${y} h4 L${end - 8} ${mid} H${end}`);
+      });
+    }
+    const observer = new ResizeObserver(draw);
+    observer.observe(plate);
+    observer.observe(guide);
+    headings.forEach((h) => observer.observe(h));
+  }
+</script>

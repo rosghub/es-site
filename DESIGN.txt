@@ -699,3 +699,39 @@ Known limits: the new stills are 540 pixels wide at most, so they look
 slightly soft on dense screens. The five posters load with the page. No
 capture shows the painting method menu open. Physical phones and other
 browsers were not tested.
+
+Feature tours for Quick Estimates and Custom Line Items & Production Rates
+
+Pass 1
+A short product story with most clips inside FAQ answers makes a quick
+first read. It hides the differences between item types and gives a painter
+no overview of the settings. Use a feature tour instead. Keep the resource
+pages' continuous reading order, widen it for side-by-side comparisons and
+put chapter links in the margin. On phones the links become a compact menu.
+Keep the common site header, download and footer.
+
+Use an Archivo feature name, Commissioner for descriptions, paper #faf8f4,
+white #ffffff, ink #1e2d4a, muted #4e5f7a, gold #f5a623 for the active chapter
+and keys, teal #1a9e8f for drawings. Leave more space between chapters than
+between fields. Open with a labeled screen. A painter can locate setup and
+repairs on the room editor or compare coats and rates on the ceiling item.
+Use both walkthrough plans for the two passes and a table for the bedroom
+comparison. Keep captures by the corresponding text with a separate larger
+view. Give the bathroom and foyer recordings named playback points.
+
+Pass 2
+Reviewed both Astro tours and the gallery in Chrome at 320, 390, 768 and
+1440 CSS pixels, also with doubled text. Compared the two examples with
+Estimating and the resource article. The index lets readers stay in one
+continuous guide while inspecting the screens. Each tour retains its
+own reading order, six or ten screenshots and one or five clips.
+
+At 320px with enlarged text the longer title broke words apart. Sized the
+display type to fit. Changed the first mobile index label to avoid repeating
+the first chapter. Aligned the coverage caption directly below its screen
+and reserved the desktop index column while navigation initializes. The
+retest showed no sideways page overflow. Checked touch emulation, keyboard
+focus, menu and Escape, chapter links, larger images, arrow keys, zoom,
+playback from timestamps and FAQ. Clips wait for an explicit action.
+With scripts disabled the chapter text, full-size links and native players
+remain available. Physical devices and other browsers were not tested.

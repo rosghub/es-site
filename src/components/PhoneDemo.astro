@@ -1,125 +1,41 @@
 ---
-// A phone demo clip in the same rounded card as a capture. Pass src, poster,
-// width, height, label and caption. Autoplay stays muted. Reduced motion
-// keeps the poster up until the reader presses play. Below the fold, the
-// file waits until the card is near the viewport. A clip pauses once it is
-// scrolled away and resumes in view, unless the reader paused it.
-const {
-  src,
-  poster,
-  width,
-  height,
-  label,
-  caption,
-  note,
-} = Astro.props;
-const captionId = src.split("/").pop().replace(/\W/g, "-") + "-caption";
-const player = { poster, width, height, "aria-label": label, preload: "none" };
+interface Props {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  label: string;
+  caption: string;
+}
+const { src, poster, width, height, label, caption } = Astro.props;
 ---
 
-<figure class="card">
+<figure class="movie">
   <video
-    {...player}
-    hidden
+    {src}
+    {poster}
+    {width}
+    {height}
+    controls
     muted
-    loop
     playsinline
-    data-demo
-    data-src={src}
-    style={`aspect-ratio: ${width} / ${height}`}
+    preload="none"
+    aria-label={label}
   ></video>
-  <noscript>
-    <video {...player} controls playsinline src={src}></video>
-  </noscript>
-  <button
-    type="button"
-    class="button play"
-    data-demo-play
-    aria-describedby={captionId}
-    hidden
-  >Play demo</button>
-  <figcaption>
-    <span id={captionId}>{caption}</span>
-    {note && <p>{note}</p>}
-  </figcaption>
+  <figcaption>{caption}</figcaption>
 </figure>
 <script>
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-  for (const video of document.querySelectorAll<HTMLVideoElement>("video[data-demo]")) {
-    const button = video.parentElement?.querySelector<HTMLButtonElement>("[data-demo-play]");
-    const file = video.dataset.src;
-    if (!button || !file) continue;
-
-    const updateLabel = () => {
-      button.textContent = video.paused ? "Play demo" : "Pause demo";
-    };
-    const start = () => {
-      if (!video.src) video.src = file;
-      video.muted = true;
-      video.play().catch(updateLabel);
-    };
-
-    video.addEventListener("play", updateLabel);
-    video.addEventListener("pause", updateLabel);
-    video.hidden = false;
-    button.hidden = false;
-
-    let held = false;
-    const watch = new IntersectionObserver(
-      (entries) => {
-        if (!entries[entries.length - 1].isIntersecting) video.pause();
-        else if (!motionQuery.matches && !held) start();
-      },
-      { rootMargin: "160px" },
+  const clips = document.querySelectorAll<HTMLVideoElement>(".movie video");
+  const pauseOffscreen = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (!entry.isIntersecting) (entry.target as HTMLVideoElement).pause();
+  });
+  for (const clip of clips) {
+    pauseOffscreen.observe(clip);
+    clip.addEventListener("play", () =>
+      clips.forEach((other) => {
+        if (other !== clip) other.pause();
+      }),
     );
-    watch.observe(video);
-
-    button.addEventListener("click", () => {
-      held = !video.paused;
-      if (held) video.pause();
-      else start();
-    });
-    motionQuery.addEventListener("change", () => {
-      if (motionQuery.matches) video.pause();
-    });
   }
 </script>
-<style>
-  .card {
-    display: grid;
-    justify-items: center;
-    gap: 16px;
-    width: min(100%, 22rem);
-    margin-inline: auto;
-  }
-  video, noscript {
-    max-width: 18rem;
-    width: 100%;
-  }
-  video {
-    display: block;
-    height: auto;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    background: white;
-  }
-  .play {
-    font: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-    padding-block: 10px;
-    border: 0;
-  }
-  figcaption {
-    max-width: 36ch;
-    text-align: center;
-    text-wrap: balance;
-    font-weight: 650;
-  }
-  figcaption p {
-    margin-top: 4px;
-    font-size: 1rem;
-    font-weight: 400;
-  }
-</style>
