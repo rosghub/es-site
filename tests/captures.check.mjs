@@ -70,15 +70,14 @@ const placements = {
   ],
   "paint-estimate-app/estimate-checks": [
     [
-      "missingHeight",
-      "heightField",
-      "demoCameraMeasuring",
-      "measuredRoom",
-      "demoRoomSummary",
+      "demoMissingWidth",
+      "demoRoomListWarning",
+      "demoMissingWidth",
+      "demoCeilingWarning",
       "livingRoom",
-      "demoRepairsAndPainting",
+      "demoRepairItemEditor",
     ],
-    4,
+    2,
   ],
   "paint-estimate-app/production-rate-calculations": [
     [

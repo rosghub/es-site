@@ -76,8 +76,7 @@ const demos = (href) =>
 for (const { href } of published)
   test("demo clips on " + href + " wait for playback and stay accessible", () => {
     const figures = demos(href);
-    if (href.endsWith("/estimate-checks")) assert.equal(figures.length, 0);
-    else assert.ok(figures.length > 0);
+    assert.ok(figures.length > 0);
     const ids = new Set();
     for (const figure of figures) {
       const video = figure.match(/<video\b[^>]*\bdata-demo\b[^>]*>/)[0];

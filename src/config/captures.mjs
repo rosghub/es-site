@@ -164,22 +164,28 @@ export const captures = {
     "EstimateSync card for Version 1 of a sent estimate, marked Current, with a $5,972 total and Revise and Sold buttons.",
     true,
   ),
-  demoCameraMeasuring: shot(
-    "demo-camera-measuring",
+  demoRoomListWarning: shot(
+    "demo-room-list-warning",
     1080,
-    2136,
-    "EstimateSync measuring screen. Length is 14 ft 3 in, Width is 16 ft 0 in and Height is 8 ft 0 in. The camera view shows a 9 ft 4 in reading on a wall grid.",
+    2280,
+    "EstimateSync Rooms list. Bedroom shows 2.7 days and $1,812. Bathroom shows a warning triangle, 0.7 days and $445.",
   ),
-  demoRoomSummary: shot(
-    "demo-room-summary",
-    473,
-    958,
-    "EstimateSync Rooms list for four rooms: Side Porch, Entry Portico, Dining Room and Dining Room 4. The job total reads 5.7 days, $1,121 materials and $3,452.",
+  demoMissingWidth: shot(
+    "demo-missing-width",
+    1080,
+    2280,
+    "EstimateSync Bathroom editor. Length is 8 ft, Width is 0 ft and Height is 8 ft. The Ceiling line under Painting shows a warning.",
   ),
-  demoRepairsAndPainting: shot(
-    "demo-repairs-and-painting",
-    473,
-    958,
-    "EstimateSync Primary Bedroom editor, 23 by 10 by 9 feet. Repairs list Surface Prep at 0.8 hours and $55. Painting lists walls, ceiling and baseboards on separate lines.",
+  demoCeilingWarning: shot(
+    "demo-ceiling-warning",
+    1080,
+    2280,
+    "EstimateSync Bathroom summary reading 8 by 0 by 8 feet. Ceiling is 0 ft² and Walls are 128 ft². The Ceiling line shows a warning.",
+  ),
+  demoRepairItemEditor: shot(
+    "demo-repair-item-editor",
+    1080,
+    2280,
+    "EstimateSync Bedroom repair editor for Setup, prep and clean up. The item is a flat rate, Included, with 2 hours and $20 in materials.",
   ),
 };

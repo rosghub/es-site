@@ -3,6 +3,7 @@ import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
 import JobPhoto from "../../components/JobPhoto.astro";
+import PhoneDemo from "../../components/PhoneDemo.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
 import { home } from "../../config/site.mjs";
@@ -17,15 +18,15 @@ const page = {
   intro:
     "Review the rooms, surfaces and incomplete items while you can still measure. Then check labor, repairs and pricing before the customer sees the estimate.",
   hero: {
-    image: captures.missingHeight,
-    takeaway: "The living room still has a height of 0 ft.",
+    image: captures.demoMissingWidth,
+    takeaway: "The Bathroom Width field reads 0 ft.",
     note: "Displayed amounts are interface examples, not suggested prices.",
   },
   outcomesTitle: "See which rooms and surfaces need attention",
   outcomes: [
     [
       "Spot a missing dimension",
-      "A height of 0 ft stays on the room, so the walls cannot hide behind a plausible total.",
+      "A width or height of 0 ft stays on the room, so a blank measurement cannot hide behind a plausible total.",
     ],
     [
       "Finish incomplete items",
@@ -44,7 +45,7 @@ const page = {
     ],
     [
       "Complete the measurements",
-      "Return to any room that still shows a missing height or another blank dimension.",
+      "Return to any room that still shows a missing width or height.",
     ],
     [
       "Finish or exclude each item",
@@ -52,7 +53,7 @@ const page = {
     ],
     [
       "Preview the customer view",
-      "Open Review and confirm that the written scope and the price describe the same work.",
+      "Open Review. The preview warns that incomplete items will be hidden when sending.",
     ],
   ],
   stepsCapture: {
@@ -63,11 +64,11 @@ const page = {
   questions: [
     [
       "Which missing measurements get flagged?",
-      "Missing required inputs trigger warnings until you complete the fields. The living room on this page shows a height of 0 ft, so the walls still need that measurement.",
+      "A width or height left at 0 ft stays on the room. On this page the Bathroom width reads 0 ft, the ceiling stays at 0 ft², and the Ceiling line shows a warning.",
     ],
     [
       "What happens if an item is incomplete when I send?",
-      "Complete each included item first, or mark an excluded painting item Not Included. Check the current preview and Send screen before you send.",
+      "The customer preview warns that incomplete items will be hidden when sending. Complete each included item first, or mark an excluded painting item Not Included.",
     ],
     [
       "Do complete dimensions guarantee the estimate is accurate?",
@@ -85,10 +86,6 @@ const page = {
   relatedTitle: "Related features",
   closing: { title: "Review a practice estimate before you send" },
   notes: [
-    [
-      "VERIFY: incomplete items when sending",
-      "The review describes a preview warning that incomplete items will be hidden when sending. Help pages say missing required inputs trigger warnings. Confirm the current preview warning and whether those items are hidden from the customer.",
-    ],
     [
       "VERIFY: send-block",
       "Do not imply that Send is blocked. Confirm whether Send stays available while a required dimension or item is incomplete.",
@@ -142,10 +139,6 @@ const page = {
       "Related cards and the preview-and-send link point at the other draft pages. Those routes 404 on this preview until the four PRs merge.",
     ],
     [
-      "MEDIA NEEDED: incomplete-item warnings",
-      "Need a fictional Review capture showing warning icons beside incomplete ceiling, walls or baseboards, with no company branding, location or customer details.",
-    ],
-    [
       "MEDIA NEEDED: Pricing screen",
       "Need a fictional Pricing screen showing time, labor, materials, gross profit and margin, with no real labor rate or markup.",
     ],
@@ -157,10 +150,6 @@ const page = {
       "MEDIA NEEDED: on-site review photo",
       "The supplied exterior painter photo shows a shirt graphic. It was left off until a photo without branding is available.",
     ],
-    [
-      "MEDIA NEEDED: live estimate preview",
-      "Need a fictional Review preview of the customer estimate, with no client name, email, phone or signature.",
-    ],
   ],
 };
 ---
@@ -168,15 +157,20 @@ const page = {
 <Feature {...page}>
   <FeatureSection
     id="missing-height"
-    title="A missing height leaves your walls without an area"
+    title="A missing width or height leaves an area empty"
   >
     <p>
-      You wrote down 23 by 10 feet. That is enough to talk about the ceiling.
-      Without the height, the walls still have no area.
+      The Rooms list flags the Bathroom. Open it before you treat the job
+      total as finished.
     </p>
     <p>
-      In this living room the Height field reads 0 ft. Enter the measurement
-      before you treat the room total as finished.
+      In this bathroom the Width field reads 0 ft. Length and height are
+      already 8 ft, so the walls still show 128 ft². The ceiling stays at
+      0 ft², and the Ceiling line shows a warning.
+    </p>
+    <p>
+      A missing width or height can leave an area empty. Enter the
+      measurement before you send.
     </p>
     <p>
       <a href="#download">Get the App</a> and try the same check on a practice
@@ -190,18 +184,20 @@ const page = {
         alt="Empty living room with painted walls, ceiling, trim and windows."
       />
       <Capture
-        image={captures.heightField}
-        takeaway="The Height field still shows 0 ft."
+        image={captures.demoRoomListWarning}
+        takeaway="The Rooms list shows a warning on the Bathroom."
+        note="Displayed amounts are interface examples, not suggested prices."
       />
       <Capture
-        image={captures.demoCameraMeasuring}
-        takeaway="The measuring screen records length, width and height."
+        image={captures.demoMissingWidth}
+        takeaway="The Bathroom Width field reads 0 ft."
+        note="Displayed amounts are interface examples, not suggested prices."
       />
-      <Capture takeaway="Incomplete items show a warning in Review.">
-        Fictional Review list with warning icons beside incomplete ceiling,
-        walls or baseboards. No company branding, location or customer
-        details.
-      </Capture>
+      <Capture
+        image={captures.demoCeilingWarning}
+        takeaway="The Ceiling line shows a warning, and the ceiling reads 0 ft²."
+        note="Displayed amounts are interface examples, not suggested prices."
+      />
     </div>
   </FeatureSection>
   <FeatureSection
@@ -210,8 +206,9 @@ const page = {
     title="Add the measurement and check the room areas"
   >
     <p>
-      Once the height is 9 ft, the same living room shows 230 ft² of ceiling
-      and 594 ft² of walls. The painting lines can now follow those areas.
+      The Rooms list flags Room 1. The room then opens with length and
+      width at 0 ft. After those fields read 12 ft and 14 ft, the room
+      reads 12 by 14 by 8 feet.
     </p>
     <p>
       If a large room still shows surprisingly little time, open the room
@@ -224,9 +221,13 @@ const page = {
       > first, then come back to this review.
     </p>
     <div slot="visual" class="stack">
-      <Capture
-        image={captures.measuredRoom}
-        takeaway="The 9 ft height brings the ceiling and walls into the room."
+      <PhoneDemo
+        src="/video/estimate-checks-enter-room-dimensions.mp4"
+        poster="/video/estimate-checks-enter-room-dimensions-poster.jpg"
+        width={540}
+        height={1140}
+        label="EstimateSync demo. The Rooms list flags Room 1, then the room opens with length and width at 0 ft. Length becomes 12 ft and width becomes 14 ft, and the room reads 12 by 14 by 8 feet."
+        caption="The flagged room starts with length and width at 0 ft, then reads 12 by 14 by 8 feet."
         note="Displayed amounts are interface examples, not suggested prices."
       />
       <JobPhoto
@@ -234,11 +235,6 @@ const page = {
         width={1200}
         height={698}
         alt="Open living and dining room with columns, windows, walls and a finished ceiling."
-      />
-      <Capture
-        image={captures.demoRoomSummary}
-        takeaway="The Rooms list shows time, materials and totals for each room."
-        note="Displayed amounts are interface examples, not suggested prices."
       />
     </div>
   </FeatureSection>
@@ -260,7 +256,7 @@ const page = {
       </p>
       <p>
         <a href="#download">Get the App</a> and walk a fictional room from a
-        blank height to a finished total.
+        blank width to a finished total.
       </p>
       <div slot="visual" class="stack">
         <Capture
@@ -283,28 +279,44 @@ const page = {
     >
       <p>
         Add prep and drywall repairs from the repair catalog as separate lines.
-        Review any Price per sq ft line alongside items priced by production
-        rate.
+        Setup, prep and clean up opens as its own flat-rate item. Review any
+        Price per sq ft line alongside items priced by production rate.
       </p>
       <p>
         If a painting surface is intentionally out of scope, mark it Not
         Included. Repair and prep items stay on their own lines.
       </p>
       <p>
-        Then open Review and <a href={home + "/estimates-invoices"}
+        Then open Review. The customer preview warns that incomplete items
+        will be hidden when sending. You can also
+        <a href={home + "/estimates-invoices"}
           >preview and send your painting estimate</a
         >.
       </p>
       <div slot="visual" class="stack">
-        <Capture
-          image={captures.demoRepairsAndPainting}
-          takeaway="Repairs and painting stay on separate lines in the room."
+        <PhoneDemo
+          src="/video/estimate-checks-repair-catalog.mp4"
+          poster="/video/estimate-checks-repair-catalog-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The Add Repair Item catalog lists area, length and wall repairs, then Setup, prep and clean up opens as a flat-rate item with 2 hours and $20 in materials."
+          caption="The repair catalog lists wall repairs, then Setup, prep and clean up opens."
           note="Displayed amounts are interface examples, not suggested prices."
         />
-        <Capture takeaway="Preview the estimate as the customer will see it.">
-          Fictional Review preview of the customer estimate, with no client
-          name, email, phone or signature.
-        </Capture>
+        <Capture
+          image={captures.demoRepairItemEditor}
+          takeaway="Setup, prep and clean up is a flat-rate item with 2 hours and $20 in materials."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
+        <PhoneDemo
+          src="/video/estimate-checks-incomplete-warning.mp4"
+          poster="/video/estimate-checks-incomplete-warning-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The customer preview shows the banner Incomplete items will be hidden when sending, then the Bathroom painting line shows a warning above the estimate total."
+          caption="The preview banner reads Incomplete items will be hidden when sending, and the Bathroom painting line shows a warning."
+          note="Displayed amounts are interface examples, not suggested prices."
+        />
       </div>
     </FeatureSection>
     <section class="block" id="mixed-scope">
@@ -347,7 +359,8 @@ const page = {
     min-width: 0;
   }
   .stack :global(.capture),
-  .stack :global(.shot img) {
+  .stack :global(.shot img),
+  .stack :global(.card) {
     max-width: 100%;
   }
   .stack :global(.portrait) {

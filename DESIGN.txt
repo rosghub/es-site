@@ -797,3 +797,34 @@ no feature caption. The warning slot is still a described placeholder.
 Tab reaches Get the App, FAQ and related cards with a visible outline.
 At 1440 with text at 200%, the shared download form still overlaps the
 closing copy. Physical phones and other browsers were not tested.
+
+Catch missing items before you send • real check screens and clips
+
+Pass 1. A painter reviewing a room needs to see which room is flagged,
+the blank dimension, the warning on the line, and the preview banner.
+Compare
+  A keep the living-room height screens and add every new still and clip
+    under them
+  B replace the stand-in measuring, room-list and repair screens with the
+    new footage, and keep one job photo in each room section
+Choose B. The new screens show a Bathroom width of 0 ft, so the copy
+names a missing width or height and describes the ceiling at 0 ft². The
+walls on that screen still show an area, so the page does not say the
+walls are empty. The dimensions clip opens on Room Defaults with production
+rates, so those opening frames stay unpublished and the poster is the
+Rooms list that follows. The repair clip already opens the prep item, and the editor
+still stays so the hours and materials can be read. Pricing stays a
+described slot because the available footage shows private rates. Job
+photos keep alt text and no feature caption.
+
+Pass 2. Checked the built page at 320, 390, 768 and 1440 CSS pixels, plus
+320 and 1440 with text at 200%. The Bathroom width screen, room-list
+warning, ceiling warning, dimension clip, repair catalog, repair editor
+and preview banner stay inside the column. No sideways scroll. Captions
+describe the screen. Job photos keep alt text and no feature caption.
+Tab reaches each Play demo button, FAQ and related cards with a visible
+outline. Play and pause work, playback stays muted, and reduced motion
+keeps the poster until Play. Pricing and the painting item editor stay
+described slots. At 1440 with text at 200%, the shared download form
+still overlaps the closing copy. Physical phones and other browsers were
+not tested.
