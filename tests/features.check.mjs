@@ -15,16 +15,23 @@ const decode = (html) =>
     .replaceAll("&#39;", "'")
     .replace(/\s+/g, " ")
     .trim();
-const published = Object.values(features).filter((f) => f.summary);
+const published = Object.values(features).filter((f) => f.homeLink);
 
-test("home lists each finished feature page", () => {
+test("home links to each tour once, beside the work it explains", () => {
   assert.ok(published.length > 0);
-  const list = page(home).split('id="app-features"')[1].split("</section>")[0];
-  for (const { label, href, summary } of published) {
+  const main = page(home).split("<main")[1].split("</main>")[0];
+  const steps = main.split('id="app-features"')[1].split("</section>")[0];
+  const pricing = main.split('id="estimating-app"')[1].split("</section>")[0];
+  assert.match(steps, /href="\/paint-estimate-app\/estimating"/);
+  assert.ok(pricing.includes('href="' + features.calculations.href + '"'));
+
+  const links = [...main.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+  for (const { href, homeLink } of published) {
     assert.ok(existsSync("dist" + href + ".html"), href);
-    assert.ok(list.includes('href="' + href + '"'), href);
-    assert.ok(decode(list).includes(label), label);
-    assert.ok(decode(list).includes(summary), href);
+    const matches = links.filter(([, url]) => url === href);
+    assert.equal(matches.length, 1, href);
+    assert.ok(!steps.includes(matches[0][0]), href);
+    assert.ok(decode(matches[0][2]).includes(homeLink), homeLink);
   }
 });
 
@@ -52,7 +59,8 @@ for (const { label, href } of published)
     );
 
     const main = html.split("<main")[1].split("</main>")[0];
-    assert.ok(main.split('href="' + home + '"').length > 2, "links to home");
+    assert.ok(main.includes('href="' + home + '#app-features"'));
+    assert.ok(main.includes('href="' + home + '"'));
     for (const other of Object.values(features))
       if (other.label !== label)
         assert.ok(main.includes('href="' + other.href + '"'), other.label);
@@ -60,49 +68,63 @@ for (const { label, href } of published)
       assert.ok(!html.includes('id="review-notes"'));
   });
 
-test("the preview gallery demonstrates optional review notes", {
-  skip: ["staging", "production"].includes(process.env.SITE_MODE),
-}, () => {
-  assert.ok(page("/gallery").includes('id="review-notes"'));
-});
+test(
+  "the preview gallery demonstrates optional review notes",
+  {
+    skip: ["staging", "production"].includes(process.env.SITE_MODE),
+  },
+  () => {
+    assert.ok(page("/gallery").includes('id="review-notes"'));
+  },
+);
 
-// Every clip on a feature page, with the markup PhoneDemo gives it.
-const demos = (href) =>
-  page(href)
-    .split(/<figure\b/)
-    .filter((figure) => figure.includes("data-demo-play"))
-    .map((figure) => figure.split("</figure>")[0]);
+for (const { href } of published) {
+  test("tour chapters and full-size screenshots on " + href, () => {
+    const html = page(href);
+    const chapters = [
+      ...html.matchAll(
+        /<section class="chapter(?: faq)?" id="([^"]+)".*?<h2[^>]*>([^<]+)<\/h2>/g,
+      ),
+    ];
+    assert.ok(chapters.length >= 2);
+    const ids = chapters.map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.equal(ids.at(-1), "faq");
+    assert.match(html, /aria-controls="chapters"/);
+    assert.match(html, /<dialog aria-label="App screenshots"/);
+    const opening = html.split('class="chapter"')[1].split("</section>")[0];
+    assert.match(opening, /class="plate"/);
+    const pins = [...opening.matchAll(/class="pin"[^>]*>([A-Z])</g)].map(
+      (m) => m[1],
+    );
+    assert.ok(pins.length >= 2);
+    assert.deepEqual(
+      pins,
+      [...opening.matchAll(/<h3><b[^>]*>([A-Z])</g)].map((m) => m[1]),
+    );
+    const zooms = [
+      ...html.matchAll(/class="zoom" href="([^"]+)"[^>]*><img src="([^"]+)"/g),
+    ];
+    assert.equal(zooms.length, html.match(/<img src="\/captures\//g).length);
+    for (const [, full, src] of zooms) assert.equal(full, src);
+  });
 
-for (const { href } of published)
-  test("demo clips on " + href + " wait for playback and stay accessible", () => {
-    const figures = demos(href);
-    assert.ok(figures.length > 0);
-    const ids = new Set();
-    for (const figure of figures) {
-      const video = figure.match(/<video\b[^>]*\bdata-demo\b[^>]*>/)[0];
-      const file = video.match(/data-src="([^"]+\.mp4)"/)[1];
-      assert.doesNotMatch(video, /\s(?:src=|autoplay\b)/, file);
+  test("native on-demand demos on " + href, () => {
+    for (const [video] of page(href).matchAll(/<video\b[^>]*>/g)) {
+      const file = video.match(/ src="([^"]+\.mp4)"/)[1];
+      assert.doesNotMatch(video, /\bautoplay\b/, file);
+      assert.match(video, /\bcontrols\b/, file);
       assert.match(video, /preload="none"/, file);
       assert.match(video, /\smuted\b/, file);
       assert.match(video, /\splaysinline\b/, file);
       assert.match(video, /width="\d+" height="\d+"/, file);
       assert.ok(video.match(/aria-label="([^"]+)"/)[1].length > 40, file);
-      const poster = video.match(/poster="([^"]+)"/)[1];
+      const poster = video.match(/poster="([^"]+\.jpg)"/)[1];
       for (const asset of [file, poster])
         assert.ok(existsSync("dist" + asset), asset);
-
-      const button = figure.match(/<button\b[^>]*data-demo-play[^>]*>/)[0];
-      const id = button.match(/aria-describedby="([^"]+)"/)[1];
-      assert.ok(!ids.has(id), id);
-      ids.add(id);
-      assert.ok(figure.includes('id="' + id + '"'), id);
-
-      const fallback = figure.match(/<noscript>\s*(<video\b[^>]*>)/)[1];
-      assert.match(fallback, /\scontrols\b/, file);
-      assert.doesNotMatch(fallback, /\sautoplay\b/, file);
-      assert.ok(fallback.includes('src="' + file + '"'), file);
     }
   });
+}
 
 test("every published clip and poster is used on a feature page", () => {
   const used = published.map(({ href }) => page(href)).join("");
@@ -111,29 +133,44 @@ test("every published clip and poster is used on a feature page", () => {
 });
 
 for (const { href } of published)
-  test("feature page " + href + " uses the shared frame and store actions", () => {
-    const html = page(href);
-    assert.equal(html.match(/id="download"/g).length, 1);
-    assert.equal(html.match(/class="stores"/g).length, 1);
-    assert.equal(html.match(/id="how-it-works"/g).length, 1);
-    assert.equal(html.match(/id="ios-signup"/g)?.length ?? 0, iosAvailable ? 0 : 1);
-    assert.ok(decode(html).includes(tryApp()));
-    assert.doesNotMatch(html, /TestFlight/i);
-    assert.doesNotMatch(html, /<!--\s*\[?(?:VERIFY|OWNER)/);
-    for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
-      assert.ok(html.includes('id="' + id + '"'), id);
-  });
+  test(
+    "feature page " + href + " uses the shared frame and store actions",
+    () => {
+      const html = page(href);
+      assert.equal(html.match(/id="download"/g).length, 1);
+      assert.equal(html.match(/class="stores"/g).length, 1);
+      assert.equal(
+        html.match(/id="ios-signup"/g)?.length ?? 0,
+        iosAvailable ? 0 : 1,
+      );
+      assert.ok(decode(html).includes(tryApp()));
+      assert.doesNotMatch(html, /TestFlight/i);
+      assert.doesNotMatch(html, /<!--\s*\[?(?:VERIFY|OWNER)/);
+      for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
+        assert.ok(html.includes('id="' + id + '"'), id);
+    },
+  );
 
 test("line item page matches the app's painting and repair methods", () => {
   const html = page(features.calculations.href);
-  const section = (id) => html.split('id="' + id + '"')[1].split("</section>")[0];
+  const section = (id) =>
+    html.split('id="' + id + '"')[1].split("</section>")[0];
   const methods = section("pricing-methods");
-  assert.match(decode(methods), /Walls and ceilings: Area per hour or Price per sq ft/);
-  assert.match(decode(methods), /Any painting item: Flat rate or Time and materials/);
+  assert.match(
+    methods,
+    /Walls and ceilings<\/th>\s*<td[^>]*>Area per hour or Price per sq ft/,
+  );
+  assert.match(
+    methods,
+    /Any painting item<\/th>\s*<td[^>]*>Flat rate or Time and materials/,
+  );
   // The five-type menu belongs to repairs, so it can't illustrate painting.
   assert.ok(!methods.includes(captures.demoRepairItemTypes.src));
   assert.match(captures.demoRepairItemTypes.alt, /Add Repair Item/);
-  const repair = html.split(captures.demoRepairItemTypes.src).at(-1).split("</figure>")[0];
+  const repair = html
+    .split(captures.demoRepairItemTypes.src)
+    .at(-1)
+    .split("</figure>")[0];
   assert.match(decode(repair), /Repairs have their own list/);
 
   // 2 × (12 + 14) × 8 = 416 ft², at 175 ft² per hour and at $1.25 per ft².
@@ -144,19 +181,47 @@ test("line item page matches the app's painting and repair methods", () => {
 
   const rounding = decode(section("round-gallons"));
   assert.match(rounding, /Auto.*6\.75 gallons.*charges for 7/);
-  assert.match(rounding, /Manual and uses your number without rounding/);
+  assert.match(rounding, /Manual.*without rounding/);
   assert.doesNotMatch(decode(html), /repair and prep items can.t be marked/i);
 });
 
-test("Quick Estimates pairs the demo with three benefits, then shows both passes", () => {
-  const sections = page(features.quick.href).split("</section>");
-  const index = sections.findIndex((section) => section.includes("data-demo-play"));
-  assert.ok(index >= 0);
-  const demo = sections[index];
-  assert.equal(demo.match(/<h3\b/g)?.length, 3);
-  assert.ok(demo.indexOf("<video") < demo.indexOf("<h3"));
-  const walkthrough = sections[index + 1];
-  assert.match(walkthrough, /On the first pass/);
-  assert.match(walkthrough, /On the second pass/);
-  assert.equal(walkthrough.match(/<svg\b/g)?.length, 2);
+test("both walkthroughs have cues and the original deep links", () => {
+  for (const [href, seconds, ids, clips] of [
+    [
+      features.quick.href,
+      [0, 7, 13],
+      ["walkthrough", "defaults", "how-it-works"],
+      1,
+    ],
+    [
+      features.calculations.href,
+      [0, 2, 7],
+      [
+        "bedroom",
+        "catalog",
+        "pricing-methods",
+        "prep",
+        "round-gallons",
+        "how-it-works",
+        "room-not-included",
+        "line-item-not-included",
+        "scope-notes",
+      ],
+      5,
+    ],
+  ]) {
+    const html = page(href);
+    assert.deepEqual(
+      [...html.matchAll(/data-sec="(\d+)"/g)].map((m) => Number(m[1])),
+      seconds,
+    );
+    assert.equal(html.match(/<video\b/g).length, clips);
+    for (const id of ids) assert.ok(html.includes('id="' + id + '"'), id);
+  }
+  const walkthrough = page(features.quick.href)
+    .split('id="walkthrough"')[1]
+    .split("</section>")[0];
+  assert.match(walkthrough, /First pass/);
+  assert.match(walkthrough, /Second pass/);
+  assert.equal(walkthrough.match(/<svg\b/g).length, 2);
 });

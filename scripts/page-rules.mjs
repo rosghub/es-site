@@ -9,6 +9,7 @@ export const EDITOR_GUIDES = new Set([
   "CLAUDE.md",
   "CONTENT.md",
   "DESIGN.md",
+  "FEATURE-TOURS.md",
   "README.md",
 ]);
 

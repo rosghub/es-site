@@ -3,15 +3,13 @@ import Feature from "../../layouts/Feature.astro";
 import FeatureSection from "../../components/FeatureSection.astro";
 import Capture from "../../components/Capture.astro";
 import PhoneDemo from "../../components/PhoneDemo.astro";
-import PhoneScreens from "../../components/PhoneScreens.astro";
+import AnnotatedScreen from "../../components/AnnotatedScreen.astro";
+import TourDemo from "../../components/TourDemo.astro";
 import { captures } from "../../config/captures.mjs";
 import { features } from "../../config/features.mjs";
+import TourTable from "../../components/TourTable.astro";
 import { home } from "../../config/site.mjs";
 import { tryApp } from "../../config/stores.mjs";
-
-const clip = { width: 540, height: 1140 };
-const examplePrices =
-  "Displayed amounts are interface examples, not suggested prices.";
 
 // The bedroom comparison. These are illustrations, not recommended rates.
 const bedroom = { length: 12, width: 14, height: 8, rate: 175, price: 1.25 };
@@ -24,53 +22,10 @@ const page = {
   title: "Custom Line Items & Production Rates | EstimateSync",
   description:
     "Price each line item your way. Set production rates, mark what is not included, and add notes the invoice can show.",
-  headline: "Every line item, priced your way.",
+  headline: "Custom line items & production rates",
   intro:
-    "Price walls by the hour or by the square foot, spindles by the count and a repair at a flat rate, all in the same room.",
-  hero: {
-    image: captures.ceilingItem,
-    takeaway: "This ceiling item keeps its own production rate and spread rate.",
-    note: "Displayed rates are examples, not suggested production rates.",
-  },
-  outcomesTitle: "Adjust one wall item and watch the price follow",
-  outcomes: [
-    [
-      "Slow the rate",
-      "Cut-up walls take longer. Going from 150 to 125 ft² per hour takes these walls from 14.4 to 17.3 hours.",
-    ],
-    [
-      "Raise the area",
-      "Set the area to 125% for tall or awkward walls. Labor and paint both go up, to 21.6 hours and 7 gallons.",
-    ],
-    [
-      "Leave the rest alone",
-      "Those changes stay on this item. The ceiling and trim keep their own coats and rates.",
-    ],
-  ],
-  stepsTitle: "Set up a line item",
-  steps: [
-    [
-      "Add the item",
-      "In the room, tap Painting or Repair. Pick a saved item from your Catalog, a Common item or an Item Type.",
-    ],
-    [
-      "Choose the method",
-      "Price it by area, length, count, time or a flat amount.",
-    ],
-    [
-      "Check the numbers",
-      "Compare the quantity, coats and rates with what you saw on site.",
-    ],
-    [
-      "Preview the estimate",
-      "Open Review and read each room the way your customer will.",
-    ],
-  ],
-  stepsCapture: {
-    image: captures.demoBathroomEstimate,
-    takeaway: "One room in the estimate preview.",
-    note: examplePrices,
-  },
+    "Explore the settings behind painting and repair items, including pricing methods, paint coverage and what appears on the estimate.",
+  drawing: "paint",
   questions: [
     [
       "Can I price walls by the square foot?",
@@ -90,8 +45,6 @@ const page = {
     ],
     ["How do I try the app?", tryApp()],
   ],
-  related: [features.quick, features.mistakes, features.documents],
-  closing: { title: "Try it on your next room" },
   notes: [
     [
       "OWNER: demo media",
@@ -114,292 +67,308 @@ const page = {
 ---
 
 <Feature {...page}>
-  <PhoneDemo
-    slot="demo"
-    {...clip}
-    src="/video/wall-area-125.mp4"
-    poster="/video/wall-area-125-poster.jpg"
-    label="EstimateSync demo. On the Foyer Walls item, the production rate drops from 150 to 125 square feet per hour, then the area goes from 100 to 125 percent. Time rises from 14.4 to 21.6 hours, paint from 6 to 7 gallons and the total from $1,398 to $1,967."
-    caption="A slower rate, then 125% of the wall area."
-    note={examplePrices}
-  />
-  <FeatureSection id="bedroom" title="The same bedroom, priced two ways">
-    <p>
-      A {bedroom.length} × {bedroom.width} ft bedroom with {bedroom.height} ft
-      walls has {walls} ft² of wall. With <strong>Area per hour</strong>, the
-      price comes from the time and paint, so a second coat raises it.
+  <FeatureSection id="item" title="The line item editor">
+    <AnnotatedScreen
+      image={captures.demoCeilingItem}
+      title="Foyer ceiling"
+      fields={[
+        {
+          at: 21.5,
+          label: "Pricing method",
+          text: "The menu beneath the totals shows Area per hour. For this ceiling, EstimateSync calculates a price from labor and paint.",
+        },
+        {
+          at: 46,
+          label: "Coats",
+          text: "The ceiling uses the room default of two coats. Change this item to one or three coats independently of the walls and trim.",
+        },
+        {
+          at: 60,
+          label: "Production rate and area",
+          text: "At 100 ft² per hour, two coats on a 200 ft² ceiling take four hours.",
+        },
+      ]}
+    />
+    <p class="note">
+      The screens use example jobs. Rates, quantities and prices vary by crew.
     </p>
-    <p>
-      With <strong>Price per sq ft</strong>, the price is the area times your
-      number. A second coat doesn’t move it. Your production and spread rates
-      still estimate the hours and paint, so you can check whether the price
-      covers the work.
-    </p>
-    <p>
-      <a href={home + "/how-to-price-a-painting-job#how-to-price-the-time"}
-        >See how to price the time</a
-      >
-    </p>
-    <div slot="visual" class="example">
-      <h3>{walls} ft² of bedroom wall</h3>
-      <p>Example numbers, not suggested rates or prices.</p>
-      <dl class="ledger">
+  </FeatureSection>
+  <FeatureSection id="how-it-works" title="Setting up an item">
+    <div class="pair center">
+      <dl class="fields">
         <div>
-          <dt>One coat at {bedroom.rate} ft² per hour</dt>
-          <dd>{hours(1)} hours</dd>
+          <dt>Add an item</dt>
+          <dd>
+            In a room, tap Painting or Repair. Select a saved Catalog item, a
+            Common item or an Item Type.
+          </dd>
         </div>
         <div>
-          <dt>Two coats at {bedroom.rate} ft² per hour</dt>
-          <dd>{hours(2)} hours</dd>
+          <dt>Choose a method</dt>
+          <dd>Give a custom item a name and choose how to calculate it.</dd>
         </div>
         <div>
-          <dt>One coat at ${bedroom.price} per sq ft</dt>
-          <dd>{wallPrice}</dd>
+          <dt>Check the inputs</dt>
+          <dd>
+            Compare the quantity, coats and rates with the work in the room.
+          </dd>
         </div>
         <div>
-          <dt>Two coats at ${bedroom.price} per sq ft</dt>
-          <dd>{wallPrice}</dd>
+          <dt>Preview the estimate</dt>
+          <dd>
+            Open Review to see each room and its items as the customer will see
+            them.
+          </dd>
         </div>
       </dl>
+      <Capture
+        image={captures.demoBathroomEstimate}
+        tourTitle="Estimate preview"
+        takeaway="The bathroom lists six painting items, a photo and a room total of $730.40."
+      />
     </div>
   </FeatureSection>
-  <FeatureSection
-    id="pricing-methods"
-    tone="white"
-    title="Pick how each painting item is priced"
-  >
+  <FeatureSection id="pricing-methods" title="Painting methods">
     <p>
-      Open the method menu under the item’s totals. The choices follow what the
-      item measures.
+      The choices in the method menu depend on what the painting item measures.
+      One room can include walls priced by area, doors by time and spindles by
+      count.
     </p>
-    <ul>
-      <li>
-        <strong>Walls and ceilings:</strong> Area per hour or Price per sq ft
-      </li>
-      <li><strong>Baseboards and crown molding:</strong> Length per hour</li>
-      <li>
-        <strong>Doors, windows and spindles:</strong> Time per coat or Quantity
-        per hour
-      </li>
-      <li>
-        <strong>Any painting item:</strong> Flat rate or Time and materials
-      </li>
-    </ul>
-    <Capture
-      slot="visual"
-      image={captures.demoCeilingItem}
-      takeaway="This ceiling uses Area per hour. The method menu is under the time."
+    <TourTable
+      headings={["Painting item", "Available methods"]}
+      rows={[
+        ["Walls and ceilings", "Area per hour or Price per sq ft"],
+        ["Baseboards and crown molding", "Length per hour"],
+        ["Doors, windows and spindles", "Time per coat or Quantity per hour"],
+        ["Any painting item", "Flat rate or Time and materials"],
+      ]}
     />
-  </FeatureSection>
-  <FeatureSection id="round-gallons" title="Round paint up to whole gallons">
+    <h3 id="catalog">Doors, spindles and the Catalog</h3>
     <p>
-      Turn on Round Gallons for paint you buy by the gallon. While paint
-      coverage says <strong>Auto</strong>, any part of a gallon counts as a
-      full one. These walls need 6.75 gallons, so the item charges for 7.
+      A railing can be a flat amount, a length or a count of spindles. Tap{" "}
+      <strong>Catalog</strong> at the top of an item to save your setup. Enter
+      the new count or measurement when you use it on another job.
     </p>
-    <p>
-      Already know what you’ll buy? Enter it under Gallons. Coverage switches
-      to <strong>Manual</strong> and uses your number without rounding it. Change
-      the spread rate to go back to Auto.
-    </p>
-    <p>
-      Each item rounds on its own. Two rooms in the same color can each round
-      up, so check the combined paint before you send the estimate.
-    </p>
-    <PhoneDemo
-      slot="visual"
-      {...clip}
-      src="/video/round-gallons.mp4"
-      poster="/video/round-gallons-poster.jpg"
-      label="EstimateSync demo. The Foyer Walls item starts with Round Gallons on and 7 gallons of paint. Turning it off shows 6.75 gallons, and materials drop from $455 to $439."
-      caption="7 gallons with rounding on. 6.75 with it off."
-    />
-  </FeatureSection>
-  <Fragment slot="details">
-    <FeatureSection id="catalog" title="Save the items you price every week">
-      <p>
-        Set an item up once, then tap Catalog at the top of the screen. It’s
-        there the next time you add an item to a room.
-      </p>
-      <p>
-        One painter bids a railing at a flat rate. Another measures its length
-        or counts the spindles. Save the version you use, then enter the new
-        count or measurement on each job.
-      </p>
+    <div class="pair examples">
       <Capture
-        slot="visual"
+        image={captures.demoDoorBothSides}
+        tourTitle="Door and frame"
+        takeaway="Time per coat is 45 minutes. Both Sides doubles the time and paint for each door."
+      />
+      <Capture
         image={captures.demoSpindlesItem}
-        takeaway="Spindles priced by quantity. Tap Catalog to save the setup."
+        tourTitle="Spindles"
+        takeaway="Ten spindles at 50 per hour take 0.4 hours for two coats. This item uses Quantity per hour."
       />
-    </FeatureSection>
-    <FeatureSection
-      id="prep"
-      tone="white"
-      title="Give prep and repairs their own lines"
+    </div>
+  </FeatureSection>
+  <FeatureSection id="production-rate" title="Production rate and area">
+    <TourDemo
+      cues={[
+        {
+          seconds: 0,
+          title: "150 ft² per hour",
+          text: "At 100% of the measured area, the item shows 14.4 hours, 6 gallons and $1,398.",
+        },
+        {
+          seconds: 2,
+          title: "125 ft² per hour",
+          text: "Allow more time for cut-up walls. Labor rises to 17.3 hours, paint stays at 6 gallons and the item totals $1,600.",
+        },
+        {
+          seconds: 7,
+          title: "125% of the wall area",
+          text: "For tall or awkward walls, increase the area allowance. The item now shows 21.6 hours, 7 gallons and $1,967.",
+        },
+      ]}
     >
       <p>
-        Each new room starts with the setup hours from your Room Defaults, on
-        their own line. Raise them for a furnished room, or bring them down to
-        zero when there’s nothing to move or cover.
+        The production rate is the area a crew paints in one hour. Changing it
+        affects the time. Changing the area affects both time and paint.
       </p>
-      <p>
-        Add a repair for a patch or extra prep. This one is a flat rate, with 2
-        hours and $20 in materials. It works the same way for a handyman or
-        remodeler when painting is only part of the visit.
+      <p slot="after">
+        Only the wall item changes. The ceiling and trim keep their own coats
+        and rates.
       </p>
+      <PhoneDemo
+        slot="clip"
+        src="/video/wall-area-125.mp4"
+        poster="/video/wall-area-125-poster.jpg"
+        width={540}
+        height={1140}
+        label="EstimateSync demo. On the Foyer Walls item, the production rate drops from 150 to 125 square feet per hour, then the area goes from 100 to 125 percent. Time rises from 14.4 to 21.6 hours, paint from 6 to 7 gallons and the total from $1,398 to $1,967."
+        caption="The same foyer walls through two adjustments."
+      />
+    </TourDemo>
+  </FeatureSection>
+  <FeatureSection id="bedroom" title="Bedroom price comparison">
+    <p>
+      A {bedroom.length} × {bedroom.width} ft bedroom with {bedroom.height} ft
+      walls has {walls} ft² of wall area. With <strong>Area per hour</strong>,
+      the second coat increases labor and paint, so the price increases too.
+    </p>
+    <TourTable
+      headings={["Bedroom walls", "One coat", "Two coats"]}
+      rows={[
+        [
+          "Labor at " + bedroom.rate + " ft² per hour",
+          hours(1) + " hours",
+          hours(2) + " hours",
+        ],
+        ["Wall price at $" + bedroom.price + " per ft²", wallPrice, wallPrice],
+      ]}
+    />
+    <p>
+      With <strong>Price per sq ft</strong>, the price is always {walls} ×{" "}
+      {"$" + bedroom.price} in this example. The production and spread rates
+      still estimate hours and paint, so you can see what goes into that price.
+    </p>
+    <p>
+      <a href={home + "/how-to-price-a-painting-job#how-to-price-the-time"}>
+        How to price the time
+      </a>
+    </p>
+  </FeatureSection>
+  <FeatureSection id="round-gallons" title="Paint coverage and rounding">
+    <p>
+      The spread rate is the area one gallon covers. Each paint item has its own
+      spread rate, paint rate and rounding setting.
+    </p>
+    <div class="pair examples coverage">
       <Capture
-        slot="visual"
+        image={captures.ceilingItem}
+        tourTitle="Ceiling defaults"
+        takeaway="Here the spread rate is 350 ft² per gallon. Round Gallons is off."
+      />
+      <PhoneDemo
+        src="/video/round-gallons.mp4"
+        poster="/video/round-gallons-poster.jpg"
+        width={540}
+        height={1140}
+        label="EstimateSync demo. The Foyer Walls item starts with Round Gallons on and 7 gallons of paint. Turning it off shows 6.75 gallons, and materials drop from $455 to $439."
+        caption="On the foyer walls, turning rounding off changes 7 gallons to 6.75 and materials from $455 to $439."
+      />
+    </div>
+    <dl class="fields">
+      <div>
+        <dt>Auto</dt>
+        <dd>
+          The spread rate determines gallons. With Round Gallons on, a partial
+          gallon rounds up. The foyer needs 6.75 gallons, so the item charges
+          for 7.
+        </dd>
+      </div>
+      <div>
+        <dt>Manual</dt>
+        <dd>
+          Enter a number under Gallons to use that amount without rounding. Edit
+          the spread rate to return to Auto.
+        </dd>
+      </div>
+      <div>
+        <dt>Multiple rooms</dt>
+        <dd>
+          Each item rounds separately. If two rooms use the same color, check
+          their combined paint quantity.
+        </dd>
+      </div>
+    </dl>
+  </FeatureSection>
+  <FeatureSection id="prep" title="Setup, prep and repairs">
+    <p>
+      Setup appears on its own line in each room. Increase it for a furnished
+      room, or set it to zero when there’s nothing to move or cover. Add a
+      repair for extra prep or patching.
+    </p>
+    <div class="trio">
+      <Capture
+        image={captures.demoRoomDefaults}
+        tourTitle="Room Defaults"
+        takeaway="Modify existing rooms updates rooms that still use the default. This example starts with two hours of setup."
+      />
+      <Capture
+        image={captures.demoRepairItemTypes}
+        tourTitle="Repair item types"
+        takeaway="Repairs have their own list of methods. Pick a type or start with a saved repair from the Catalog."
+      />
+      <Capture
         image={captures.demoPrepFlatRate}
-        takeaway="Setup, prep and clean up as a flat-rate repair."
+        tourTitle="Flat-rate prep"
+        takeaway="This repair includes two hours of prep and cleanup plus $20 in materials. The total is $160."
       />
-    </FeatureSection>
-    <FeatureSection id="room-not-included" title="Leave a room out, and show it">
-      <p>
-        Mark a room Not Included and it stays on the estimate with that label
-        and no price. The crew’s work order lists the room as not included too,
-        with no tasks under it.
-      </p>
-      <p>
-        The app keeps the room’s items. If your customer adds the room after you
-        send the estimate, tap Revise to start a new version and bring it back.
-      </p>
-      <Capture
-        image={captures.demoSentVersion}
-        takeaway="Revise starts a new version of a sent estimate."
-      />
-      <PhoneDemo
-        slot="visual"
-        {...clip}
-        src="/video/room-not-included.mp4"
-        poster="/video/room-not-included-poster.jpg"
-        label="EstimateSync demo. The Foyer is marked Not Included. A banner says the room will show up on the invoice as not included, and its items are kept and add nothing to the total. The rooms list keeps the Foyer at $0."
-        caption="The Foyer stays on the list and adds nothing to the total."
-      />
-    </FeatureSection>
-    <FeatureSection
-      id="line-item-not-included"
-      tone="white"
-      title="Leave out one item in the room"
-    >
-      <p>
-        Your customer wants the bathroom walls painted and the ceiling left
-        alone. Set the ceiling to Not Included.
-      </p>
-      <p>
-        The ceiling stays on the estimate and the work order, marked not
-        included, and drops out of the room and project totals. Switch it back
-        and the values you entered return.
-      </p>
-      <PhoneDemo
-        slot="visual"
-        {...clip}
-        src="/video/not-included.mp4"
-        poster="/video/not-included-poster.jpg"
-        label="EstimateSync demo. The Bathroom ceiling is set to Not Included. A banner says the item will show up on the invoice as not included, and the room total drops from $730 to $698."
-        caption="The ceiling is marked Not Included. The room total drops from $730 to $698."
-      />
-    </FeatureSection>
-    <FeatureSection id="scope-notes" title="Write down the exceptions">
-      <p>
-        Project notes show on the invoice. Use them for what’s standard on the
-        job, such as light sanding before you paint.
-      </p>
-      <Capture
-        image={captures.demoProjectNotes}
-        takeaway="Project notes your customer will see."
-      />
-      <p>
-        When one spot needs something extra, add a note to its photo. Turn on
-        Show on Invoice for the customer and Show on Scope for the crew.
-      </p>
-      <PhoneDemo
-        slot="visual"
-        {...clip}
-        src="/video/photo-note.mp4"
-        poster="/video/photo-note-poster.jpg"
-        label="EstimateSync demo. A bathroom photo gets the note, Remove the vanity and patch holes, with Show on Invoice and Show on Scope turned on. Then the note is saved."
-        caption="A photo note for the customer and the crew."
-      />
-    </FeatureSection>
-    <div class="wrap"><hr /></div>
-    <section class="block more">
-      <div class="wrap">
-        <h2>Change what’s different about this job</h2>
+    </div>
+  </FeatureSection>
+  <FeatureSection id="room-not-included" title="Excluded rooms and items">
+    <p>
+      Mark a room or a single item <strong>Not Included</strong>. It stays
+      visible on the estimate and work order, contributes nothing to the total
+      and keeps the values you entered.
+    </p>
+    <div class="pair examples">
+      <div>
+        <h3>Entire room</h3>
+        <PhoneDemo
+          src="/video/room-not-included.mp4"
+          poster="/video/room-not-included-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The Foyer is marked Not Included. A banner says the room will show up on the invoice as not included, and its items are kept and add nothing to the total. The rooms list keeps the Foyer at $0."
+          caption="The foyer stays on the room list at $0. The crew sees the room marked Not Included with no tasks underneath."
+        />
+      </div>
+      <div>
+        <h3 id="line-item-not-included">One item</h3>
+        <PhoneDemo
+          src="/video/not-included.mp4"
+          poster="/video/not-included-poster.jpg"
+          width={540}
+          height={1140}
+          label="EstimateSync demo. The Bathroom ceiling is set to Not Included. A banner says the item will show up on the invoice as not included, and the room total drops from $730 to $698."
+          caption="Excluding the bathroom ceiling drops the room total from $730 to $698. The walls and trim stay in the estimate."
+        />
+      </div>
+    </div>
+    <div class="pair center revision">
+      <div>
+        <h3>Changing a sent estimate</h3>
         <p>
-          Set your usual setup time and coats once. Then adjust the doors,
-          repairs and rooms that don’t fit the usual.
+          Tap Revise to create a new version. Switch the room or item back to
+          Included to restore the work with its saved values.
         </p>
       </div>
-    </section>
-  </Fragment>
-  <PhoneScreens
-    slot="screens"
-    label="Door, room default and repair screens"
-    note="Displayed amounts are interface examples, not suggested prices or production rates."
-    screens={[
-      {
-        image: captures.demoDoorBothSides,
-        takeaway: "Both Sides doubles the time and paint for a door.",
-      },
-      {
-        image: captures.demoRoomDefaults,
-        takeaway: "Modify existing rooms also updates rooms still using the default.",
-      },
-      {
-        image: captures.demoRepairItemTypes,
-        takeaway: "Repairs have their own list of item types.",
-      },
-    ]}
-  />
-  <Fragment slot="closing">
-    <p>
-      Build a practice estimate for a fictional customer. The <a
-        href="/docs/guide/project-editor">Project Editor guide</a
-      > covers rooms, items and pricing.
-    </p>
-    <p>
-      Check your rates, document settings and payment workflow before you send a
-      real one.
-    </p>
-  </Fragment>
+      <Capture
+        image={captures.demoSentVersion}
+        tourTitle="Sent estimate version"
+      />
+    </div>
+  </FeatureSection>
+  <FeatureSection id="scope-notes" title="Project notes and photo notes">
+    <div class="pair center">
+      <div>
+        <h3>Project notes</h3>
+        <p>
+          Use the project notes for standard work such as light sanding before
+          painting. These notes appear on the invoice.
+        </p>
+        <Capture
+          image={captures.demoProjectNotes}
+          tourTitle="Project notes on the invoice"
+        />
+        <h3>Photo notes</h3>
+        <p>
+          For work in a specific spot, attach a note to the photo. Choose{" "}
+          <strong>Show on Invoice</strong> for the customer and{" "}
+          <strong>Show on Scope</strong> for the crew.
+        </p>
+      </div>
+      <PhoneDemo
+        src="/video/photo-note.mp4"
+        poster="/video/photo-note-poster.jpg"
+        width={540}
+        height={1140}
+        label="EstimateSync demo. A bathroom photo gets the note, Remove the vanity and patch holes, with Show on Invoice and Show on Scope turned on. Then the note is saved."
+        caption="“Remove the vanity and patch holes” is saved with the bathroom photo for both audiences."
+      />
+    </div>
+  </FeatureSection>
 </Feature>
-<style>
-  strong {
-    color: var(--ink);
-  }
-  ul {
-    margin-bottom: 0;
-    padding-left: 1.2rem;
-  }
-  li + li {
-    margin-top: 10px;
-  }
-  .example {
-    width: 100%;
-    background: white;
-    border: 1px solid var(--rule);
-    border-radius: 12px;
-    padding: clamp(20px, 3vw, 32px);
-  }
-  .example p {
-    margin-top: 8px;
-    font-size: 1rem;
-  }
-  dl {
-    margin-top: 20px;
-  }
-  dd {
-    flex: none;
-  }
-  hr {
-    border: 0;
-    border-top: 1px solid var(--rule);
-    margin: 0;
-  }
-  .more {
-    padding-bottom: 0;
-  }
-  .more h2 {
-    font-size: clamp(2.05rem, 3.4vw, 3.15rem);
-  }
-</style>

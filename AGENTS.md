@@ -8,7 +8,9 @@ accessibility and review.
 For marketing copy, page structure or media, use the
 [site editor skill](.agents/skills/site-editor/SKILL.md). If your tool
 doesn't load skills automatically, read the linked file directly.
-Use Estimating, Projects and Payments as the editorial references.
+For feature pages, follow [FEATURE-TOURS.md](FEATURE-TOURS.md) and use
+the shared Feature layout. Use Quick Estimates and Custom Line Items as
+references. For product pages, use Estimating, Projects and Payments.
 
 For every visual edit, including small responsive changes, use
 [the frontend design skill](.agents/skills/frontend-design/SKILL.md).

@@ -1,0 +1,65 @@
+---
+interface Props {
+  kind: "room" | "paint";
+}
+const { kind } = Astro.props;
+---
+
+<svg
+  aria-hidden="true"
+  class="art"
+  viewBox="0 0 220 136"
+  stroke="#1e2d4a"
+  stroke-width="3.2"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  fill="none"
+>
+  {kind === "room" && (
+    <g>
+      <g transform="rotate(-9 110 68)">
+        <path fill="#cbeae5" d="M22 28H172V116H22Z" />
+        <path fill="white" d="M16 20H166V108H16Z" />
+        <path fill="#e5f4f1" d="M30 34H102V76H30Z" />
+        <path d="M30 90V34H60m18 0h72v60H66m-12 0H30v-4m0-14h34m16 0h22V34m0 42h22m14 0h12M65 76a15 15 0 0 1 15-15v15M42 29h10m32 0h12" />
+        <path stroke="#1a9e8f" stroke-width="4" d="M42 85h35l15-25h37" />
+      </g>
+      <g transform="translate(103 80) rotate(4)">
+        <path fill="#fff" d="M-30 17V6h92v14h-92Z" />
+        <path d="M-30 2v19m14-14v5m11-5v8M6 7v5m11-5v8m11-8v5" />
+        <path fill="#f5a623" d="M38 20V-6a30 30 0 0 1 60 0v28H38Z" />
+        <circle cx="68" cy="-5" r="18" fill="#fff" />
+        <circle cx="68" cy="-5" r="10" fill="#1a9e8f" />
+        <path d="M82 21v8h22" />
+      </g>
+    </g>
+  )}
+  {kind === "paint" && (
+    <g>
+      <g transform="translate(12 12) rotate(-8 56 60)">
+        <path fill="white" d="M10 22h85v70a42.5 12 0 0 1-85 0Z" />
+        <path
+          fill="#1a9e8f"
+          d="M10 39a42.5 12 0 0 0 85 0v38a42.5 12 0 0 1-85 0Z"
+        />
+        <ellipse cx="52.5" cy="22" rx="42.5" ry="12" fill="#fff" />
+        <ellipse cx="52.5" cy="22" rx="34" ry="7" fill="#f5a623" />
+        <path d="M13 40q34 74 78 0" />
+        <path stroke="#fff" stroke-width="4" d="M42 68q11 4 23 1" />
+      </g>
+      <g transform="rotate(10 151 60)">
+        <path fill="white" d="M100 16h85v35h-85z" />
+        <rect x="96" y="17" width="83" height="33" rx="6" fill="#f5a623" />
+        <path stroke="white" stroke-width="4" d="M107 24h38" />
+        <path d="M185 33h13v22l-58 15v16" />
+        <rect x="133" y="79" width="14" height="41" rx="5" fill="#1a9e8f" />
+        <path d="M130 80h20" />
+      </g>
+      <path
+        d="m161 98 46-19m-39 28 36-13m-25 20 20-7"
+        stroke="#1a9e8f"
+        stroke-width="5"
+      />
+    </g>
+  )}
+</svg>
