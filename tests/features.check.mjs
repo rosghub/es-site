@@ -15,16 +15,23 @@ const decode = (html) =>
     .replaceAll("&#39;", "'")
     .replace(/\s+/g, " ")
     .trim();
-const published = Object.values(features).filter((f) => f.summary);
+const published = Object.values(features).filter((f) => f.homeLink);
 
-test("home lists each finished feature page", () => {
+test("home links to each tour once, beside the work it explains", () => {
   assert.ok(published.length > 0);
-  const list = page(home).split('id="app-features"')[1].split("</section>")[0];
-  for (const { label, href, summary } of published) {
+  const main = page(home).split("<main")[1].split("</main>")[0];
+  const steps = main.split('id="app-features"')[1].split("</section>")[0];
+  const pricing = main.split('id="estimating-app"')[1].split("</section>")[0];
+  assert.match(steps, /href="\/paint-estimate-app\/estimating"/);
+  assert.ok(pricing.includes('href="' + features.calculations.href + '"'));
+
+  const links = [...main.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>(.*?)<\/a>/gs)];
+  for (const { href, homeLink } of published) {
     assert.ok(existsSync("dist" + href + ".html"), href);
-    assert.ok(list.includes('href="' + href + '"'), href);
-    assert.ok(decode(list).includes(label), label);
-    assert.ok(decode(list).includes(summary), href);
+    const matches = links.filter(([, url]) => url === href);
+    assert.equal(matches.length, 1, href);
+    assert.ok(!steps.includes(matches[0][0]), href);
+    assert.ok(decode(matches[0][2]).includes(homeLink), homeLink);
   }
 });
 

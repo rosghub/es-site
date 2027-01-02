@@ -38,7 +38,7 @@ test("home pairs the measured room with its editor before the founder story", ()
   const [hero, editor, story] = html.split('id="hero"')[1].split("</section>");
   assert.ok(hero.includes("/maple-room.svg"));
   assert.match(hero, /setup and prep/);
-  assert.match(editor, /href="\/paint-estimate-app\/estimating"/);
+  assert.match(editor, /href="\/paint-estimate-app\/quick-estimates"/);
   assert.ok(editor.includes(captures.roomSetup.src));
   assert.match(editor, /\$233/);
   assert.doesNotMatch(editor, /Screen description/);

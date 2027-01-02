@@ -75,7 +75,11 @@ const steps = [
         another hour and $8 in materials. At $75 an hour, that’s $233 to
         include before the first coat.
       </p>
-      <p><a href={estimating}>See how to price the room</a></p>
+      <p>
+        <a href={features.quick.href}>
+          {features.quick.homeLink}<span aria-hidden="true">&nbsp;→</span>
+        </a>
+      </p>
     </div>
     <Capture
       image={captures.roomSetup}
@@ -115,16 +119,6 @@ const steps = [
         </a>
       ))}
     </div>
-    <ul class="features">
-      {Object.values(features)
-        .filter((feature) => feature.summary)
-        .map(({ label, href, summary }) => (
-          <li>
-            <a href={href}>{label}</a>
-            <p>{summary}</p>
-          </li>
-        ))}
-    </ul>
   </section>
   <section class="block math" id="estimating-app">
     <div class="wrap grid">
@@ -153,7 +147,9 @@ const steps = [
           {j.markup}% markup leaves {money(j.profit)} in gross profit.
         </p>
         <p>
-          <a href={estimating}>See how to use your own rates</a>
+          <a href={features.calculations.href}>
+            {features.calculations.homeLink}<span aria-hidden="true">&nbsp;→</span>
+          </a>
         </p>
       </div>
       <Profit />
@@ -290,29 +286,6 @@ const steps = [
   .steps :global(svg) {
     width: 112px;
     margin-bottom: 20px;
-  }
-  .features {
-    list-style: none;
-    margin: 48px 0 0;
-    padding: 0;
-  }
-  .features li {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-    gap: 4px 32px;
-    align-items: baseline;
-    max-width: none;
-    padding-top: 24px;
-    border-top: 1px solid var(--rule);
-  }
-  .features li + li {
-    margin-top: 24px;
-  }
-  .features a {
-    font-weight: 650;
-  }
-  .features p {
-    margin: 0;
   }
   .math {
     background: color-mix(in srgb, var(--teal) 10%, white);

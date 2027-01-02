@@ -32,7 +32,11 @@ download actions in the shared header and closing section.
 
 1. Create the Astro page under `src/pages/paint-estimate-app/`. Use the
    [feature registry](src/config/features.mjs) for its label and URL. Give a
-   finished entry a `summary` to list it on home. Preserve existing URLs.
+   finished entry a `homeLink` with short, descriptive link text. Use it
+   with the entry’s `href` beside the relevant example on the
+   [homepage](src/pages/paint-estimate-app/index.astro). For example, the
+   room editor tour follows the setup and repairs example. Preserve existing
+   URLs.
 2. Pass the registry entry as `feature`, search `title` and `description`,
    visible `headline` and `intro`, and `questions` as pairs of strings. Include
    the shared `tryApp()` answer. Optional `drawing` values are `room` and

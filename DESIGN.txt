@@ -735,3 +735,24 @@ focus, menu and Escape, chapter links, larger images, arrow keys, zoom,
 playback from timestamps and FAQ. Clips wait for an explicit action.
 With scripts disabled the chapter text, full-size links and native players
 remain available. Physical devices and other browsers were not tested.
+
+Homepage links to feature tours
+
+Pass 1
+Two rows under the four job steps give both tours a single location, but
+a painter has to leave the room example to find its editor. Put the links
+beside the questions they answer. Use the same underlined Commissioner
+links and paragraph spacing as Estimating. Keep the ink headings in Archivo
+and reserve gold for the main action. On phones the room link comes before
+the screen and the pricing link before the cost breakdown. Keep the four
+illustrated steps together, with Price the room leading to Estimating.
+
+Pass 2
+Compared Chrome screenshots of the built homepage with the approved
+preview at 320, 390, 768 and 1440 CSS pixels. The four steps match exactly.
+Hiding the decorative arrows from screen readers changed only a few pixels
+of the underlines. The pricing link wraps before production rates on phones
+and the arrow stays with the last word. No horizontal overflow at normal
+or 150% text size. Checked visible keyboard focus and followed both links
+with Enter. Clicked through to both tours at 390 and 1440 and checked each
+heading. No layout corrections were needed.
